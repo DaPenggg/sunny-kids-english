@@ -1111,6 +1111,7 @@ function switchTab(target) {
   stopAbcReading();
   stopBookAutoPlay();
   stopRecording();
+  if (window.SunnyAnalytics) window.SunnyAnalytics.track('tab_switch', target);
   document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
   document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
 
@@ -2910,6 +2911,7 @@ function checkDailyCompletionBonus() {
     sfxCorrect();
     launchConfetti();
     speak('Super star!');
+    if (window.SunnyAnalytics) window.SunnyAnalytics.track('daily_done', state.ageLevel);
   }
 }
 
@@ -2919,6 +2921,7 @@ function recordDailyWord(catId, word) {
   if (!state.daily.words.includes(key)) {
     state.daily.words.push(key);
     saveDaily();
+    if (window.SunnyAnalytics) window.SunnyAnalytics.track('word_click', catId);
     checkDailyCompletionBonus();
   }
 }
@@ -2929,6 +2932,7 @@ function recordDailyBook(setId, pageIdx) {
   if (!state.daily.bookPages.includes(key)) {
     state.daily.bookPages.push(key);
     saveDaily();
+    if (window.SunnyAnalytics) window.SunnyAnalytics.track('book_pass', setId);
     checkDailyCompletionBonus();
   }
 }
@@ -2939,6 +2943,7 @@ function recordDailyShadow(sceneId, idx) {
   if (!state.daily.shadowItems.includes(key)) {
     state.daily.shadowItems.push(key);
     saveDaily();
+    if (window.SunnyAnalytics) window.SunnyAnalytics.track('shadow_pass', sceneId);
     checkDailyCompletionBonus();
   }
 }
@@ -2947,6 +2952,7 @@ function recordDailyQuiz(type, amount = 1) {
   ensureTodayDaily();
   state.daily.games[type] = (state.daily.games[type] || 0) + amount;
   saveDaily();
+  if (window.SunnyAnalytics) window.SunnyAnalytics.track('game_pass', type);
   checkDailyCompletionBonus();
 }
 

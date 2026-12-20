@@ -5,8 +5,10 @@ const root = process.cwd();
 const outDir = path.join(root, 'www');
 const files = [
   'index.html',
+  'admin.html',
   'styles.css',
   'audio-map.js',
+  'analytics.js',
   'app.js',
   'manifest.json',
   'sw.js',

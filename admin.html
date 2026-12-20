@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sunny Kids 数据后台</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #ff7a59;
+      --blue: #3b82f6;
+      --mint: #10b981;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hidden { display: none !important; }
+    .login-card {
+      max-width: 400px;
+      margin: 12vh auto 0;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+    .login-card h1 {
+      margin: 8px 0 4px;
+      font-size: 1.35rem;
+    }
+    .login-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .login-card input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .login-card input:focus { border-color: var(--primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.active {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #fff;
+    }
+    .btn.full { width: 100%; padding: 12px; }
+    .err {
+      color: var(--danger);
+      font-size: 0.88rem;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.35rem; }
+    .topbar .sub { color: var(--muted); font-size: 0.86rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-label { font-size: 0.84rem; color: var(--muted); }
+    .kpi-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 78px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+    .bar-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+    .bar-track {
+      background: #eef2f7;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), #ff9f43);
+    }
+    .bar-fill.blue { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+    .bar-fill.mint { background: linear-gradient(90deg, #10b981, #34d399); }
+    .bar-num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .empty { color: var(--muted); font-size: 0.88rem; padding: 12px 0; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 560px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .tag.apk { background: #ecfdf5; color: #047857; }
+    .tag.pages { background: #fef3c7; color: #b45309; }
+    .tag.vercel { background: #f3f4f6; color: #111827; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="loginView" class="login-card">
+      <div style="font-size:2.4rem;">🌞</div>
+      <h1>Sunny Kids 访问统计后台</h1>
+      <p>请输入管理员密码查看全端数据（Vercel / Pages / APK）</p>
+      <form id="loginForm">
+        <input id="pwInput" type="password" placeholder="管理员密码" autocomplete="current-password" required />
+        <button class="btn primary full" type="submit" id="loginBtn">进入后台</button>
+      </form>
+      <div id="loginErr" class="err"></div>
+    </div>
+
+    <div id="dashView" class="hidden">
+      <div class="topbar">
+        <div>
+          <h1>🌞 Sunny Kids 数据看板</h1>
+          <div class="sub" id="updatedAt">加载中...</div>
+        </div>
+        <div class="toolbar">
+          <button class="btn range-btn" data-days="7" type="button">近 7 天</button>
+          <button class="btn range-btn" data-days="14" type="button">近 14 天</button>
+          <button class="btn range-btn active" data-days="30" type="button">近 30 天</button>
+          <button class="btn range-btn" data-days="90" type="button">近 90 天</button>
+          <button class="btn primary" id="refreshBtn" type="button">刷新</button>
+          <button class="btn" id="logoutBtn" type="button">退出</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="card">
+          <div class="kpi-label">今日独立访客 (UV)</div>
+          <div class="kpi-val" id="kpiTodayUv">-</div>
+          <div class="kpi-sub" id="kpiTodaySub">今日 PV -</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">周期独立访客 (UV)</div>
+          <div class="kpi-val" id="kpiPeriodUv">-</div>
+          <div class="kpi-sub" id="kpiPeriodSub">周期 PV -</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">累计独立访客 (UV)</div>
+          <div class="kpi-val" id="kpiTotalUv">-</div>
+          <div class="kpi-sub" id="kpiTotalSub">累计 PV -</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">周期互动事件</div>
+          <div class="kpi-val" id="kpiEvents">-</div>
+          <div class="kpi-sub" id="kpiEventsSub">含切页/学词/绘本/闯关</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>每日访问趋势</span>
+          <span class="legend">
+            <span><i class="dot" style="background:#3b82f6"></i>访问量 (PV)</span>
+            <span><i class="dot" style="background:#ff7a59"></i>访客数 (UV)</span>
+          </span>
+        </h2>
+        <div class="chart-box" id="dailyChart"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>访问端分布</h2>
+          <div id="platformList"></div>
+        </div>
+        <div class="card">
+          <h2>设备与浏览器</h2>
+          <div id="deviceList"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>热门功能模块</h2>
+          <div id="tabList"></div>
+        </div>
+        <div class="card">
+          <h2>热门绘本 / 互动事件</h2>
+          <div id="bookList"></div>
+          <div style="height:10px"></div>
+          <div id="eventList"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h2>最近活跃设备（匿名）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>设备 ID</th>
+                <th>平台</th>
+                <th>设备/浏览器</th>
+                <th>难度档</th>
+                <th>PV</th>
+                <th>事件数</th>
+                <th>最近活跃</th>
+              </tr>
+            </thead>
+            <tbody id="recentBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://lvuplskcyibehuqntgrg.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_51tfNqcFE-fCqdfVDdkTsQ_Auvd1FF-';
+    const PW_SESSION_KEY = 'sunny_kids_admin_pw';
+
+    const TAB_LABELS = {
+      plan: '今日计划',
+      alphabet: '学字母',
+      words: '学单词',
+      quiz: '趣味闯关',
+      spelling: '单词拼写',
+      sentence: '句型排词',
+      book: '绘本跟读',
+      shadow: '场景跟读'
+    };
+
+    const EVENT_LABELS = {
+      pageview: '打开页面',
+      tab_switch: '切换模块',
+      word_click: '点读单词',
+      book_pass: '完成绘本页',
+      shadow_pass: '完成跟读句',
+      game_pass: '完成闯关/问答',
+      daily_done: '完成每日计划'
+    };
+
+    let currentDays = 30;
+    let currentPw = sessionStorage.getItem(PW_SESSION_KEY) || '';
+
+    const $ = (id) => document.getElementById(id);
+
+    async function fetchStats(password, days) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/sunny_kids_get_stats`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        },
+        body: JSON.stringify({ p_password: password, p_days: days })
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        if (text.includes('invalid_password')) throw new Error('密码不正确，请重试');
+        throw new Error(`查询失败 (${res.status})`);
+      }
+      return res.json();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderDailyChart(daily) {
+      const box = $('dailyChart');
+      if (!daily || !daily.length) {
+        box.innerHTML = '<div class="empty">暂无访问数据</div>';
+        return;
+      }
+      const w = Math.max(680, daily.length * 26 + 54);
+      const h = 220;
+      const padL = 36, padR = 16, padT = 18, padB = 34;
+      const chartW = w - padL - padR;
+      const chartH = h - padT - padB;
+      const maxVal = Math.max(1, ...daily.map((d) => Math.max(d.pv || 0, d.uv || 0)));
+      const step = chartW / daily.length;
+      const barW = Math.max(6, Math.min(18, step * 0.56));
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="min-width:${Math.min(w, 640)}px;display:block;">`;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (chartH * i) / 4;
+        const val = Math.round(maxVal * (1 - i / 4));
+        svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3 3"/>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${val}</text>`;
+      }
+
+      const uvPoints = [];
+      daily.forEach((d, idx) => {
+        const cx = padL + step * idx + step / 2;
+        const pvH = ((d.pv || 0) / maxVal) * chartH;
+        const uvY = padT + chartH - ((d.uv || 0) / maxVal) * chartH;
+        uvPoints.push(`${cx.toFixed(1)},${uvY.toFixed(1)}`);
+        svg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${(padT + chartH - pvH).toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, pvH).toFixed(1)}" rx="3" fill="#3b82f6" opacity="0.82"><title>${d.visit_date}: PV ${d.pv}, UV ${d.uv}</title></rect>`;
+
+        const labelEvery = daily.length > 35 ? Math.ceil(daily.length / 10) : (daily.length > 16 ? 3 : 1);
+        if (idx % labelEvery === 0 || idx === daily.length - 1) {
+          const shortDate = String(d.visit_date || '').slice(5);
+          svg += `<text x="${cx.toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="10" fill="#64748b">${shortDate}</text>`;
+        }
+      });
+
+      svg += `<polyline fill="none" stroke="#ff7a59" stroke-width="2.5" stroke-linejoin="round" points="${uvPoints.join(' ')}" />`;
+      daily.forEach((d, idx) => {
+        const cx = padL + step * idx + step / 2;
+        const uvY = padT + chartH - ((d.uv || 0) / maxVal) * chartH;
+        svg += `<circle cx="${cx.toFixed(1)}" cy="${uvY.toFixed(1)}" r="3.2" fill="#ff7a59"><title>${d.visit_date}: UV ${d.uv}</title></circle>`;
+      });
+      svg += '</svg>';
+      box.innerHTML = svg;
+    }
+
+    function renderBars(elId, rows, { valueKey = 'count', labelFn = (x) => x, subFn = null, colorClass = '' } = {}) {
+      const box = $(elId);
+      if (!rows || !rows.length) {
+        box.innerHTML = '<div class="empty">暂无记录</div>';
+        return;
+      }
+      const max = Math.max(1, ...rows.map((r) => r[valueKey] || 0));
+      box.innerHTML = rows.map((r) => {
+        const val = r[valueKey] || 0;
+        const pct = Math.max(3, Math.round((val / max) * 100));
+        const rightText = subFn ? subFn(r) : `${val}`;
+        return `<div class="bar-row">
+          <div class="bar-name" title="${escapeHtml(labelFn(r.name))}">${escapeHtml(labelFn(r.name))}</div>
+          <div class="bar-track"><div class="bar-fill ${colorClass}" style="width:${pct}%"></div></div>
+          <div class="bar-num">${escapeHtml(rightText)}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function formatTime(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      return d.toLocaleString('zh-CN', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderDashboard(data) {
+      const s = data.summary || {};
+      $('kpiTodayUv').textContent = s.today_uv ?? 0;
+      $('kpiTodaySub').textContent = `今日 PV ${s.today_pv ?? 0} · 事件 ${s.today_events ?? 0}`;
+      $('kpiPeriodUv').textContent = s.period_uv ?? 0;
+      $('kpiPeriodSub').textContent = `近 ${data.days} 天 PV ${s.period_pv ?? 0}`;
+      $('kpiTotalUv').textContent = s.total_uv ?? 0;
+      $('kpiTotalSub').textContent = `累计 PV ${s.total_pv ?? 0}`;
+      $('kpiEvents').textContent = s.period_events ?? 0;
+      $('updatedAt').textContent = `数据更新时间：${formatTime(data.generated_at)}（北京时间按日统计）`;
+
+      renderDailyChart(data.daily || []);
+      renderBars('platformList', data.platforms, {
+        valueKey: 'uv',
+        colorClass: 'blue',
+        subFn: (r) => `${r.uv} 人 / ${r.pv} PV`
+      });
+      renderBars('deviceList', data.devices, {
+        valueKey: 'uv',
+        colorClass: 'mint',
+        subFn: (r) => `${r.uv} 人 / ${r.pv} PV`
+      });
+      renderBars('tabList', data.top_tabs, {
+        labelFn: (n) => TAB_LABELS[n] || n
+      });
+      renderBars('bookList', data.top_books, {
+        colorClass: 'blue',
+        labelFn: (n) => `绘本: ${n}`
+      });
+      renderBars('eventList', data.top_events, {
+        colorClass: 'mint',
+        labelFn: (n) => EVENT_LABELS[n] || n
+      });
+
+      const tbody = $('recentBody');
+      const devs = data.recent_devices || [];
+      if (!devs.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty">暂无访问记录，打开主站访问一次即可看到数据</td></tr>';
+      } else {
+        tbody.innerHTML = devs.map((d) => `<tr>
+          <td><code>${escapeHtml(d.device_short)}</code></td>
+          <td><span class="tag ${escapeHtml(d.platform)}">${escapeHtml(d.platform)}</span></td>
+          <td>${escapeHtml(d.device_label || '-')}</td>
+          <td>${d.age_level === 'explorer' ? '5-6岁进阶' : '4-5岁启蒙'}</td>
+          <td>${d.pv_count ?? 0}</td>
+          <td>${d.events_count ?? 0}</td>
+          <td>${formatTime(d.last_seen)}</td>
+        </tr>`).join('');
+      }
+    }
+
+    async function loadDashboard() {
+      $('updatedAt').textContent = '刷新中...';
+      try {
+        const data = await fetchStats(currentPw, currentDays);
+        $('loginView').classList.add('hidden');
+        $('dashView').classList.remove('hidden');
+        renderDashboard(data);
+      } catch (err) {
+        sessionStorage.removeItem(PW_SESSION_KEY);
+        currentPw = '';
+        $('dashView').classList.add('hidden');
+        $('loginView').classList.remove('hidden');
+        $('loginErr').textContent = err.message || '加载失败';
+      }
+    }
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = $('pwInput').value.trim();
+      if (!pw) return;
+      $('loginBtn').disabled = true;
+      $('loginErr').textContent = '';
+      try {
+        const data = await fetchStats(pw, currentDays);
+        currentPw = pw;
+        sessionStorage.setItem(PW_SESSION_KEY, pw);
+        $('loginView').classList.add('hidden');
+        $('dashView').classList.remove('hidden');
+        renderDashboard(data);
+      } catch (err) {
+        $('loginErr').textContent = err.message || '登录失败';
+      } finally {
+        $('loginBtn').disabled = false;
+      }
+    });
+
+    document.querySelectorAll('.range-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentDays = Number(btn.dataset.days) || 30;
+        document.querySelectorAll('.range-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        loadDashboard();
+      });
+    });
+
+    $('refreshBtn').addEventListener('click', loadDashboard);
+    $('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(PW_SESSION_KEY);
+      currentPw = '';
+      $('pwInput').value = '';
+      $('dashView').classList.add('hidden');
+      $('loginView').classList.remove('hidden');
+    });
+
+    if (currentPw) loadDashboard();
+  </script>
+</body>
+</html>
