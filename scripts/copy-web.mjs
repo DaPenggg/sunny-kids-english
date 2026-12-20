@@ -6,6 +6,7 @@ const outDir = path.join(root, 'www');
 const files = [
   'index.html',
   'styles.css',
+  'audio-map.js',
   'app.js',
   'manifest.json',
   'sw.js',
@@ -22,4 +23,8 @@ for (const file of files) {
     fs.copyFileSync(src, path.join(outDir, file));
   }
 }
-console.log(`Copied ${files.length} web asset(s) to www/`);
+const audioSrc = path.join(root, 'audio');
+if (fs.existsSync(audioSrc)) {
+  fs.cpSync(audioSrc, path.join(outDir, 'audio'), { recursive: true });
+}
+console.log(`Copied web assets + audio/ to www/`);

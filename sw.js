@@ -1,9 +1,10 @@
 // Sunny Kids 英语乐园 - Service Worker (offline cache for app shell)
-const CACHE_NAME = 'sunny-kids-v1';
+const CACHE_NAME = 'sunny-kids-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
+  './audio-map.js',
   './app.js',
   './manifest.json',
   './icon-192.png',
@@ -38,10 +39,19 @@ self.addEventListener('fetch', (event) => {
   // Do not intercept cross-origin audio/TTS requests
   if (url.origin !== self.location.origin) return;
 
-  // Icons: cache-first
-  if (url.pathname.endsWith('.png')) {
+  // Icons and MP3 audio: cache-first
+  if (url.pathname.endsWith('.png') || url.pathname.endsWith('.mp3')) {
     event.respondWith(
-      caches.match(req).then((cached) => cached || fetch(req))
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        });
+      })
     );
     return;
   }

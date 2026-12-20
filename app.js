@@ -455,10 +455,17 @@ function stopAllSpeech() {
 
 function getTtsUrls(text) {
   const clean = String(text || '').trim();
+  const norm = clean.toLowerCase();
+  const localUrl = window.AUDIO_MAP && window.AUDIO_MAP[norm];
   const isSingleWord = /^[A-Za-z]+(-[A-Za-z]+)?$/.test(clean);
   const googleUrl = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en-US&q=${encodeURIComponent(clean)}`;
   const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`;
-  return isSingleWord ? [youdaoUrl, googleUrl] : [googleUrl];
+  const list = [];
+  // Local pre-generated MP3 first (instant, works in China, iPad Safari, offline APK!)
+  if (localUrl) list.push(`./${localUrl}`);
+  if (isSingleWord) list.push(youdaoUrl, googleUrl);
+  else list.push(googleUrl);
+  return list;
 }
 
 function playAudioUrl(url, myId) {
