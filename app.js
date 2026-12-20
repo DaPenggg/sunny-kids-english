@@ -3474,14 +3474,20 @@ function initProfilesAndSync() {
     if (modal) modal.classList.add('hidden');
   };
 
+  const openProfileModal = () => {
+    sfxPop();
+    if (syncMsg) syncMsg.textContent = '';
+    if (addMsg) addMsg.textContent = '';
+    renderProfileModal();
+    modal.classList.remove('hidden');
+  };
+
   if (openBtn) {
-    openBtn.addEventListener('click', () => {
-      sfxPop();
-      if (syncMsg) syncMsg.textContent = '';
-      if (addMsg) addMsg.textContent = '';
-      renderProfileModal();
-      modal.classList.remove('hidden');
-    });
+    openBtn.addEventListener('click', openProfileModal);
+  }
+  const promoBtn = document.getElementById('familyPromoBtn');
+  if (promoBtn) {
+    promoBtn.addEventListener('click', openProfileModal);
   }
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   if (backdrop) backdrop.addEventListener('click', closeModal);
