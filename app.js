@@ -1130,6 +1130,8 @@ function switchTab(target) {
   } else if (target === 'shadow') {
     renderShadowSceneBar();
     renderShadowScene();
+  } else if (target === 'stickers') {
+    renderStickerHouse();
   }
 }
 

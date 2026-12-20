@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Sunny Kids 英语乐园 (4-6岁)</title>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <div class="bg-clouds" aria-hidden="true">
@@ -85,6 +85,10 @@
       <span class="tab-emoji">💬</span>
       <span>句型造句</span>
     </button>
+    <button class="tab-btn" data-tab="stickers" type="button">
+      <span class="tab-emoji">🎁</span>
+      <span>贴纸收集屋</span>
+    </button>
   </nav>
 
   <main class="container">
@@ -138,23 +142,6 @@
         <div id="streakCalendar" class="streak-calendar"></div>
       </div>
 
-      <!-- Sticker / Badge House -->
-      <div class="sticker-house">
-        <div class="sticker-header">
-          <div>
-            <h3>🎁 贴纸勋章收集屋</h3>
-            <p class="sticker-sub zh-hint">用学习攒下的小星星兑换可爱贴纸，点亮你的贴纸墙！</p>
-          </div>
-          <div class="sticker-stats">
-            <span id="stickerOwnedPill" class="progress-pill">已收集 0 / 16</span>
-            <span id="stickerStarPill" class="progress-pill warm">可用 ⭐ 0</span>
-          </div>
-        </div>
-
-        <div id="stickerBoard" class="sticker-board" aria-label="我的贴纸墙"></div>
-        <div id="stickerFeedback" class="sticker-feedback" aria-live="polite"></div>
-        <div id="stickerShopGrid" class="sticker-shop-grid"></div>
-      </div>
     </section>
 
     <!-- Section 2: Alphabet & Phonics -->
@@ -397,6 +384,26 @@
         </div>
       </div>
     </section>
+
+    <!-- Section 9: Sticker & Badge House -->
+    <section id="tab-stickers" class="panel" aria-labelledby="stickers-heading">
+      <div class="sticker-house">
+        <div class="sticker-header">
+          <div>
+            <h3 id="stickers-heading">🎁 贴纸勋章收集屋</h3>
+            <p class="sticker-sub zh-hint">用学习攒下的小星星兑换可爱贴纸，点亮你的贴纸墙！</p>
+          </div>
+          <div class="sticker-stats">
+            <span id="stickerOwnedPill" class="progress-pill">已收集 0 / 16</span>
+            <span id="stickerStarPill" class="progress-pill warm">可用 ⭐ 0</span>
+          </div>
+        </div>
+
+        <div id="stickerBoard" class="sticker-board" aria-label="我的贴纸墙"></div>
+        <div id="stickerFeedback" class="sticker-feedback" aria-live="polite"></div>
+        <div id="stickerShopGrid" class="sticker-shop-grid"></div>
+      </div>
+    </section>
   </main>
   </div>
 
@@ -498,9 +505,9 @@
 
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
 
-  <script src="audio-map.js?v=11"></script>
-  <script src="analytics.js?v=11"></script>
-  <script src="family-sync.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="audio-map.js?v=12"></script>
+  <script src="analytics.js?v=12"></script>
+  <script src="family-sync.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
