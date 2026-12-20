@@ -121,6 +121,126 @@ const CATEGORIES = [
       { word: 'Swim', zh: '游泳', emoji: '🏊' },
       { word: 'Sleep', zh: '睡觉', emoji: '😴' }
     ]
+  },
+  {
+    id: 'food',
+    name: '美味食物',
+    icon: '🍰',
+    items: [
+      { word: 'Milk', zh: '牛奶', emoji: '🥛' },
+      { word: 'Bread', zh: '面包', emoji: '🍞' },
+      { word: 'Egg', zh: '鸡蛋', emoji: '🥚' },
+      { word: 'Cake', zh: '蛋糕', emoji: '🎂' },
+      { word: 'Rice', zh: '米饭', emoji: '🍚' },
+      { word: 'Soup', zh: '汤', emoji: '🥣' },
+      { word: 'Cookie', zh: '饼干', emoji: '🍪' },
+      { word: 'Juice', zh: '果汁', emoji: '🧃' }
+    ]
+  },
+  {
+    id: 'vehicles',
+    name: '交通工具',
+    icon: '🚗',
+    items: [
+      { word: 'Car', zh: '小汽车', emoji: '🚗' },
+      { word: 'Bus', zh: '公交车', emoji: '🚌' },
+      { word: 'Bike', zh: '自行车', emoji: '🚲' },
+      { word: 'Train', zh: '火车', emoji: '🚂' },
+      { word: 'Plane', zh: '飞机', emoji: '✈️' },
+      { word: 'Boat', zh: '小船', emoji: '⛵' },
+      { word: 'Truck', zh: '卡车', emoji: '🚚' },
+      { word: 'Taxi', zh: '出租车', emoji: '🚕' }
+    ]
+  },
+  {
+    id: 'body',
+    name: '身体部位',
+    icon: '😊',
+    items: [
+      { word: 'Eye', zh: '眼睛', emoji: '👀' },
+      { word: 'Ear', zh: '耳朵', emoji: '👂' },
+      { word: 'Nose', zh: '鼻子', emoji: '👃' },
+      { word: 'Mouth', zh: '嘴巴', emoji: '👄' },
+      { word: 'Hand', zh: '小手', emoji: '✋' },
+      { word: 'Foot', zh: '小脚', emoji: '🦶' },
+      { word: 'Arm', zh: '手臂', emoji: '💪' },
+      { word: 'Head', zh: '头', emoji: '🙆' }
+    ]
+  },
+  {
+    id: 'family',
+    name: '幸福家庭',
+    icon: '👨‍👩‍👧',
+    items: [
+      { word: 'Mom', zh: '妈妈', emoji: '👩' },
+      { word: 'Dad', zh: '爸爸', emoji: '👨' },
+      { word: 'Baby', zh: '宝宝', emoji: '👶' },
+      { word: 'Sister', zh: '姐妹', emoji: '👧' },
+      { word: 'Brother', zh: '兄弟', emoji: '👦' },
+      { word: 'Grandma', zh: '奶奶/外婆', emoji: '👵' },
+      { word: 'Grandpa', zh: '爷爷/外公', emoji: '👴' },
+      { word: 'Friend', zh: '朋友', emoji: '🤝' }
+    ]
+  },
+  {
+    id: 'weather',
+    name: '天气自然',
+    icon: '☀️',
+    items: [
+      { word: 'Sun', zh: '太阳', emoji: '☀️' },
+      { word: 'Rain', zh: '下雨', emoji: '🌧️' },
+      { word: 'Snow', zh: '下雪', emoji: '❄️' },
+      { word: 'Wind', zh: '刮风', emoji: '💨' },
+      { word: 'Cloud', zh: '云朵', emoji: '☁️' },
+      { word: 'Rainbow', zh: '彩虹', emoji: '🌈' },
+      { word: 'Moon', zh: '月亮', emoji: '🌙' },
+      { word: 'Star', zh: '星星', emoji: '⭐' }
+    ]
+  },
+  {
+    id: 'clothes',
+    name: '衣服穿搭',
+    icon: '👕',
+    items: [
+      { word: 'Shirt', zh: '衬衫/T恤', emoji: '👕' },
+      { word: 'Dress', zh: '连衣裙', emoji: '👗' },
+      { word: 'Pants', zh: '裤子', emoji: '👖' },
+      { word: 'Coat', zh: '外套', emoji: '🧥' },
+      { word: 'Hat', zh: '帽子', emoji: '🧢' },
+      { word: 'Shoe', zh: '鞋子', emoji: '👟' },
+      { word: 'Sock', zh: '袜子', emoji: '🧦' },
+      { word: 'Scarf', zh: '围巾', emoji: '🧣' }
+    ]
+  },
+  {
+    id: 'home',
+    name: '我爱我家',
+    icon: '🏡',
+    items: [
+      { word: 'Bed', zh: '床', emoji: '🛏️' },
+      { word: 'Sofa', zh: '沙发', emoji: '🛋️' },
+      { word: 'Door', zh: '门', emoji: '🚪' },
+      { word: 'Window', zh: '窗户', emoji: '🪟' },
+      { word: 'Lamp', zh: '台灯', emoji: '💡' },
+      { word: 'Cup', zh: '杯子', emoji: '🥤' },
+      { word: 'Toy', zh: '玩具', emoji: '🧸' },
+      { word: 'Bath', zh: '浴缸', emoji: '🛁' }
+    ]
+  },
+  {
+    id: 'feelings',
+    name: '我的情绪',
+    icon: '💛',
+    items: [
+      { word: 'Happy', zh: '开心', emoji: '😄' },
+      { word: 'Sad', zh: '难过', emoji: '😢' },
+      { word: 'Angry', zh: '生气', emoji: '😠' },
+      { word: 'Scared', zh: '害怕', emoji: '😨' },
+      { word: 'Tired', zh: '累了', emoji: '🥱' },
+      { word: 'Hungry', zh: '饿了', emoji: '😋' },
+      { word: 'Shy', zh: '害羞', emoji: '😳' },
+      { word: 'Brave', zh: '勇敢', emoji: '🦸' }
+    ]
   }
 ];
 
@@ -137,7 +257,13 @@ const SPELLING_WORDS = {
     { word: 'duck', zh: '鸭子', emoji: '🦆' },
     { word: 'frog', zh: '青蛙', emoji: '🐸' },
     { word: 'lion', zh: '狮子', emoji: '🦁' },
-    { word: 'swim', zh: '游泳', emoji: '🏊' }
+    { word: 'swim', zh: '游泳', emoji: '🏊' },
+    { word: 'cake', zh: '蛋糕', emoji: '🎂' },
+    { word: 'milk', zh: '牛奶', emoji: '🥛' },
+    { word: 'rain', zh: '下雨', emoji: '🌧️' },
+    { word: 'star', zh: '星星', emoji: '⭐' },
+    { word: 'moon', zh: '月亮', emoji: '🌙' },
+    { word: 'home', zh: '家', emoji: '🏡' }
   ],
   hard: [
     { word: 'apple', zh: '苹果', emoji: '🍎' },
@@ -152,7 +278,13 @@ const SPELLING_WORDS = {
     { word: 'rabbit', zh: '兔子', emoji: '🐰' },
     { word: 'pencil', zh: '铅笔', emoji: '✏️' },
     { word: 'banana', zh: '香蕉', emoji: '🍌' },
-    { word: 'school', zh: '学校', emoji: '🏫' }
+    { word: 'school', zh: '学校', emoji: '🏫' },
+    { word: 'happy', zh: '开心', emoji: '😄' },
+    { word: 'train', zh: '火车', emoji: '🚂' },
+    { word: 'cloud', zh: '云朵', emoji: '☁️' },
+    { word: 'dress', zh: '连衣裙', emoji: '👗' },
+    { word: 'smile', zh: '微笑', emoji: '😊' },
+    { word: 'heart', zh: '爱心', emoji: '❤️' }
   ]
 };
 
@@ -166,7 +298,17 @@ const SENTENCES = [
   { tag: '颜色描述', emoji: '☀️', zh: '太阳是黄色的。', text: 'The sun is yellow.' },
   { tag: '日常动作', emoji: '📖', zh: '我们每天都阅读。', text: 'We read every day.' },
   { tag: '动物特征', emoji: '🐘', zh: '大象非常大。', text: 'The elephant is very big.' },
-  { tag: '礼貌用语', emoji: '🙏', zh: '非常感谢你。', text: 'Thank you very much.' }
+  { tag: '礼貌用语', emoji: '🙏', zh: '非常感谢你。', text: 'Thank you very much.' },
+  { tag: '起床问候', emoji: '🌞', zh: '早上好，妈妈！', text: 'Good morning mom.' },
+  { tag: '睡前道别', emoji: '🌙', zh: '晚安，做个好梦。', text: 'Good night sweet dreams.' },
+  { tag: '天气表达', emoji: '☀️', zh: '今天天气晴朗。', text: 'It is sunny today.' },
+  { tag: '穿搭建议', emoji: '🧥', zh: '穿上你的外套。', text: 'Put on your coat.' },
+  { tag: '情绪表达', emoji: '😄', zh: '我今天很开心。', text: 'I feel happy today.' },
+  { tag: '餐桌礼仪', emoji: '🥛', zh: '请给我一些牛奶。', text: 'Milk please thank you.' },
+  { tag: '分享友好', emoji: '🧸', zh: '我们一起玩吧！', text: 'Let us play together.' },
+  { tag: '家庭表达', emoji: '❤️', zh: '我爱我的家人。', text: 'I love my family.' },
+  { tag: '卫生习惯', emoji: '🫧', zh: '先去洗洗手。', text: 'Wash your hands first.' },
+  { tag: '生日祝福', emoji: '🎂', zh: '祝你生日快乐！', text: 'Happy birthday to you.' }
 ];
 
 // Picture Book Sets (10 themes x 10 words = 100 simple pages!)
@@ -340,19 +482,270 @@ const BOOK_SETS = [
       { word: 'grandpa', scene: '👴 📖 ❤️', bg: 'linear-gradient(145deg,#ffedd5,#fed7aa)', text: 'I hug grandpa.', zh: '我抱抱爷爷/外公。' },
       { word: 'friend', scene: '🤝 😄 🌈', bg: 'linear-gradient(145deg,#fef3c7,#bae6fd)', text: 'You are my friend.', zh: '你是我的好朋友。' }
     ]
+  },
+  {
+    id: 'morning',
+    name: '起床刷牙',
+    icon: '🌞',
+    pages: [
+      { word: 'sun', scene: '🌞 🪟 😊', bg: 'linear-gradient(145deg,#fff3b0,#ffd166)', text: 'Wake up, good morning.', zh: '醒醒啦，早上好。' },
+      { word: 'bed', scene: '🛏️ 🧸 ☀️', bg: 'linear-gradient(145deg,#e0f2fe,#bae6fd)', text: 'I make my bed.', zh: '我整理我的床。' },
+      { word: 'face', scene: '💧 😊 🫧', bg: 'linear-gradient(145deg,#caf0f8,#dff5ff)', text: 'I wash my face.', zh: '我洗一洗脸。' },
+      { word: 'teeth', scene: '🪥 😁 ✨', bg: 'linear-gradient(145deg,#d8f3dc,#bbf7d0)', text: 'I brush my teeth.', zh: '我刷一刷牙。' },
+      { word: 'hair', scene: '🪮 👧 ✨', bg: 'linear-gradient(145deg,#fce7f3,#fbcfe8)', text: 'I comb my hair.', zh: '我梳一梳头发。' },
+      { word: 'shirt', scene: '👕 👖 😄', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'I put on my shirt.', zh: '我穿上我的衣服。' },
+      { word: 'milk', scene: '🥛 🍞 😋', bg: 'linear-gradient(145deg,#fef9c3,#fde68a)', text: 'I drink warm milk.', zh: '我喝温牛奶。' },
+      { word: 'bag', scene: '🎒 🚪 👋', bg: 'linear-gradient(145deg,#ffedd5,#fed7aa)', text: 'Ready to go out.', zh: '准备好出门啦。' }
+    ]
+  },
+  {
+    id: 'bedtime',
+    name: '晚安睡前',
+    icon: '🌙',
+    pages: [
+      { word: 'night', scene: '🌃 🌙 ✨', bg: 'linear-gradient(145deg,#c7d2fe,#a5b4fc)', text: 'Good night, little star.', zh: '晚安，小星星。' },
+      { word: 'bath', scene: '🛁 🫧 🦆', bg: 'linear-gradient(145deg,#caf0f8,#bae6fd)', text: 'Take a warm bath.', zh: '洗个暖暖的澡。' },
+      { word: 'toy', scene: '🧸 📦 😊', bg: 'linear-gradient(145deg,#fde2e4,#fad2e1)', text: 'Clean up your toy.', zh: '收好你的玩具。' },
+      { word: 'book', scene: '📖 👨 👧', bg: 'linear-gradient(145deg,#fef3c7,#fde68a)', text: 'Read a bedtime book.', zh: '读一本睡前绘本。' },
+      { word: 'hug', scene: '🤗 ❤️ 😊', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'Give a big hug.', zh: '给一个大大的拥抱。' },
+      { word: 'lamp', scene: '💡 😴 🌙', bg: 'linear-gradient(145deg,#e0e7ff,#ddd6fe)', text: 'Turn off the lamp.', zh: '关掉小台灯。' },
+      { word: 'moon', scene: '🌙 ☁️ 💙', bg: 'linear-gradient(145deg,#dbeafe,#bfdbfe)', text: 'See the bright moon.', zh: '看看亮亮的月亮。' },
+      { word: 'sleep', scene: '🛏️ 😴 ⭐', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'Go to sleep now.', zh: '现在去睡觉啦。' }
+    ]
+  },
+  {
+    id: 'weather',
+    name: '今天天气',
+    icon: '🌈',
+    pages: [
+      { word: 'sunny', scene: '☀️ 😎 🌻', bg: 'linear-gradient(145deg,#fef08a,#fde047)', text: 'It is sunny today.', zh: '今天是晴天。' },
+      { word: 'cloudy', scene: '☁️ 🌤️ 🌿', bg: 'linear-gradient(145deg,#e2e8f0,#cbd5e1)', text: 'It is cloudy today.', zh: '今天是多云天。' },
+      { word: 'rainy', scene: '🌧️ ☂️ 🥾', bg: 'linear-gradient(145deg,#bae6fd,#7dd3fc)', text: 'It is rainy outside.', zh: '外面在下雨。' },
+      { word: 'windy', scene: '💨 🪁 🍃', bg: 'linear-gradient(145deg,#cffafe,#a5f3fc)', text: 'It is windy today.', zh: '今天刮风啦。' },
+      { word: 'snowy', scene: '❄️ ☃️ 🧤', bg: 'linear-gradient(145deg,#e0f2fe,#f8fafc)', text: 'It is snowy white.', zh: '外面下白雪了。' },
+      { word: 'hot', scene: '🥵 🍦 ☀️', bg: 'linear-gradient(145deg,#fed7aa,#fdba74)', text: 'I feel very hot.', zh: '我觉得好热。' },
+      { word: 'cold', scene: '🥶 🧣 ☕', bg: 'linear-gradient(145deg,#dbeafe,#bfdbfe)', text: 'It is very cold.', zh: '天气很冷。' },
+      { word: 'rainbow', scene: '🌈 ☁️ ✨', bg: 'linear-gradient(145deg,#fce7f3,#bae6fd)', text: 'Look at the rainbow.', zh: '快看那道彩虹！' }
+    ]
+  },
+  {
+    id: 'park',
+    name: '公园游乐场',
+    icon: '🛝',
+    pages: [
+      { word: 'park', scene: '🌳 🌼 ☀️', bg: 'linear-gradient(145deg,#d8f3dc,#b7e4c7)', text: 'We go to the park.', zh: '我们去公园玩。' },
+      { word: 'slide', scene: '🛝 😄 ✨', bg: 'linear-gradient(145deg,#fef3c7,#fde68a)', text: 'I love the slide.', zh: '我喜欢滑滑梯。' },
+      { word: 'swing', scene: '🌿 😊 🌤️', bg: 'linear-gradient(145deg,#e0f2fe,#bae6fd)', text: 'Push me on swing.', zh: '推我荡秋千吧。' },
+      { word: 'ball', scene: '⚽ 🏃 😄', bg: 'linear-gradient(145deg,#dcfce7,#86efac)', text: 'Kick the red ball.', zh: '踢这个红色的球。' },
+      { word: 'kite', scene: '🪁 💨 ☁️', bg: 'linear-gradient(145deg,#dbeafe,#93c5fd)', text: 'Fly a high kite.', zh: '把风筝放高高。' },
+      { word: 'run', scene: '🏃 👧 👦', bg: 'linear-gradient(145deg,#ffedd5,#fed7aa)', text: 'We run and jump.', zh: '我们跑跑跳跳。' },
+      { word: 'bench', scene: '🪑 🧃 🌳', bg: 'linear-gradient(145deg,#fef9c3,#e9edc9)', text: 'Rest on the bench.', zh: '在长椅上休息。' },
+      { word: 'bye', scene: '👋 🌇 😊', bg: 'linear-gradient(145deg,#fde2e4,#fed7aa)', text: 'Time to say bye.', zh: '该说再见回家啦。' }
+    ]
+  },
+  {
+    id: 'home',
+    name: '我爱我家',
+    icon: '🏡',
+    pages: [
+      { word: 'home', scene: '🏡 ❤️ ☀️', bg: 'linear-gradient(145deg,#ffedd5,#fed7aa)', text: 'Welcome to my home.', zh: '欢迎来到我的家。' },
+      { word: 'door', scene: '🚪 🔑 😊', bg: 'linear-gradient(145deg,#f5ebe0,#e3d5ca)', text: 'Open the big door.', zh: '打开大大的门。' },
+      { word: 'sofa', scene: '🛋️ 🐱 📺', bg: 'linear-gradient(145deg,#e0f2fe,#bae6fd)', text: 'Sit on the sofa.', zh: '坐在沙发上。' },
+      { word: 'window', scene: '🪟 🌳 ☀️', bg: 'linear-gradient(145deg,#caf0f8,#dff5ff)', text: 'Look out the window.', zh: '往窗外看一看。' },
+      { word: 'cup', scene: '🥤 💧 ✨', bg: 'linear-gradient(145deg,#dcfce7,#bbf7d0)', text: 'Here is my cup.', zh: '这是我的水杯。' },
+      { word: 'table', scene: '🍽️ 🥗 👨‍👩‍👧', bg: 'linear-gradient(145deg,#fef3c7,#fde68a)', text: 'Eat at the table.', zh: '在餐桌上吃饭。' },
+      { word: 'bed', scene: '🛏️ 💤 🌙', bg: 'linear-gradient(145deg,#e0e7ff,#ddd6fe)', text: 'My bed is soft.', zh: '我的床软软的。' },
+      { word: 'love', scene: '👨‍👩‍👧 ❤️ 🏡', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'I love my home.', zh: '我爱我的家。' }
+    ]
+  },
+  {
+    id: 'clothes',
+    name: '穿什么衣服',
+    icon: '👕',
+    pages: [
+      { word: 'shirt', scene: '👕 💙 😊', bg: 'linear-gradient(145deg,#dbeafe,#bfdbfe)', text: 'I wear a shirt.', zh: '我穿着一件T恤。' },
+      { word: 'dress', scene: '👗 🌸 👧', bg: 'linear-gradient(145deg,#fce7f3,#f9a8d4)', text: 'A pretty pink dress.', zh: '一条漂亮的粉裙子。' },
+      { word: 'pants', scene: '👖 🏃 ✨', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'Put on your pants.', zh: '穿上你的裤子。' },
+      { word: 'coat', scene: '🧥 💨 🍁', bg: 'linear-gradient(145deg,#ffedd5,#fed7aa)', text: 'Wear a warm coat.', zh: '穿上暖暖的外套。' },
+      { word: 'hat', scene: '🧢 ☀️ 😄', bg: 'linear-gradient(145deg,#fef3c7,#fde68a)', text: 'This is my hat.', zh: '这是我的帽子。' },
+      { word: 'shoe', scene: '👟 🦶 🚪', bg: 'linear-gradient(145deg,#dcfce7,#bbf7d0)', text: 'Put on your shoe.', zh: '穿上你的鞋子。' },
+      { word: 'sock', scene: '🧦 💛 😊', bg: 'linear-gradient(145deg,#fef9c3,#fde047)', text: 'Two soft yellow socks.', zh: '两只软软的黄袜子。' },
+      { word: 'scarf', scene: '🧣 ❄️ ☃️', bg: 'linear-gradient(145deg,#fee2e2,#fecaca)', text: 'A long red scarf.', zh: '一条长长的红围巾。' }
+    ]
+  },
+  {
+    id: 'feelings',
+    name: '我的小情绪',
+    icon: '😄',
+    pages: [
+      { word: 'happy', scene: '😄 🎉 ☀️', bg: 'linear-gradient(145deg,#fef08a,#fde68a)', text: 'I am happy today.', zh: '我今天很开心。' },
+      { word: 'sad', scene: '😢 🫂 💧', bg: 'linear-gradient(145deg,#dbeafe,#bfdbfe)', text: 'Do not feel sad.', zh: '不要难过哦。' },
+      { word: 'angry', scene: '😠 🌬️ 🧘', bg: 'linear-gradient(145deg,#fee2e2,#fecaca)', text: 'I feel angry now.', zh: '我现在有点生气。' },
+      { word: 'scared', scene: '😨 🤗 💡', bg: 'linear-gradient(145deg,#e0e7ff,#ddd6fe)', text: 'I am not scared.', zh: '我不害怕。' },
+      { word: 'tired', scene: '🥱 🛏️ 🌙', bg: 'linear-gradient(145deg,#f3e8ff,#e9d5ff)', text: 'I am so tired.', zh: '我觉得好累。' },
+      { word: 'hungry', scene: '😋 🍎 🍽️', bg: 'linear-gradient(145deg,#ffedd5,#fed7aa)', text: 'I am hungry now.', zh: '我现在饿了。' },
+      { word: 'shy', scene: '😳 🌸 😊', bg: 'linear-gradient(145deg,#fce7f3,#fbcfe8)', text: 'A little bit shy.', zh: '有一点点害羞。' },
+      { word: 'brave', scene: '🦸 ⭐ 💪', bg: 'linear-gradient(145deg,#dcfce7,#86efac)', text: 'I am very brave.', zh: '我非常勇敢！' }
+    ]
+  },
+  {
+    id: 'party',
+    name: '生日派对',
+    icon: '🎂',
+    pages: [
+      { word: 'party', scene: '🎉 🎈 🎶', bg: 'linear-gradient(145deg,#fce7f3,#fde68a)', text: 'It is a party.', zh: '今天有一场派对。' },
+      { word: 'cake', scene: '🎂 🍓 🕯️', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'A big birthday cake.', zh: '一个大大的生日蛋糕。' },
+      { word: 'balloon', scene: '🎈 🔴 🔵', bg: 'linear-gradient(145deg,#dbeafe,#fecaca)', text: 'I like the balloon.', zh: '我喜欢这个气球。' },
+      { word: 'gift', scene: '🎁 🎀 ✨', bg: 'linear-gradient(145deg,#f3e8ff,#ddd6fe)', text: 'Open the nice gift.', zh: '打开漂亮的礼物。' },
+      { word: 'sing', scene: '🎤 🎵 😄', bg: 'linear-gradient(145deg,#fef9c3,#fde047)', text: 'Sing the birthday song.', zh: '唱生日快乐歌。' },
+      { word: 'wish', scene: '🙏 🕯️ ⭐', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'Make a sweet wish.', zh: '许一个甜甜的愿望。' },
+      { word: 'juice', scene: '🧃 🍊 😋', bg: 'linear-gradient(145deg,#ffedd5,#fdba74)', text: 'Drink sweet orange juice.', zh: '喝甜甜的橙汁。' },
+      { word: 'thank', scene: '🙏 ❤️ 😊', bg: 'linear-gradient(145deg,#dcfce7,#bbf7d0)', text: 'Thank you my friends.', zh: '谢谢我的朋友们！' }
+    ]
   }
+];
+
+// Daily Conversation Shadowing Scenes (6 packs x 7 sentences = 42 sentences)
+const SHADOW_SCENES = [
+  {
+    id: 'greetings',
+    name: '打招呼与礼貌',
+    icon: '👋',
+    desc: '每天见人开口说，做最有礼貌的小太阳',
+    items: [
+      { emoji: '🌞', text: 'Good morning!', zh: '早上好！', tip: '起床时微笑着大声说' },
+      { emoji: '👋', text: 'Hello, my name is Coco.', zh: '你好，我叫可可。', tip: '可以把 Coco 换成自己的英文名' },
+      { emoji: '😊', text: 'How are you today?', zh: '你今天好吗？', tip: '问候小朋友或老师' },
+      { emoji: '😄', text: 'I am fine, thank you.', zh: '我很好，谢谢你。', tip: '记住礼貌加上 thank you' },
+      { emoji: '🙏', text: 'Please help me.', zh: '请帮帮我。', tip: '需要帮忙时用 please 更礼貌' },
+      { emoji: '🥺', text: 'I am sorry.', zh: '对不起。', tip: '不小心撞到人时马上说' },
+      { emoji: '🌙', text: 'See you tomorrow!', zh: '明天见！', tip: '放学回家挥挥手说再见' }
+    ]
+  },
+  {
+    id: 'dining',
+    name: '餐桌小礼仪',
+    icon: '🍽️',
+    desc: '吃饭喝水用得上，开心享用每一餐',
+    items: [
+      { emoji: '🫧', text: 'Wash your hands first.', zh: '先去洗洗手。', tip: '饭前好习惯' },
+      { emoji: '😋', text: 'I am hungry.', zh: '我饿了。', tip: '摸摸小肚子说一遍' },
+      { emoji: '🥛', text: 'I want some milk.', zh: '我想要一些牛奶。', tip: '把 milk 换成水或苹果也可以' },
+      { emoji: '✨', text: 'Yes, please.', zh: '好的，请给我。', tip: '点头微笑回答' },
+      { emoji: '🙅', text: 'No, thank you.', zh: '不用了，谢谢。', tip: '不想要时也礼貌说谢谢' },
+      { emoji: '🤤', text: 'This is very yummy!', zh: '这个真好吃！', tip: '夸一夸做饭的爸爸妈妈' },
+      { emoji: '😊', text: 'I am full now.', zh: '我吃饱啦。', tip: '吃完饭记得收拾碗筷' }
+    ]
+  },
+  {
+    id: 'feelings_talk',
+    name: '表达小情绪',
+    icon: '💛',
+    desc: '把开心难过说出来，爸爸妈妈更懂你',
+    items: [
+      { emoji: '😄', text: 'I feel happy today.', zh: '我今天很开心。', tip: '张开嘴巴笑出来' },
+      { emoji: '😢', text: 'I feel a little sad.', zh: '我有点难过。', tip: '难过可以告诉家人求抱抱' },
+      { emoji: '😠', text: 'I need a deep breath.', zh: '我需要深呼吸。', tip: '生气时跟着吸气呼气' },
+      { emoji: '😨', text: 'I am scared of the dark.', zh: '我有点怕黑。', tip: '说出来就不那么怕啦' },
+      { emoji: '🥱', text: 'I am very tired.', zh: '我觉得很累了。', tip: '困了就去床上休息' },
+      { emoji: '🤗', text: 'Can I have a hug?', zh: '可以抱抱我吗？', tip: '最温暖的魔法句子' },
+      { emoji: '🦸', text: 'I can try again!', zh: '我可以再试一次！', tip: '遇到困难给自己加油' }
+    ]
+  },
+  {
+    id: 'sharing',
+    name: '玩具与分享',
+    icon: '🧸',
+    desc: '和好朋友一起玩，学会轮流与分享',
+    items: [
+      { emoji: '🤝', text: 'Let us play together.', zh: '我们一起玩吧。', tip: '主动邀请小朋友' },
+      { emoji: '🎁', text: 'Here you are.', zh: '给你。', tip: '递玩具给朋友时说' },
+      { emoji: '⏳', text: 'It is my turn.', zh: '轮到我啦。', tip: '排好队耐心等待' },
+      { emoji: '👉', text: 'It is your turn now.', zh: '现在轮到你啦。', tip: '把机会让给好朋友' },
+      { emoji: '🙏', text: 'Thank you for sharing.', zh: '谢谢你的分享。', tip: '学会感谢别人' },
+      { emoji: '🚗', text: 'Can I play with that?', zh: '我可以玩那个吗？', tip: '先问一问再拿玩具' },
+      { emoji: '📦', text: 'Time to clean up.', zh: '该收玩具啦。', tip: '玩完一起整理房间' }
+    ]
+  },
+  {
+    id: 'weather_wear',
+    name: '天气与穿搭',
+    icon: '🌦️',
+    desc: '出门先看天，学会自己穿衣服',
+    items: [
+      { emoji: '🪟', text: 'Look at the sky.', zh: '看一看天空。', tip: '每天早上看看窗外' },
+      { emoji: '☀️', text: 'It is sunny and warm.', zh: '今天晴朗又温暖。', tip: '可以去户外玩耍啦' },
+      { emoji: '🌧️', text: 'It is raining outside.', zh: '外面在下雨。', tip: '别忘了带小雨伞' },
+      { emoji: '☂️', text: 'Take your umbrella.', zh: '带上你的雨伞。', tip: '下雨出门提醒家人' },
+      { emoji: '🧥', text: 'Put on your coat.', zh: '穿上你的外套。', tip: '天气凉了多穿一点' },
+      { emoji: '👟', text: 'I put on my shoes.', zh: '我穿好鞋子啦。', tip: '自己的事情自己做' },
+      { emoji: '🌈', text: 'I see a big rainbow!', zh: '我看见一道大彩虹！', tip: '雨过天晴最惊喜' }
+    ]
+  },
+  {
+    id: 'park_play',
+    name: '公园一起玩',
+    icon: '🛝',
+    desc: '户外撒欢学英语，跑跑跳跳更有趣',
+    items: [
+      { emoji: '🌳', text: 'Let us go to the park.', zh: '我们去公园吧。', tip: '出发前开心欢呼' },
+      { emoji: '🛝', text: 'I like the big slide.', zh: '我喜欢大滑梯。', tip: '滑滑梯注意安全' },
+      { emoji: '⚽', text: 'Kick the ball to me!', zh: '把球踢给我！', tip: '和朋友一起传球' },
+      { emoji: '🏃', text: 'Run fast like a lion.', zh: '像狮子一样快跑。', tip: '边做动作边跟读' },
+      { emoji: '🐦', text: 'Listen to the birds.', zh: '听一听小鸟唱歌。', tip: '闭上眼睛听自然声音' },
+      { emoji: '💧', text: 'Drink some water.', zh: '喝一点水吧。', tip: '跑累了记得补充水分' },
+      { emoji: '🏠', text: 'It is time to go home.', zh: '该回家啦。', tip: '和公园挥手说拜拜' }
+    ]
+  }
+];
+
+// 16 Redeemable Cute Stickers / Badges
+const STICKERS = [
+  { id: 'sun', emoji: '🌞', name: '小太阳', cost: 5 },
+  { id: 'chick', emoji: '🐥', name: '萌小鸡', cost: 8 },
+  { id: 'cat', emoji: '🐱', name: '开心猫', cost: 10 },
+  { id: 'dog', emoji: '🐶', name: '摇尾狗', cost: 10 },
+  { id: 'rabbit', emoji: '🐰', name: '跳跳兔', cost: 12 },
+  { id: 'icecream', emoji: '🍦', name: '甜筒冰', cost: 15 },
+  { id: 'cupcake', emoji: '🧁', name: '纸杯糕', cost: 15 },
+  { id: 'rainbow', emoji: '🌈', name: '七色彩虹', cost: 18 },
+  { id: 'butterfly', emoji: '🦋', name: '彩蝴蝶', cost: 20 },
+  { id: 'panda', emoji: '🐼', name: '国宝熊', cost: 22 },
+  { id: 'rocket', emoji: '🚀', name: '小火箭', cost: 25 },
+  { id: 'dino', emoji: '🦕', name: '乖恐龙', cost: 28 },
+  { id: 'unicorn', emoji: '🦄', name: '独角兽', cost: 32 },
+  { id: 'dolphin', emoji: '🐬', name: '聪明豚', cost: 35 },
+  { id: 'crown', emoji: '👑', name: '英语小王冠', cost: 40 },
+  { id: 'trophy', emoji: '🏆', name: '全能奖杯', cost: 50 }
 ];
 
 const PRAISE_WORDS = ['Great job!', 'Awesome!', 'Super star!', 'Well done!', 'You did it!'];
 
 // App State
+function getTodayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function safeJsonParse(raw, fallback) {
+  try {
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
 const state = {
   showZh: true,
   slowSpeech: true,
   stars: Number(localStorage.getItem('sunny_kids_stars') || 0),
+  ageLevel: localStorage.getItem('sunny_kids_age_level') || 'starter',
   activeCategory: 'animals',
   currentLetterIndex: 0,
-  quizMode: 'listen',
+  quizMode: 'map',
   quizAnswer: null,
   quizLocked: false,
   streak: 0,
@@ -371,8 +764,18 @@ const state = {
   sentLocked: false,
   bookSetId: 'zoo',
   bookPageIdx: 0,
-  bookPassed: JSON.parse(localStorage.getItem('sunny_kids_book_passed') || '{}'),
-  isRecording: false
+  bookPassed: safeJsonParse(localStorage.getItem('sunny_kids_book_passed'), {}),
+  bookAutoPlaying: false,
+  isRecording: false,
+  shadowSceneId: 'greetings',
+  shadowDone: safeJsonParse(localStorage.getItem('sunny_kids_shadow_done'), {}),
+  mapStars: safeJsonParse(localStorage.getItem('sunny_kids_map_stars'), {}),
+  activeStage: null, // { catId, name, icon, questions, index, correct }
+  stickers: safeJsonParse(localStorage.getItem('sunny_kids_stickers'), []),
+  streakDays: safeJsonParse(localStorage.getItem('sunny_kids_streak_days'), []),
+  daily: safeJsonParse(localStorage.getItem('sunny_kids_daily'), null),
+  memory: { cards: [], flipped: [], matchedPairs: 0, totalPairs: 4, moves: 0, locked: false },
+  bubble: { target: null, score: 0, streak: 0, roundLocked: false, items: [] }
 };
 
 // Audio: Web Speech + Web Audio chimes
@@ -680,9 +1083,12 @@ async function speak(text, onEnd, options = {}) {
 }
 
 function addStars(amount = 1) {
-  state.stars += amount;
+  state.stars = Math.max(0, state.stars + amount);
   localStorage.setItem('sunny_kids_stars', String(state.stars));
-  document.getElementById('starCount').textContent = state.stars;
+  const starEl = document.getElementById('starCount');
+  if (starEl) starEl.textContent = state.stars;
+  const stickerStarEl = document.getElementById('stickerStarPill');
+  if (stickerStarEl) stickerStarEl.textContent = `可用 ⭐ ${state.stars}`;
 }
 
 function launchConfetti() {
@@ -701,7 +1107,32 @@ function launchConfetti() {
 }
 
 // UI Init
+function switchTab(target) {
+  stopAbcReading();
+  stopBookAutoPlay();
+  stopRecording();
+  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
+
+  if (target === 'plan') {
+    renderPlanPanel();
+  } else if (target === 'quiz') {
+    setQuizMode(state.quizMode);
+  } else if (target === 'spelling' && !state.spellCurrent) {
+    loadSpellingWord();
+  } else if (target === 'sentence' && !state.sentCurrent) {
+    loadSentence();
+  } else if (target === 'book') {
+    renderBookSetBar();
+    renderBookPage();
+  } else if (target === 'shadow') {
+    renderShadowSceneBar();
+    renderShadowScene();
+  }
+}
+
 function init() {
+  ensureTodayDaily();
   document.getElementById('starCount').textContent = state.stars;
 
   // Top controls
@@ -724,23 +1155,12 @@ function init() {
   // Tabs
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      stopAbcReading();
       sfxPop();
-      const target = btn.dataset.tab;
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
-      if (target === 'quiz' && !state.quizAnswer) {
-        generateQuestion();
-      } else if (target === 'spelling' && !state.spellCurrent) {
-        loadSpellingWord();
-      } else if (target === 'sentence' && !state.sentCurrent) {
-        loadSentence();
-      } else if (target === 'book') {
-        renderBookPage();
-      }
+      switchTab(btn.dataset.tab);
     });
   });
 
+  initPlan();
   renderAlphabet();
   renderCategories();
   renderWords();
@@ -749,6 +1169,7 @@ function init() {
   initSpelling();
   initSentence();
   initBook();
+  initShadow();
   initTracingCanvas();
   initPwa();
 }
@@ -898,6 +1319,7 @@ function renderWords() {
       btn.classList.add('bounce');
       sfxPop();
       speak(item.word);
+      recordDailyWord(cat.id, item.word);
     });
     grid.appendChild(btn);
   });
@@ -1048,30 +1470,231 @@ function drawTraceGuide(upper, lower) {
   traceCtx.restore();
 }
 
-// Quiz Mini-Games
+// Quiz Mini-Games & Adventure Map
 function initQuiz() {
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.quizMode = btn.dataset.mode;
-      document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
       sfxPop();
-      generateQuestion();
+      state.activeStage = null;
+      setQuizMode(btn.dataset.mode);
     });
   });
 
   document.getElementById('quizSpeakBtn').addEventListener('click', () => {
     if (!state.quizAnswer) return;
-    if (state.quizMode === 'listen') {
-      speak(state.quizAnswer.word);
-    } else {
-      speak(`${state.quizAnswer.word}`);
-    }
+    speak(state.quizAnswer.word);
   });
 
   document.getElementById('nextQuestionBtn').addEventListener('click', () => {
     sfxPop();
-    generateQuestion();
+    if (state.activeStage) {
+      advanceStageQuestion();
+    } else {
+      generateQuestion();
+    }
   });
+
+  document.getElementById('backToMapBtn').addEventListener('click', () => {
+    sfxPop();
+    state.activeStage = null;
+    setQuizMode('map');
+  });
+
+  document.getElementById('memoryRestartBtn').addEventListener('click', () => {
+    sfxPop();
+    initMemoryGame();
+  });
+
+  document.getElementById('bubbleSpeakBtn').addEventListener('click', () => {
+    if (state.bubble.target) {
+      sfxPop();
+      speak(state.bubble.target.word);
+    }
+  });
+
+  document.getElementById('bubbleNextBtn').addEventListener('click', () => {
+    sfxPop();
+    nextBubbleRound();
+  });
+}
+
+function setQuizMode(mode) {
+  state.quizMode = mode;
+  document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+
+  const mapArea = document.getElementById('quizMapArea');
+  const classicArea = document.getElementById('quizClassicArea');
+  const memArea = document.getElementById('quizMemoryArea');
+  const bubArea = document.getElementById('quizBubbleArea');
+  const stageBanner = document.getElementById('quizStageBanner');
+
+  mapArea.classList.add('hidden');
+  classicArea.classList.add('hidden');
+  memArea.classList.add('hidden');
+  bubArea.classList.add('hidden');
+
+  if (mode === 'map' && !state.activeStage) {
+    mapArea.classList.remove('hidden');
+    renderStageMap();
+  } else if (mode === 'memory') {
+    memArea.classList.remove('hidden');
+    if (state.memory.cards.length === 0) initMemoryGame();
+  } else if (mode === 'bubble') {
+    bubArea.classList.remove('hidden');
+    if (!state.bubble.target) nextBubbleRound();
+  } else {
+    classicArea.classList.remove('hidden');
+    stageBanner.classList.toggle('hidden', !state.activeStage);
+    if (!state.activeStage && !state.quizAnswer) {
+      generateQuestion();
+    } else if (!state.activeStage) {
+      generateQuestion();
+    }
+  }
+}
+
+function isStageUnlocked(idx) {
+  if (idx === 0) return true;
+  const prevCat = CATEGORIES[idx - 1];
+  return Boolean(prevCat && state.mapStars[prevCat.id] > 0);
+}
+
+function renderStageMap() {
+  const grid = document.getElementById('stageMapGrid');
+  grid.innerHTML = '';
+
+  let clearedCount = 0;
+  let totalStars = 0;
+  CATEGORIES.forEach((cat, idx) => {
+    const stars = state.mapStars[cat.id] || 0;
+    if (stars > 0) clearedCount += 1;
+    totalStars += stars;
+    const unlocked = isStageUnlocked(idx);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `stage-card ${stars > 0 ? 'cleared' : ''} ${unlocked ? '' : 'locked'}`;
+    btn.disabled = !unlocked;
+    const starIcons = stars > 0
+      ? '⭐'.repeat(stars) + '☆'.repeat(3 - stars)
+      : (unlocked ? '☆☆☆' : '🔒');
+    btn.innerHTML = `
+      <span class="stage-num">第 ${idx + 1} 关</span>
+      <span class="stage-icon">${cat.icon}</span>
+      <span class="stage-name">${cat.name}${stars === 3 ? ' 🏆' : ''}</span>
+      <span class="stage-stars">${starIcons}</span>
+    `;
+    if (unlocked) {
+      btn.addEventListener('click', () => {
+        sfxPop();
+        startStageQuiz(cat);
+      });
+    }
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('mapProgressText').textContent = `已通关: ${clearedCount} / ${CATEGORIES.length} 关`;
+  document.getElementById('mapTotalStars').textContent = `地图星星: ${totalStars} / ${CATEGORIES.length * 3}`;
+}
+
+function startStageQuiz(cat) {
+  const pool = shuffle(cat.items);
+  const questions = pool.slice(0, 5);
+  state.activeStage = {
+    catId: cat.id,
+    name: cat.name,
+    icon: cat.icon,
+    questions,
+    index: 0,
+    correct: 0
+  };
+  state.quizMode = 'map';
+  const mapArea = document.getElementById('quizMapArea');
+  const classicArea = document.getElementById('quizClassicArea');
+  const stageBanner = document.getElementById('quizStageBanner');
+  mapArea.classList.add('hidden');
+  classicArea.classList.remove('hidden');
+  stageBanner.classList.remove('hidden');
+  renderStageQuestion();
+}
+
+function renderStageQuestion() {
+  const st = state.activeStage;
+  if (!st) return;
+  state.quizLocked = false;
+
+  document.getElementById('stageBannerTitle').textContent = `${st.icon} ${st.name}岛`;
+  document.getElementById('stageQuestionPill').textContent = `第 ${st.index + 1} / ${st.questions.length} 题`;
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizWordPicture').classList.add('hidden');
+  document.getElementById('quizPromptText').textContent = '听一听，找出这一关的单词！';
+  document.getElementById('quizSpeakLabel').textContent = '听发音';
+  document.getElementById('nextQuestionBtn').textContent =
+    st.index + 1 >= st.questions.length ? '查看成绩 🏆' : '下一题 ➡️';
+
+  const cat = CATEGORIES.find((c) => c.id === st.catId);
+  const answer = st.questions[st.index];
+  const distractors = shuffle((cat ? cat.items : getAllWordItems()).filter((x) => x.word !== answer.word)).slice(0, 3);
+  const choices = shuffle([answer, ...distractors]);
+  state.quizAnswer = answer;
+
+  const optionsEl = document.getElementById('quizOptions');
+  optionsEl.innerHTML = '';
+  choices.forEach((item) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quiz-option';
+    const visual = item.colorHex
+      ? `<span class="color-blob" style="background:${item.colorHex};width:52px;height:52px;border-radius:50%;display:inline-block;"></span>`
+      : `<span class="opt-emoji">${item.emoji}</span>`;
+    btn.innerHTML = `
+      ${visual}
+      <span class="opt-label zh-hint">${item.zh}</span>
+    `;
+    btn.addEventListener('click', () => handleAnswer(btn, item.word === answer.word, answer.word));
+    optionsEl.appendChild(btn);
+  });
+
+  setTimeout(() => speak(answer.word), 200);
+}
+
+function advanceStageQuestion() {
+  const st = state.activeStage;
+  if (!st) return;
+  if (!state.quizLocked) {
+    const fb = document.getElementById('quizFeedback');
+    fb.textContent = '先选一个答案再继续哦～';
+    fb.className = 'quiz-feedback try';
+    return;
+  }
+  if (st.index + 1 >= st.questions.length) {
+    const earned = st.correct >= 5 ? 3 : st.correct >= 3 ? 2 : 1;
+    const prev = state.mapStars[st.catId] || 0;
+    if (earned > prev) {
+      state.mapStars[st.catId] = earned;
+      localStorage.setItem('sunny_kids_map_stars', JSON.stringify(state.mapStars));
+    }
+    const bonus = earned === 3 ? 4 : earned === 2 ? 2 : 1;
+    addStars(bonus);
+    sfxCorrect();
+    launchConfetti();
+    recordDailyQuiz('map', 1);
+
+    const fb = document.getElementById('quizFeedback');
+    fb.textContent = `🏆 闯关成功！答对 ${st.correct}/${st.questions.length} 题，获得 ${'⭐'.repeat(earned)} (+${bonus} 星星)`;
+    fb.className = 'quiz-feedback good';
+    speak('You did it!');
+
+    setTimeout(() => {
+      state.activeStage = null;
+      document.getElementById('nextQuestionBtn').textContent = '下一题 ➡️';
+      setQuizMode('map');
+    }, 1500);
+  } else {
+    st.index += 1;
+    renderStageQuestion();
+  }
 }
 
 function shuffle(arr) {
@@ -1095,6 +1718,7 @@ function getAllWordItems() {
 
 function generateQuestion() {
   state.quizLocked = false;
+  document.getElementById('nextQuestionBtn').textContent = '下一题 ➡️';
   const feedback = document.getElementById('quizFeedback');
   feedback.textContent = '';
   feedback.className = 'quiz-feedback';
@@ -1169,6 +1793,11 @@ function handleAnswer(btn, isRight, praiseWord) {
   if (isRight) {
     state.quizLocked = true;
     state.streak += 1;
+    if (state.activeStage) {
+      state.activeStage.correct += 1;
+    } else {
+      recordDailyQuiz('quiz', 1);
+    }
     btn.classList.add('correct');
     sfxCorrect();
     addStars(1);
@@ -1187,6 +1816,172 @@ function handleAnswer(btn, isRight, praiseWord) {
     feedback.className = 'quiz-feedback try';
     speak('Try again');
     setTimeout(() => btn.classList.remove('wrong'), 450);
+  }
+}
+
+// Mini-Game: Memory Flip Cards
+function initMemoryGame() {
+  const pairCount = state.ageLevel === 'explorer' ? 6 : 4;
+  const pool = shuffle(getAllWordItems()).slice(0, pairCount);
+  const cards = [];
+  pool.forEach((item) => {
+    cards.push({ id: `${item.word}-word`, key: item.word, type: 'word', text: item.word, emoji: item.emoji, matched: false, flipped: false });
+    cards.push({ id: `${item.word}-pic`, key: item.word, type: 'pic', text: item.word, emoji: item.emoji, matched: false, flipped: false });
+  });
+  state.memory = {
+    cards: shuffle(cards),
+    flipped: [],
+    matchedPairs: 0,
+    totalPairs: pairCount,
+    moves: 0,
+    locked: false
+  };
+  document.getElementById('memoryFeedback').textContent = '';
+  document.getElementById('memoryFeedback').className = 'quiz-feedback';
+  renderMemoryGrid();
+}
+
+function renderMemoryGrid() {
+  const grid = document.getElementById('memoryGrid');
+  grid.innerHTML = '';
+  document.getElementById('memoryMoves').textContent = `步数: ${state.memory.moves}`;
+  document.getElementById('memoryPairs').textContent = `配对: ${state.memory.matchedPairs} / ${state.memory.totalPairs}`;
+
+  state.memory.cards.forEach((card, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `mem-card ${card.flipped ? 'flipped' : ''} ${card.matched ? 'matched' : ''}`;
+    btn.innerHTML = `
+      <div class="mem-inner">
+        <div class="mem-face mem-front">?</div>
+        <div class="mem-face mem-back">
+          ${card.type === 'pic'
+            ? `<span class="mem-emoji">${card.emoji}</span>`
+            : `<span class="mem-word">${card.text}</span>`}
+        </div>
+      </div>
+    `;
+    btn.addEventListener('click', () => handleMemoryFlip(idx));
+    grid.appendChild(btn);
+  });
+}
+
+function handleMemoryFlip(idx) {
+  const m = state.memory;
+  if (m.locked) return;
+  const card = m.cards[idx];
+  if (!card || card.flipped || card.matched) return;
+
+  card.flipped = true;
+  m.flipped.push(idx);
+  sfxPop();
+  speak(card.key);
+  renderMemoryGrid();
+
+  if (m.flipped.length < 2) return;
+  m.moves += 1;
+  m.locked = true;
+  const [i1, i2] = m.flipped;
+  const c1 = m.cards[i1];
+  const c2 = m.cards[i2];
+
+  if (c1.key === c2.key) {
+    c1.matched = true;
+    c2.matched = true;
+    m.matchedPairs += 1;
+    m.flipped = [];
+    m.locked = false;
+    sfxCorrect();
+    renderMemoryGrid();
+
+    if (m.matchedPairs >= m.totalPairs) {
+      addStars(3);
+      launchConfetti();
+      recordDailyQuiz('memory', 1);
+      const fb = document.getElementById('memoryFeedback');
+      fb.textContent = `🎉 全部配对成功！用了 ${m.moves} 步，+3 星星`;
+      fb.className = 'quiz-feedback good';
+      speak('Awesome!');
+    }
+  } else {
+    setTimeout(() => {
+      c1.flipped = false;
+      c2.flipped = false;
+      m.flipped = [];
+      m.locked = false;
+      sfxWrong();
+      renderMemoryGrid();
+    }, 850);
+  }
+}
+
+// Mini-Game: Pop the Bubble
+const BUBBLE_COLORS = ['#93c5fd', '#fca5a5', '#fde047', '#86efac', '#d8b4fe', '#fdba74', '#f9a8d4'];
+
+function nextBubbleRound() {
+  const count = state.ageLevel === 'explorer' ? 7 : 5;
+  const pool = shuffle(getAllWordItems()).slice(0, count);
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  state.bubble.items = pool;
+  state.bubble.target = target;
+  state.bubble.roundLocked = false;
+
+  const fb = document.getElementById('bubbleFeedback');
+  fb.textContent = '';
+  fb.className = 'quiz-feedback';
+  document.getElementById('bubbleScore').textContent = `命中: ${state.bubble.score}`;
+  document.getElementById('bubbleStreak').textContent = `连中: ${state.bubble.streak}`;
+
+  const arena = document.getElementById('bubbleArena');
+  arena.innerHTML = '';
+  pool.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bubble-btn';
+    btn.style.setProperty('--bubble-color', BUBBLE_COLORS[idx % BUBBLE_COLORS.length]);
+    btn.style.animationDelay = `${(idx * 0.35).toFixed(2)}s`;
+    btn.innerHTML = `
+      <span class="bub-emoji">${item.emoji}</span>
+      <span class="bub-label zh-hint">${item.zh}</span>
+    `;
+    btn.addEventListener('click', () => handleBubblePop(btn, item));
+    arena.appendChild(btn);
+  });
+
+  setTimeout(() => speak(target.word), 200);
+}
+
+function handleBubblePop(btn, item) {
+  const b = state.bubble;
+  if (b.roundLocked || !b.target) return;
+  const fb = document.getElementById('bubbleFeedback');
+  if (item.word === b.target.word) {
+    b.roundLocked = true;
+    b.score += 1;
+    b.streak += 1;
+    btn.classList.add('popped');
+    sfxCorrect();
+    addStars(1);
+    launchConfetti();
+    recordDailyQuiz('bubble', 1);
+    document.getElementById('bubbleScore').textContent = `命中: ${b.score}`;
+    document.getElementById('bubbleStreak').textContent = `连中: ${b.streak}`;
+    const praise = PRAISE_WORDS[Math.floor(Math.random() * PRAISE_WORDS.length)];
+    fb.textContent = `🎈 砰！${praise} 是 ${item.word}！+1 星星`;
+    fb.className = 'quiz-feedback good';
+    speak(`${praise} ${item.word}`);
+    setTimeout(() => {
+      if (state.quizMode === 'bubble') nextBubbleRound();
+    }, 1250);
+  } else {
+    b.streak = 0;
+    document.getElementById('bubbleStreak').textContent = `连中: ${b.streak}`;
+    btn.classList.add('wrong');
+    sfxWrong();
+    fb.textContent = '不是这个泡泡哦，再听一遍试试～';
+    fb.className = 'quiz-feedback try';
+    speak(b.target.word);
+    setTimeout(() => btn.classList.remove('wrong'), 420);
   }
 }
 
@@ -1487,25 +2282,12 @@ function saveBookProgress() {
 }
 
 function initBook() {
-  const setBar = document.getElementById('bookSetBar');
-  setBar.innerHTML = '';
-  BOOK_SETS.forEach((set) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `cat-btn ${set.id === state.bookSetId ? 'active' : ''}`;
-    btn.textContent = `${set.icon} ${set.name}`;
-    btn.addEventListener('click', () => {
-      stopRecording();
-      state.bookSetId = set.id;
-      state.bookPageIdx = 0;
-      setBar.querySelectorAll('.cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      sfxPop();
-      renderBookPage();
-    });
-    setBar.appendChild(btn);
-  });
+  renderBookSetBar();
+  const totalBadge = document.getElementById('bookTotalBadge');
+  if (totalBadge) totalBadge.textContent = `共 ${BOOK_SETS.length} 套绘本`;
 
   document.getElementById('bookListenBtn').addEventListener('click', (e) => {
+    stopBookAutoPlay();
     stopRecording();
     sfxPop();
     const page = getActiveBookSet().pages[state.bookPageIdx];
@@ -1515,7 +2297,17 @@ function initBook() {
     });
   });
 
+  document.getElementById('bookAutoBtn').addEventListener('click', () => {
+    sfxPop();
+    if (state.bookAutoPlaying) {
+      stopBookAutoPlay();
+    } else {
+      startBookAutoPlay();
+    }
+  });
+
   document.getElementById('bookWordBtn').addEventListener('click', (e) => {
+    stopBookAutoPlay();
     stopRecording();
     sfxPop();
     const page = getActiveBookSet().pages[state.bookPageIdx];
@@ -1526,6 +2318,7 @@ function initBook() {
   });
 
   document.getElementById('bookMicBtn').addEventListener('click', () => {
+    stopBookAutoPlay();
     if (state.isRecording) {
       stopRecording();
     } else {
@@ -1538,6 +2331,7 @@ function initBook() {
   });
 
   document.getElementById('bookPrevBtn').addEventListener('click', () => {
+    stopBookAutoPlay();
     stopRecording();
     const set = getActiveBookSet();
     state.bookPageIdx = (state.bookPageIdx - 1 + set.pages.length) % set.pages.length;
@@ -1546,12 +2340,88 @@ function initBook() {
   });
 
   document.getElementById('bookNextBtn').addEventListener('click', () => {
+    stopBookAutoPlay();
     stopRecording();
     const set = getActiveBookSet();
     state.bookPageIdx = (state.bookPageIdx + 1) % set.pages.length;
     sfxPop();
     renderBookPage();
   });
+}
+
+function renderBookSetBar() {
+  const setBar = document.getElementById('bookSetBar');
+  if (!setBar) return;
+  setBar.innerHTML = '';
+  BOOK_SETS.forEach((set) => {
+    const passed = set.pages.filter((_, i) => state.bookPassed[getBookKey(set.id, i)]).length;
+    const isDone = passed >= set.pages.length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `cat-btn ${set.id === state.bookSetId ? 'active' : ''} ${isDone ? 'done' : ''}`;
+    btn.innerHTML = `${set.icon} ${set.name}${passed > 0 ? `<span class="chip-badge">${isDone ? '✓' : `${passed}/${set.pages.length}`}</span>` : ''}`;
+    btn.addEventListener('click', () => {
+      stopBookAutoPlay();
+      stopRecording();
+      state.bookSetId = set.id;
+      state.bookPageIdx = 0;
+      renderBookSetBar();
+      sfxPop();
+      renderBookPage();
+    });
+    setBar.appendChild(btn);
+  });
+}
+
+let bookAutoTimer = null;
+
+function startBookAutoPlay() {
+  stopRecording();
+  state.bookAutoPlaying = true;
+  const autoBtn = document.getElementById('bookAutoBtn');
+  if (autoBtn) {
+    autoBtn.classList.add('playing');
+    autoBtn.textContent = '⏹ 停止连读';
+  }
+
+  const playCurrent = () => {
+    if (!state.bookAutoPlaying) return;
+    const set = getActiveBookSet();
+    const page = set.pages[state.bookPageIdx];
+    renderBookPage();
+    speak(page.text, () => {
+      if (!state.bookAutoPlaying) return;
+      bookAutoTimer = setTimeout(() => {
+        if (!state.bookAutoPlaying) return;
+        if (state.bookPageIdx + 1 >= set.pages.length) {
+          stopBookAutoPlay();
+          const box = document.getElementById('bookDetectBox');
+          if (box) {
+            box.className = 'book-detect-box good';
+            box.textContent = `🎉 《${set.name}》全套绘本连读完成啦！`;
+          }
+          launchConfetti();
+        } else {
+          state.bookPageIdx += 1;
+          playCurrent();
+        }
+      }, 950);
+    });
+  };
+  playCurrent();
+}
+
+function stopBookAutoPlay() {
+  state.bookAutoPlaying = false;
+  if (bookAutoTimer) {
+    clearTimeout(bookAutoTimer);
+    bookAutoTimer = null;
+  }
+  const autoBtn = document.getElementById('bookAutoBtn');
+  if (autoBtn) {
+    autoBtn.classList.remove('playing');
+    autoBtn.textContent = '▶️ 自动连读';
+  }
 }
 
 function renderBookPage() {
@@ -1578,7 +2448,7 @@ function renderBookPage() {
     ? '✅ 这一页已经跟读通过啦！可以再读一遍巩固，或翻到下一页。'
     : '<div class="detect-tip zh-hint">点击「🎤 跟读检测」，大声读出上面的英文短句～</div>';
 
-  // Progress dots 1..10
+  // Progress dots 1..N
   const dots = document.getElementById('bookPageDots');
   dots.innerHTML = '';
   set.pages.forEach((_, idx) => {
@@ -1590,6 +2460,7 @@ function renderBookPage() {
     dot.textContent = idx + 1;
     dot.title = set.pages[idx].word;
     dot.addEventListener('click', () => {
+      stopBookAutoPlay();
       stopRecording();
       state.bookPageIdx = idx;
       sfxPop();
@@ -1609,21 +2480,18 @@ function normalizeWords(str) {
     .filter(Boolean);
 }
 
-function startReadAloudCheck() {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const box = document.getElementById('bookDetectBox');
-  const micBtn = document.getElementById('bookMicBtn');
-  const selfBtn = document.getElementById('bookSelfCheckBtn');
-  const page = getActiveBookSet().pages[state.bookPageIdx];
+// Shared Speech Recognition Helper (reused by Picture Book & Scene Shadowing)
+let activeMicBtn = null;
+let activeMicDefaultLabel = '🎤 跟读检测';
 
+function runSpeechCheck({ targetText, targetWord = '', micBtn = null, defaultLabel = '🎤 跟读检测', onNoSupport, onStart, onResult, onError }) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
-    box.className = 'book-detect-box mid';
-    box.innerHTML = '当前浏览器暂不支持麦克风语音检测（建议使用电脑或安卓的 <b>Chrome / Edge</b>）。你也可以先听示范跟读，再点下方「我读好啦」记录进度！';
-    selfBtn.classList.remove('hidden');
+    if (onNoSupport) onNoSupport();
     return;
   }
 
-  // Stop any TTS before listening so mic doesn't hear speaker output
+  stopRecording();
   stopAllSpeech();
   sfxPop();
 
@@ -1633,17 +2501,19 @@ function startReadAloudCheck() {
   recognition.maxAlternatives = 3;
 
   state.isRecording = true;
-  micBtn.classList.add('recording');
-  micBtn.textContent = '⏹ 正在听...点此停止';
-  box.className = 'book-detect-box';
-  box.innerHTML = `🎙️ 请大声读出：<b>${page.text}</b>`;
+  activeMicBtn = micBtn;
+  activeMicDefaultLabel = defaultLabel;
+  if (micBtn) {
+    micBtn.classList.add('recording');
+    micBtn.textContent = '⏹ 正在听...';
+  }
+  if (onStart) onStart();
 
   recognition.onresult = (event) => {
     const alts = Array.from(event.results[0] || []);
-    const targetWords = normalizeWords(page.text);
-    const targetWordLower = page.word.toLowerCase();
+    const targetWords = normalizeWords(targetText);
+    const targetWordLower = String(targetWord || '').toLowerCase();
 
-    // Pick the alternative with the highest word overlap
     let bestTranscript = alts[0] ? alts[0].transcript : '';
     let bestScore = -1;
     let bestMatched = new Set();
@@ -1668,41 +2538,23 @@ function startReadAloudCheck() {
     });
 
     const pct = Math.round(bestScore * 100);
-    const hitTargetWord = bestMatched.has(targetWordLower) ||
-      normalizeWords(bestTranscript).some((w) => w.startsWith(targetWordLower.slice(0, Math.max(3, targetWordLower.length - 1))));
+    const hitTargetWord = targetWordLower
+      ? bestMatched.has(targetWordLower) ||
+        normalizeWords(bestTranscript).some((w) => w.startsWith(targetWordLower.slice(0, Math.max(3, targetWordLower.length - 1))))
+      : pct >= 50;
 
     const wordChips = targetWords
       .map((w) => `<span class="dw-chip ${bestMatched.has(w) ? 'ok' : 'miss'}">${w}</span>`)
       .join('');
 
-    if (pct >= 70 || (pct >= 50 && hitTargetWord)) {
-      box.className = 'book-detect-box good';
-      box.innerHTML = `<div>🎉 读得太棒啦！匹配度 <b>${pct}%</b>（听到：${bestTranscript}）</div><div class="detect-words">${wordChips}</div>`;
-      markBookPagePassed('mic');
-    } else if (hitTargetWord || pct >= 35) {
-      box.className = 'book-detect-box mid';
-      box.innerHTML = `<div>👍 听到你读出了关键内容（匹配度 <b>${pct}%</b>：${bestTranscript}），再跟读一次试试看！</div><div class="detect-words">${wordChips}</div>`;
-      sfxPop();
-      selfBtn.classList.remove('hidden');
-    } else {
-      box.className = 'book-detect-box bad';
-      box.innerHTML = `<div>没太听清呢（听到：${bestTranscript || '空'}），先点「听它讲」再读一遍吧！</div><div class="detect-words">${wordChips}</div>`;
-      sfxWrong();
-      selfBtn.classList.remove('hidden');
+    if (onResult) {
+      onResult({ pct, bestTranscript, wordChips, hitTargetWord, passed: pct >= 70 || (pct >= 50 && hitTargetWord) });
     }
   };
 
   recognition.onerror = (err) => {
     const code = err && err.error;
-    box.className = 'book-detect-box mid';
-    if (code === 'not-allowed' || code === 'service-not-allowed') {
-      box.innerHTML = '没有获得麦克风权限，请在浏览器地址栏允许麦克风后再试。';
-    } else if (code === 'no-speech') {
-      box.innerHTML = '没有听到声音哦，靠近麦克风大声读试试～';
-    } else {
-      box.innerHTML = `语音检测暂时不可用（${code || 'error'}），可以点「我读好啦」手动打卡。`;
-    }
-    selfBtn.classList.remove('hidden');
+    if (onError) onError(code);
   };
 
   recognition.onend = () => {
@@ -1716,6 +2568,57 @@ function startReadAloudCheck() {
   }
 }
 
+function startReadAloudCheck() {
+  const box = document.getElementById('bookDetectBox');
+  const micBtn = document.getElementById('bookMicBtn');
+  const selfBtn = document.getElementById('bookSelfCheckBtn');
+  const page = getActiveBookSet().pages[state.bookPageIdx];
+
+  runSpeechCheck({
+    targetText: page.text,
+    targetWord: page.word,
+    micBtn,
+    defaultLabel: '🎤 跟读检测',
+    onNoSupport: () => {
+      box.className = 'book-detect-box mid';
+      box.innerHTML = '当前浏览器暂不支持麦克风语音检测（建议使用 <b>Chrome / Edge</b>）。你也可以先听示范跟读，再点下方「我读好啦」记录进度！';
+      selfBtn.classList.remove('hidden');
+    },
+    onStart: () => {
+      box.className = 'book-detect-box';
+      box.innerHTML = `🎙️ 请大声读出：<b>${page.text}</b>`;
+    },
+    onResult: ({ pct, bestTranscript, wordChips, hitTargetWord, passed }) => {
+      if (passed) {
+        box.className = 'book-detect-box good';
+        box.innerHTML = `<div>🎉 读得太棒啦！匹配度 <b>${pct}%</b>（听到：${bestTranscript}）</div><div class="detect-words">${wordChips}</div>`;
+        markBookPagePassed('mic');
+      } else if (hitTargetWord || pct >= 35) {
+        box.className = 'book-detect-box mid';
+        box.innerHTML = `<div>👍 听到你读出了关键内容（匹配度 <b>${pct}%</b>：${bestTranscript}），再跟读一次试试看！</div><div class="detect-words">${wordChips}</div>`;
+        sfxPop();
+        selfBtn.classList.remove('hidden');
+      } else {
+        box.className = 'book-detect-box bad';
+        box.innerHTML = `<div>没太听清呢（听到：${bestTranscript || '空'}），先点「听它讲」再读一遍吧！</div><div class="detect-words">${wordChips}</div>`;
+        sfxWrong();
+        selfBtn.classList.remove('hidden');
+      }
+    },
+    onError: (code) => {
+      box.className = 'book-detect-box mid';
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        box.innerHTML = '没有获得麦克风权限，请在浏览器地址栏允许麦克风后再试。';
+      } else if (code === 'no-speech') {
+        box.innerHTML = '没有听到声音哦，靠近麦克风大声读试试～';
+      } else {
+        box.innerHTML = `语音检测暂时不可用（${code || 'error'}），可以点「我读好啦」手动打卡。`;
+      }
+      selfBtn.classList.remove('hidden');
+    }
+  });
+}
+
 function stopRecording() {
   if (recognition) {
     try { recognition.stop(); } catch (_) {}
@@ -1725,10 +2628,10 @@ function stopRecording() {
 
 function stopRecordingUI() {
   state.isRecording = false;
-  const micBtn = document.getElementById('bookMicBtn');
-  if (micBtn) {
-    micBtn.classList.remove('recording');
-    micBtn.textContent = '🎤 跟读检测';
+  if (activeMicBtn) {
+    activeMicBtn.classList.remove('recording');
+    activeMicBtn.textContent = activeMicDefaultLabel;
+    activeMicBtn = null;
   }
 }
 
@@ -1738,6 +2641,7 @@ function markBookPagePassed(source) {
   const firstTime = !state.bookPassed[key];
   state.bookPassed[key] = true;
   saveBookProgress();
+  recordDailyBook(set.id, state.bookPageIdx);
 
   sfxCorrect();
   if (firstTime) {
@@ -1759,6 +2663,553 @@ function markBookPagePassed(source) {
   const dots = document.querySelectorAll('.book-dot');
   if (dots[state.bookPageIdx]) dots[state.bookPageIdx].classList.add('passed');
   document.getElementById('bookSelfCheckBtn').classList.add('hidden');
+  renderBookSetBar();
+}
+
+// =========================================================
+// Daily Scene Shadowing Section (tab-shadow)
+// =========================================================
+function getActiveShadowScene() {
+  return SHADOW_SCENES.find((s) => s.id === state.shadowSceneId) || SHADOW_SCENES[0];
+}
+
+function getShadowKey(sceneId, idx) {
+  return `${sceneId}:${idx}`;
+}
+
+function initShadow() {
+  renderShadowSceneBar();
+  renderShadowScene();
+}
+
+function renderShadowSceneBar() {
+  const bar = document.getElementById('shadowSceneBar');
+  if (!bar) return;
+  bar.innerHTML = '';
+  SHADOW_SCENES.forEach((sc) => {
+    const done = sc.items.filter((_, i) => state.shadowDone[getShadowKey(sc.id, i)]).length;
+    const isComplete = done >= sc.items.length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `cat-btn ${sc.id === state.shadowSceneId ? 'active' : ''} ${isComplete ? 'done' : ''}`;
+    btn.innerHTML = `${sc.icon} ${sc.name}${done > 0 ? `<span class="chip-badge">${isComplete ? '✓' : `${done}/${sc.items.length}`}</span>` : ''}`;
+    btn.addEventListener('click', () => {
+      stopRecording();
+      state.shadowSceneId = sc.id;
+      sfxPop();
+      renderShadowSceneBar();
+      renderShadowScene();
+    });
+    bar.appendChild(btn);
+  });
+}
+
+function renderShadowScene() {
+  const sc = getActiveShadowScene();
+  const list = document.getElementById('shadowList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  const doneCount = sc.items.filter((_, i) => state.shadowDone[getShadowKey(sc.id, i)]).length;
+  const pct = Math.round((doneCount / sc.items.length) * 100);
+  document.getElementById('shadowProgressPill').textContent = `已跟读: ${doneCount} / ${sc.items.length}`;
+  document.getElementById('shadowProgressFill').style.width = `${pct}%`;
+  document.getElementById('shadowSceneStars').textContent = `⭐ ${doneCount * 2}`;
+  document.getElementById('shadowTipBanner').textContent = `${sc.icon} ${sc.name}：${sc.desc}`;
+
+  const hasSpeechRec = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+
+  sc.items.forEach((item, idx) => {
+    const key = getShadowKey(sc.id, idx);
+    const isDone = Boolean(state.shadowDone[key]);
+    const card = document.createElement('div');
+    card.className = `shadow-card ${isDone ? 'done' : ''}`;
+
+    const fbEl = document.createElement('div');
+    fbEl.className = `shadow-feedback ${isDone ? 'good' : ''}`;
+    fbEl.textContent = isDone ? '✅ 已完成跟读！可以再读一遍更熟练。' : '';
+
+    const listenBtn = document.createElement('button');
+    listenBtn.type = 'button';
+    listenBtn.className = 'action-btn secondary small';
+    listenBtn.textContent = '🔊 听示范';
+    listenBtn.addEventListener('click', () => {
+      stopRecording();
+      sfxPop();
+      speak(item.text, null, { buttonEl: listenBtn });
+    });
+
+    const micBtn = document.createElement('button');
+    micBtn.type = 'button';
+    micBtn.className = 'action-btn primary small';
+    micBtn.textContent = '🎤 跟读检测';
+    micBtn.addEventListener('click', () => {
+      if (state.isRecording && activeMicBtn === micBtn) {
+        stopRecording();
+        return;
+      }
+      runSpeechCheck({
+        targetText: item.text,
+        micBtn,
+        defaultLabel: '🎤 跟读检测',
+        onNoSupport: () => {
+          fbEl.className = 'shadow-feedback mid';
+          fbEl.textContent = '当前浏览器不支持语音检测，点「我读完啦」也能打卡领星星哦！';
+        },
+        onStart: () => {
+          fbEl.className = 'shadow-feedback';
+          fbEl.textContent = `🎙️ 请大声跟读：${item.text}`;
+        },
+        onResult: ({ pct: scorePct, bestTranscript, passed }) => {
+          if (passed) {
+            fbEl.className = 'shadow-feedback good';
+            fbEl.textContent = `🎉 超棒！匹配度 ${scorePct}%（${bestTranscript}）`;
+            markShadowDone(sc.id, idx, card, fbEl);
+          } else {
+            fbEl.className = 'shadow-feedback mid';
+            fbEl.textContent = `听到：${bestTranscript || '空'}（${scorePct}%），再跟读一次或点「我读完啦」！`;
+            sfxPop();
+          }
+        },
+        onError: () => {
+          fbEl.className = 'shadow-feedback mid';
+          fbEl.textContent = '麦克风暂时不可用，可以点「我读完啦」手动打卡哦。';
+        }
+      });
+    });
+
+    const selfBtn = document.createElement('button');
+    selfBtn.type = 'button';
+    selfBtn.className = 'mini-btn reward';
+    selfBtn.textContent = isDone ? '再打一次卡' : '我读完啦 ⭐';
+    selfBtn.title = hasSpeechRec ? '也可以直接手动打卡' : '手动打卡领取星星';
+    selfBtn.addEventListener('click', () => {
+      markShadowDone(sc.id, idx, card, fbEl);
+    });
+
+    const head = document.createElement('div');
+    head.className = 'shadow-card-head';
+    head.innerHTML = `
+      <span class="shadow-emoji">${item.emoji}</span>
+      <div>
+        <div class="shadow-en">${item.text}</div>
+        <div class="shadow-zh zh-hint">${item.zh}</div>
+      </div>
+    `;
+
+    const tip = document.createElement('div');
+    tip.className = 'shadow-tip zh-hint';
+    tip.textContent = `💡 ${item.tip}`;
+
+    const actions = document.createElement('div');
+    actions.className = 'shadow-actions';
+    actions.appendChild(listenBtn);
+    if (hasSpeechRec) actions.appendChild(micBtn);
+    actions.appendChild(selfBtn);
+
+    card.appendChild(head);
+    card.appendChild(tip);
+    card.appendChild(actions);
+    card.appendChild(fbEl);
+    list.appendChild(card);
+  });
+}
+
+function markShadowDone(sceneId, idx, cardEl, fbEl) {
+  const key = getShadowKey(sceneId, idx);
+  const firstTime = !state.shadowDone[key];
+  state.shadowDone[key] = true;
+  localStorage.setItem('sunny_kids_shadow_done', JSON.stringify(state.shadowDone));
+  recordDailyShadow(sceneId, idx);
+
+  sfxCorrect();
+  if (firstTime) {
+    addStars(2);
+    launchConfetti();
+    const praise = PRAISE_WORDS[Math.floor(Math.random() * PRAISE_WORDS.length)];
+    speak(praise);
+  }
+  if (cardEl) cardEl.classList.add('done');
+  if (fbEl) {
+    fbEl.className = 'shadow-feedback good';
+    fbEl.textContent = firstTime ? '⭐ 跟读打卡成功！+2 星星' : '✅ 太棒了，又巩固了一遍！';
+  }
+  renderShadowSceneBar();
+  const sc = getActiveShadowScene();
+  const doneCount = sc.items.filter((_, i) => state.shadowDone[getShadowKey(sc.id, i)]).length;
+  document.getElementById('shadowProgressPill').textContent = `已跟读: ${doneCount} / ${sc.items.length}`;
+  document.getElementById('shadowProgressFill').style.width = `${Math.round((doneCount / sc.items.length) * 100)}%`;
+  document.getElementById('shadowSceneStars').textContent = `⭐ ${doneCount * 2}`;
+}
+
+// =========================================================
+// Daily Learning Plan, 7-Day Streak & Sticker House
+// =========================================================
+function getDateSeed(dateKey) {
+  return dateKey.split('-').reduce((acc, part) => acc * 31 + Number(part), 7);
+}
+
+function getDailyPlanConfig(dateKey = getTodayKey()) {
+  const seed = Math.abs(getDateSeed(dateKey));
+  const isExplorer = state.ageLevel === 'explorer';
+
+  const cat = CATEGORIES[seed % CATEGORIES.length];
+  const wordTarget = isExplorer ? 6 : 4;
+
+  const useShadow = seed % 2 === 1;
+  const book = BOOK_SETS[(seed + 3) % BOOK_SETS.length];
+  const shadow = SHADOW_SCENES[(seed + 1) % SHADOW_SCENES.length];
+  const storyTarget = isExplorer ? 3 : 2;
+
+  const gameTypes = ['map', 'memory', 'bubble', 'quiz'];
+  const gameType = gameTypes[(seed + 2) % gameTypes.length];
+  const gameConfigMap = {
+    map: { title: '完成 1 关闯关地图', desc: '选择任意已解锁小岛，答完 5 题', target: 1, icon: '🗺️' },
+    memory: { title: '通关 1 局翻翻乐', desc: isExplorer ? '找出 6 对英文与图片卡片' : '找出 4 对英文与图片卡片', target: 1, icon: '🧩' },
+    bubble: { title: `戳破 ${isExplorer ? 5 : 3} 个正确泡泡`, desc: '听单词发音，戳破对应泡泡', target: isExplorer ? 5 : 3, icon: '🎈' },
+    quiz: { title: `趣味问答答对 ${isExplorer ? 4 : 3} 题`, desc: '听音选图或首字母配对都可以', target: isExplorer ? 4 : 3, icon: '🎧' }
+  };
+
+  return {
+    dateKey,
+    wordCat: cat,
+    wordTarget,
+    useShadow,
+    book,
+    shadow,
+    storyTarget,
+    gameType,
+    game: gameConfigMap[gameType]
+  };
+}
+
+function ensureTodayDaily() {
+  const today = getTodayKey();
+  if (!state.daily || state.daily.dateKey !== today) {
+    state.daily = {
+      dateKey: today,
+      words: [],
+      bookPages: [],
+      shadowItems: [],
+      games: { map: 0, memory: 0, bubble: 0, quiz: 0 },
+      bonusClaimed: false
+    };
+    saveDaily();
+  }
+  if (!state.daily.games) state.daily.games = { map: 0, memory: 0, bubble: 0, quiz: 0 };
+  if (!Array.isArray(state.daily.words)) state.daily.words = [];
+  if (!Array.isArray(state.daily.bookPages)) state.daily.bookPages = [];
+  if (!Array.isArray(state.daily.shadowItems)) state.daily.shadowItems = [];
+}
+
+function saveDaily() {
+  localStorage.setItem('sunny_kids_daily', JSON.stringify(state.daily));
+}
+
+function getDailyTaskProgress() {
+  ensureTodayDaily();
+  const cfg = getDailyPlanConfig();
+  const wordCount = state.daily.words.length;
+  const storyCount = cfg.useShadow
+    ? state.daily.shadowItems.length
+    : state.daily.bookPages.length;
+  const gameCount = state.daily.games[cfg.gameType] || 0;
+
+  const t1Done = wordCount >= cfg.wordTarget;
+  const t2Done = storyCount >= cfg.storyTarget;
+  const t3Done = gameCount >= cfg.game.target;
+  const doneTotal = [t1Done, t2Done, t3Done].filter(Boolean).length;
+
+  return { cfg, wordCount, storyCount, gameCount, t1Done, t2Done, t3Done, doneTotal };
+}
+
+function checkDailyCompletionBonus() {
+  const p = getDailyTaskProgress();
+  if (p.doneTotal === 3 && !state.daily.bonusClaimed) {
+    state.daily.bonusClaimed = true;
+    saveDaily();
+
+    const today = getTodayKey();
+    if (!state.streakDays.includes(today)) {
+      state.streakDays.push(today);
+      localStorage.setItem('sunny_kids_streak_days', JSON.stringify(state.streakDays));
+    }
+    addStars(5);
+    sfxCorrect();
+    launchConfetti();
+    speak('Super star!');
+  }
+}
+
+function recordDailyWord(catId, word) {
+  ensureTodayDaily();
+  const key = `${catId}:${word.toLowerCase()}`;
+  if (!state.daily.words.includes(key)) {
+    state.daily.words.push(key);
+    saveDaily();
+    checkDailyCompletionBonus();
+  }
+}
+
+function recordDailyBook(setId, pageIdx) {
+  ensureTodayDaily();
+  const key = `${setId}:${pageIdx}`;
+  if (!state.daily.bookPages.includes(key)) {
+    state.daily.bookPages.push(key);
+    saveDaily();
+    checkDailyCompletionBonus();
+  }
+}
+
+function recordDailyShadow(sceneId, idx) {
+  ensureTodayDaily();
+  const key = `${sceneId}:${idx}`;
+  if (!state.daily.shadowItems.includes(key)) {
+    state.daily.shadowItems.push(key);
+    saveDaily();
+    checkDailyCompletionBonus();
+  }
+}
+
+function recordDailyQuiz(type, amount = 1) {
+  ensureTodayDaily();
+  state.daily.games[type] = (state.daily.games[type] || 0) + amount;
+  saveDaily();
+  checkDailyCompletionBonus();
+}
+
+function initPlan() {
+  document.querySelectorAll('.age-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.age === state.ageLevel);
+    btn.addEventListener('click', () => {
+      state.ageLevel = btn.dataset.age;
+      localStorage.setItem('sunny_kids_age_level', state.ageLevel);
+      document.querySelectorAll('.age-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      sfxPop();
+      state.memory.cards = [];
+      renderPlanPanel();
+    });
+  });
+  renderPlanPanel();
+}
+
+function renderPlanPanel() {
+  const { cfg, wordCount, storyCount, gameCount, t1Done, t2Done, t3Done, doneTotal } = getDailyTaskProgress();
+  const now = new Date();
+  const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  document.getElementById('planDateLabel').textContent =
+    `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · ${weekNames[now.getDay()]} · ${state.ageLevel === 'explorer' ? '5–6岁进阶模式' : '4–5岁启蒙模式'}`;
+
+  document.getElementById('planOverallFill').style.width = `${Math.round((doneTotal / 3) * 100)}%`;
+  document.getElementById('planOverallText').textContent = `${doneTotal} / 3`;
+
+  const titleEl = document.getElementById('planStatusTitle');
+  const subEl = document.getElementById('planStatusSub');
+  if (doneTotal === 3) {
+    titleEl.textContent = '🎉 今日计划全部达成！太棒啦！';
+    subEl.textContent = '今天已点亮打卡并获得 +5 星星奖励，快去贴纸屋看看吧～';
+  } else if (doneTotal > 0) {
+    titleEl.textContent = `真棒！已经完成 ${doneTotal} 个小任务啦`;
+    subEl.textContent = `还差 ${3 - doneTotal} 个小任务就能点亮今日打卡 +5 星星哦`;
+  } else {
+    titleEl.textContent = '今天的小冒险开始啦！';
+    subEl.textContent = '完成全部 3 个任务即可点亮今日打卡并获得 +5 星星奖励';
+  }
+
+  const tasks = [
+    {
+      step: 1,
+      icon: cfg.wordCat.icon,
+      title: `学「${cfg.wordCat.name}」主题词`,
+      desc: `点读 ${cfg.wordTarget} 张单词卡片（任意主题都算哦）`,
+      cur: Math.min(wordCount, cfg.wordTarget),
+      target: cfg.wordTarget,
+      done: t1Done,
+      action: () => {
+        state.activeCategory = cfg.wordCat.id;
+        renderCategories();
+        renderWords();
+        switchTab('words');
+      }
+    },
+    {
+      step: 2,
+      icon: cfg.useShadow ? cfg.shadow.icon : cfg.book.icon,
+      title: cfg.useShadow ? `跟读「${cfg.shadow.name}」` : `共读《${cfg.book.name}》`,
+      desc: cfg.useShadow
+        ? `完成 ${cfg.storyTarget} 句日常场景跟读打卡`
+        : `朗读并打卡 ${cfg.storyTarget} 页绘本短句`,
+      cur: Math.min(storyCount, cfg.storyTarget),
+      target: cfg.storyTarget,
+      done: t2Done,
+      action: () => {
+        if (cfg.useShadow) {
+          state.shadowSceneId = cfg.shadow.id;
+          switchTab('shadow');
+        } else {
+          state.bookSetId = cfg.book.id;
+          state.bookPageIdx = 0;
+          switchTab('book');
+        }
+      }
+    },
+    {
+      step: 3,
+      icon: cfg.game.icon,
+      title: cfg.game.title,
+      desc: cfg.game.desc,
+      cur: Math.min(gameCount, cfg.game.target),
+      target: cfg.game.target,
+      done: t3Done,
+      action: () => {
+        state.activeStage = null;
+        if (cfg.gameType === 'quiz') state.quizMode = 'listen';
+        else state.quizMode = cfg.gameType;
+        switchTab('quiz');
+      }
+    }
+  ];
+
+  const grid = document.getElementById('dailyTasksGrid');
+  grid.innerHTML = '';
+  tasks.forEach((t) => {
+    const pct = Math.min(100, Math.round((t.cur / Math.max(1, t.target)) * 100));
+    const card = document.createElement('div');
+    card.className = `task-card ${t.done ? 'done' : ''}`;
+    card.innerHTML = `
+      <div>
+        <div class="task-top">
+          <span class="task-icon">${t.icon}</span>
+          <span class="task-step-badge">${t.done ? '已完成 ✓' : `任务 ${t.step}`}</span>
+        </div>
+        <h3 class="task-title">${t.title}</h3>
+        <p class="task-desc zh-hint">${t.desc}</p>
+      </div>
+      <div>
+        <div class="task-progress-row">
+          <div class="task-bar"><div class="task-bar-fill" style="width:${pct}%"></div></div>
+          <span class="task-num">${t.cur} / ${t.target}</span>
+        </div>
+      </div>
+    `;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'task-go-btn';
+    btn.textContent = t.done ? '再去玩一次 →' : '去完成 →';
+    btn.addEventListener('click', () => {
+      sfxPop();
+      t.action();
+    });
+    card.appendChild(btn);
+    grid.appendChild(card);
+  });
+
+  renderStreakCalendar();
+  renderStickerHouse();
+}
+
+function renderStreakCalendar() {
+  const cal = document.getElementById('streakCalendar');
+  if (!cal) return;
+  cal.innerHTML = '';
+  const today = new Date();
+  const shortWeek = ['日', '一', '二', '三', '四', '五', '六'];
+
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const isToday = i === 0;
+    const checked = state.streakDays.includes(key);
+
+    const cell = document.createElement('div');
+    cell.className = `streak-day ${isToday ? 'today' : ''} ${checked ? 'checked' : ''}`;
+    cell.innerHTML = `
+      <span class="streak-day-label">${isToday ? '今天' : `周${shortWeek[d.getDay()]}`}</span>
+      <span class="streak-day-icon">${checked ? '⭐' : isToday ? '🎯' : '○'}</span>
+      <span class="streak-day-date">${d.getMonth() + 1}/${d.getDate()}</span>
+    `;
+    cal.appendChild(cell);
+  }
+
+  // Compute current consecutive streak ending today (or yesterday)
+  let streak = 0;
+  for (let i = 0; i < 365; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    if (state.streakDays.includes(key)) {
+      streak += 1;
+    } else if (i === 0) {
+      continue;
+    } else {
+      break;
+    }
+  }
+  document.getElementById('streakCountPill').textContent = `已连续打卡 ${streak} 天`;
+}
+
+function renderStickerHouse() {
+  const ownedSet = new Set(state.stickers);
+  document.getElementById('stickerOwnedPill').textContent = `已收集 ${ownedSet.size} / ${STICKERS.length}`;
+  document.getElementById('stickerStarPill').textContent = `可用 ⭐ ${state.stars}`;
+
+  const board = document.getElementById('stickerBoard');
+  board.innerHTML = '';
+  if (ownedSet.size === 0) {
+    board.innerHTML = '<div class="sticker-board-empty zh-hint">你的贴纸墙还是空的，完成任务攒星星兑换第一枚贴纸吧！</div>';
+  } else {
+    STICKERS.filter((s) => ownedSet.has(s.id)).forEach((s) => {
+      const badge = document.createElement('div');
+      badge.className = 'sticker-badge-item';
+      badge.innerHTML = `<span>${s.emoji}</span><span>${s.name}</span>`;
+      board.appendChild(badge);
+    });
+  }
+
+  const shop = document.getElementById('stickerShopGrid');
+  shop.innerHTML = '';
+  const fb = document.getElementById('stickerFeedback');
+
+  STICKERS.forEach((s) => {
+    const owned = ownedSet.has(s.id);
+    const canAfford = state.stars >= s.cost;
+    const card = document.createElement('div');
+    card.className = `sticker-card ${owned ? 'owned' : ''}`;
+    card.innerHTML = `
+      <span class="sticker-emoji">${s.emoji}</span>
+      <span class="sticker-name">${s.name}</span>
+    `;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    if (owned) {
+      btn.className = 'sticker-buy-btn owned';
+      btn.textContent = '已收集 ✓';
+      btn.disabled = true;
+    } else {
+      btn.className = `sticker-buy-btn ${canAfford ? '' : 'disabled'}`;
+      btn.textContent = `⭐ ${s.cost} 兑换`;
+      btn.addEventListener('click', () => {
+        if (state.stars < s.cost) {
+          sfxWrong();
+          fb.className = 'sticker-feedback try';
+          fb.textContent = `还需要 ${s.cost - state.stars} 颗星星就能兑换「${s.name}」啦，加油！`;
+          return;
+        }
+        addStars(-s.cost);
+        state.stickers.push(s.id);
+        localStorage.setItem('sunny_kids_stickers', JSON.stringify(state.stickers));
+        sfxCorrect();
+        launchConfetti();
+        fb.className = 'sticker-feedback';
+        fb.textContent = `🎉 恭喜兑换「${s.emoji} ${s.name}」贴纸！`;
+        speak('Super star!');
+        renderStickerHouse();
+      });
+    }
+    card.appendChild(btn);
+    shop.appendChild(card);
+  });
 }
 
 // Start
