@@ -2257,6 +2257,67 @@ body.hide-zh .zh-hint {
   color: #2b3a4a;
 }
 
+.app-shell {
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 900px) {
+  .topbar {
+    max-width: 1280px;
+  }
+
+  .app-shell {
+    max-width: 1280px;
+    margin: 14px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 204px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .app-shell .tabs {
+    position: sticky;
+    top: 16px;
+    max-width: none;
+    margin: 0;
+    padding: 12px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    border-radius: 26px;
+    box-shadow: 0 10px 26px rgba(43, 52, 69, 0.08);
+  }
+
+  .app-shell .tab-btn {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    padding: 13px 16px;
+    font-size: 1rem;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .app-shell .tab-btn:hover {
+    transform: translateX(3px);
+  }
+
+  .app-shell .tab-btn.active {
+    transform: translateX(3px);
+  }
+
+  .app-shell .container {
+    max-width: none;
+    margin: 0;
+    padding: 0 0 48px;
+  }
+}
+
 .family-promo-text p {
   margin: 2px 0 0;
   font-size: 0.8rem;
