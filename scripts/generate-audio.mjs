@@ -13,7 +13,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const code = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const dataPart = code.split('// App State')[0];
 const fn = new Function(
-  dataPart + '; return { ALPHABET, CATEGORIES, SPELLING_WORDS, SENTENCES, BOOK_SETS, PRAISE_WORDS };'
+  dataPart + '; return { ALPHABET, CATEGORIES, SPELLING_WORDS, SENTENCES, BOOK_SETS, SHADOW_SCENES, PRAISE_WORDS };'
 );
 const d = fn();
 
@@ -38,6 +38,9 @@ d.BOOK_SETS.forEach((b) => b.pages.forEach((p) => {
   add(p.word);
   add(p.text);
 }));
+if (Array.isArray(d.SHADOW_SCENES)) {
+  d.SHADOW_SCENES.forEach((sc) => sc.items.forEach((it) => add(it.text)));
+}
 d.PRAISE_WORDS.forEach((p) => add(p));
 add('Try again');
 add('Slow speed');
@@ -93,7 +96,17 @@ async function downloadOne(norm, text) {
   return { norm, relPath: null, status: 'fail', error: String(lastErr) };
 }
 
-const audioMap = {};
+const mapPath = path.join(root, 'audio-map.js');
+const existingMap = {};
+if (fs.existsSync(mapPath)) {
+  try {
+    const existingCode = fs.readFileSync(mapPath, 'utf8');
+    const parsed = new Function('window', existingCode + '; return window.AUDIO_MAP || {};')({});
+    Object.assign(existingMap, parsed);
+  } catch (_) {}
+}
+
+const audioMap = { ...existingMap };
 let okCount = 0;
 let cachedCount = 0;
 let failCount = 0;
@@ -119,6 +132,11 @@ async function worker() {
 
 await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
-const outJs = `// Auto-generated local MP3 audio manifest (works offline & on iPad/China networks)\nwindow.AUDIO_MAP = ${JSON.stringify(audioMap, null, 2)};\n`;
-fs.writeFileSync(path.join(root, 'audio-map.js'), outJs, 'utf8');
-console.log(`Done! ok=${okCount}, cached=${cachedCount}, fail=${failCount}, totalMapped=${Object.keys(audioMap).length}`);
+const sortedMap = {};
+for (const key of Object.keys(audioMap).sort()) {
+  sortedMap[key] = audioMap[key];
+}
+
+const outJs = `// Auto-generated local MP3 audio manifest (works offline & on iPad/China networks)\nwindow.AUDIO_MAP = ${JSON.stringify(sortedMap, null, 2)};\n`;
+fs.writeFileSync(mapPath, outJs, 'utf8');
+console.log(`Done! ok=${okCount}, cached=${cachedCount}, fail=${failCount}, totalMapped=${Object.keys(sortedMap).length}`);
