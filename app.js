@@ -1174,39 +1174,11 @@ function init() {
   initPwa();
 }
 
-// PWA Support (Service Worker + Install Prompt)
-let deferredInstallPrompt = null;
-
+// PWA Support (Service Worker)
 function initPwa() {
-  const installBtn = document.getElementById('installAppBtn');
-
   if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    if (installBtn) installBtn.classList.remove('hidden');
-  });
-
-  if (installBtn) {
-    installBtn.addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      sfxPop();
-      deferredInstallPrompt.prompt();
-      try {
-        await deferredInstallPrompt.userChoice;
-      } catch (_) {}
-      deferredInstallPrompt = null;
-      installBtn.classList.add('hidden');
-    });
-  }
-
-  window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    if (installBtn) installBtn.classList.add('hidden');
-  });
 }
 
 // Alphabet Section

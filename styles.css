@@ -124,13 +124,6 @@ html, body {
   box-shadow: 0 3px 0 #b7dffb;
 }
 
-.pill-btn.install-btn {
-  border-color: #2ea873;
-  background: var(--mint);
-  color: #fff;
-  box-shadow: 0 3px 0 #238c5e;
-}
-
 .star-badge {
   display: inline-flex;
   align-items: center;
