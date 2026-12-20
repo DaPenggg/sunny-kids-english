@@ -468,16 +468,34 @@ function getTtsUrls(text) {
   return list;
 }
 
+let lastAudioError = '';
+let sharedAudio = null;
+
+function getSharedAudio() {
+  if (!sharedAudio) {
+    sharedAudio = new Audio();
+    sharedAudio.preload = 'auto';
+  }
+  return sharedAudio;
+}
+
 function playAudioUrl(url, myId) {
   return new Promise((resolve, reject) => {
     if (myId !== activeSpeakId) {
       resolve('canceled');
       return;
     }
-    const audio = new Audio();
-    audio.preload = 'auto';
-    audio.referrerPolicy = 'no-referrer';
-    audio.playbackRate = state.slowSpeech ? 0.82 : 1.0;
+    const audio = getSharedAudio();
+    try {
+      audio.pause();
+      audio.currentTime = 0;
+    } catch (_) {}
+
+    const isLocal = url.startsWith('./');
+    if (!isLocal) audio.referrerPolicy = 'no-referrer';
+    else audio.removeAttribute('referrerpolicy');
+
+    const rate = state.slowSpeech ? 0.85 : 1.0;
     currentAudio = audio;
 
     let settled = false;
@@ -487,18 +505,32 @@ function playAudioUrl(url, myId) {
       clearTimeout(timeoutId);
       audio.onended = null;
       audio.onerror = null;
+      audio.onplaying = null;
       if (currentAudio === audio) currentAudio = null;
-      if (ok) resolve(reason || 'done');
-      else reject(reason || new Error('audio failed'));
+      if (ok) {
+        lastAudioError = '';
+        resolve(reason || 'done');
+      } else {
+        lastAudioError = reason ? `${reason.name || 'Error'}: ${reason.message || reason}` : 'audio error';
+        reject(reason || new Error('audio failed'));
+      }
     };
 
     const timeoutId = setTimeout(() => {
       done(false, new Error('audio timeout'));
     }, 6500);
 
+    audio.onplaying = () => {
+      try { audio.playbackRate = rate; } catch (_) {}
+    };
     audio.onended = () => done(true, 'ended');
-    audio.onerror = () => done(false, new Error('audio error'));
+    audio.onerror = () => {
+      const code = audio.error ? audio.error.code : 'unknown';
+      done(false, new Error(`media error code ${code}`));
+    };
+
     audio.src = url;
+    try { audio.playbackRate = rate; } catch (_) {}
 
     const p = audio.play();
     if (p && typeof p.then === 'function') {
@@ -634,7 +666,10 @@ async function speak(text, onEnd, options = {}) {
   if (myId === activeSpeakId) {
     resetBtn();
     if (!played && feedbackEl) {
-      feedbackEl.textContent = '未检测到可用声音，请检查网络连接、系统音量或使用 Chrome/Edge 打开';
+      const hasMap = !!(window.AUDIO_MAP && Object.keys(window.AUDIO_MAP).length > 0);
+      const detail = lastAudioError ? `（${lastAudioError}）` : '';
+      const mapTip = hasMap ? '' : '（未加载音频索引，请强制刷新清除缓存）';
+      feedbackEl.textContent = `未检测到可用声音${mapTip}${detail}`;
       feedbackEl.className = feedbackEl.classList.contains('book-detect-box')
         ? 'book-detect-box mid'
         : 'quiz-feedback try';
