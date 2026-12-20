@@ -2204,8 +2204,8 @@ body.hide-zh .zh-hint {
   box-shadow: 0 3px 0 #f2c14e;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  max-width: 165px;
+  gap: 6px;
+  max-width: 240px;
 }
 
 .pill-btn.profile-pill #profileName {
@@ -2214,9 +2214,53 @@ body.hide-zh .zh-hint {
   white-space: nowrap;
 }
 
-.profile-caret {
-  font-size: 0.75rem;
-  opacity: 0.7;
+.profile-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #ff9f43;
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.family-promo-bar {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff8e6, #eef7ff);
+  border: 1.5px solid #ffd98a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.family-promo-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 240px;
+}
+
+.family-promo-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.family-promo-text strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #2b3a4a;
+}
+
+.family-promo-text p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
 }
 
 .profile-modal-card {

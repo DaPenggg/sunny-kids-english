@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Sunny Kids 英语乐园 (4-6岁)</title>
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <div class="bg-clouds" aria-hidden="true">
@@ -36,7 +36,7 @@
       <button id="profileBtn" class="pill-btn profile-pill" type="button" title="切换宝宝档案 / 家庭同步码">
         <span id="profileAvatar">🌞</span>
         <span id="profileName">小太阳宝贝</span>
-        <span class="profile-caret">▾</span>
+        <span class="profile-tag">切换/同步</span>
       </button>
       <button id="toggleZhBtn" class="pill-btn active" type="button" title="显示或隐藏中文提示">
         中文提示: <span id="zhState">开</span>
@@ -112,6 +112,18 @@
       </div>
 
       <div id="dailyTasksGrid" class="daily-tasks-grid"></div>
+
+      <!-- Discoverable Family Profile & Cloud Sync Banner -->
+      <div id="familyPromoBar" class="family-promo-bar">
+        <div class="family-promo-text">
+          <span class="family-promo-icon" aria-hidden="true">👨‍👩‍👧</span>
+          <div>
+            <strong>多宝宝档案 & 跨设备同步</strong>
+            <p>支持为每个宝宝单独记录进度，用 8 位同步码在手机 / iPad / APK 间同步。</p>
+          </div>
+        </div>
+        <button id="familyPromoBtn" class="action-btn secondary small" type="button">管理档案 / 同步码 →</button>
+      </div>
 
       <!-- 7-Day Streak Calendar -->
       <div class="streak-card">
@@ -484,9 +496,9 @@
 
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
 
-  <script src="audio-map.js?v=8"></script>
-  <script src="analytics.js?v=8"></script>
-  <script src="family-sync.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="audio-map.js?v=9"></script>
+  <script src="analytics.js?v=9"></script>
+  <script src="family-sync.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
