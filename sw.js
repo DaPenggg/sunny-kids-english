@@ -1,13 +1,13 @@
 // Sunny Kids 英语乐园 - Service Worker (offline cache for app shell)
-const CACHE_NAME = 'sunny-kids-v7';
+const CACHE_NAME = 'sunny-kids-v8';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=7',
-  './audio-map.js?v=7',
-  './analytics.js?v=7',
-  './family-sync.js?v=7',
-  './app.js?v=7',
+  './styles.css?v=8',
+  './audio-map.js?v=8',
+  './analytics.js?v=8',
+  './family-sync.js?v=8',
+  './app.js?v=8',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
