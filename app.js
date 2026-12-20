@@ -845,7 +845,7 @@ function stopAllSpeech() {
   if (currentAudio) {
     try {
       currentAudio.pause();
-      currentAudio.src = '';
+      currentAudio.currentTime = 0;
     } catch (_) {}
     currentAudio = null;
   }

@@ -53,14 +53,28 @@ function fileHash(norm) {
   return crypto.createHash('sha1').update(norm).digest('hex').slice(0, 12);
 }
 
+function isValidMp3(filePath) {
+  if (!fs.existsSync(filePath)) return false;
+  const st = fs.statSync(filePath);
+  if (st.size < 500) return false;
+  const fd = fs.openSync(filePath, 'r');
+  const buf = Buffer.alloc(4);
+  fs.readSync(fd, buf, 0, 4, 0);
+  fs.closeSync(fd);
+  const ascii = buf.toString('ascii');
+  if (ascii === 'RIFF') return false; // reject WAV disguised as .mp3
+  if (buf[0] === 0x49 && buf[1] === 0x44 && buf[2] === 0x33) return true; // ID3
+  if (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0) return true; // MPEG frame sync
+  return false;
+}
+
 async function fetchToFile(url, absPath) {
   const tmpPath = `${absPath}.tmp`;
   try {
-    await execFileAsync('curl', ['-fsSL', '-m', '12', '-A', 'Mozilla/5.0', '-o', tmpPath, url]);
-    const st = fs.statSync(tmpPath);
-    if (st.size < 500) {
+    await execFileAsync('curl', ['-fsSL', '-m', '15', '-A', 'Mozilla/5.0', '-o', tmpPath, url]);
+    if (!isValidMp3(tmpPath)) {
       fs.unlinkSync(tmpPath);
-      throw new Error(`Audio too small: ${st.size}`);
+      throw new Error('Downloaded audio is not a valid MP3');
     }
     fs.renameSync(tmpPath, absPath);
   } catch (err) {
@@ -75,14 +89,14 @@ async function downloadOne(norm, text) {
   const hash = fileHash(norm);
   const relPath = `audio/${hash}.mp3`;
   const absPath = path.join(root, relPath);
-  if (fs.existsSync(absPath) && fs.statSync(absPath).size > 500) {
+  if (isValidMp3(absPath)) {
     return { norm, relPath, status: 'cached' };
   }
 
   const isSingleWord = /^[A-Za-z]+(-[A-Za-z]+)?$/.test(text) && text.length > 1;
   const googleUrl = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en-US&q=${encodeURIComponent(text)}`;
   const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=2`;
-  const urls = isSingleWord ? [youdaoUrl, googleUrl] : [googleUrl];
+  const urls = isSingleWord ? [googleUrl, youdaoUrl] : [googleUrl, youdaoUrl];
 
   let lastErr = null;
   for (const url of urls) {
