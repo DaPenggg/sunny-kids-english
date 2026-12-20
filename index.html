@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Sunny Kids 英语乐园 (4-6岁)</title>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <div class="bg-clouds" aria-hidden="true">
@@ -33,6 +33,11 @@
     </div>
 
     <div class="controls">
+      <button id="profileBtn" class="pill-btn profile-pill" type="button" title="切换宝宝档案 / 家庭同步码">
+        <span id="profileAvatar">🌞</span>
+        <span id="profileName">小太阳宝贝</span>
+        <span class="profile-caret">▾</span>
+      </button>
       <button id="toggleZhBtn" class="pill-btn active" type="button" title="显示或隐藏中文提示">
         中文提示: <span id="zhState">开</span>
       </button>
@@ -189,6 +194,11 @@
             <button id="bookAutoBtn" class="action-btn purple" type="button">▶️ 自动连读</button>
             <button id="bookWordBtn" class="action-btn ghost small" type="button">🔤 听核心词</button>
             <button id="bookMicBtn" class="action-btn primary" type="button">🎤 跟读检测</button>
+          </div>
+          <div class="book-replay-row">
+            <button id="bookRecBtn" class="mini-btn" type="button">🎙️ 录我读</button>
+            <button id="bookReplayBtn" class="mini-btn hidden" type="button">🔁 听我读</button>
+            <button id="bookCompareBtn" class="mini-btn reward hidden" type="button">⚖️ 原声对比</button>
           </div>
 
           <div id="bookDetectBox" class="book-detect-box" aria-live="polite">
@@ -420,10 +430,63 @@
     </div>
   </div>
 
+  <!-- Family Profiles & Sync Modal -->
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div id="profileBackdrop" class="modal-backdrop"></div>
+    <div class="modal-card profile-modal-card">
+      <button id="closeProfileModalBtn" class="close-btn" type="button" aria-label="关闭">✕</button>
+      <h3 id="profileModalTitle" class="profile-modal-title">👨‍👩‍👧 宝宝档案 & 家庭同步</h3>
+      <p class="profile-modal-sub">不同宝宝独立保存星星、打卡、绘本与贴纸进度</p>
+
+      <div id="profileList" class="profile-list"></div>
+
+      <div class="profile-section">
+        <div class="profile-section-title">➕ 添加新宝宝</div>
+        <div id="profileAvatarPicker" class="avatar-picker"></div>
+        <div class="profile-add-row">
+          <input id="newProfileName" class="profile-input" type="text" maxlength="16" placeholder="宝宝昵称（如：朵朵）" />
+          <select id="newProfileAge" class="profile-select" aria-label="选择难度档">
+            <option value="starter">4–5岁启蒙</option>
+            <option value="explorer">5–6岁进阶</option>
+          </select>
+          <button id="addProfileBtn" class="action-btn primary small" type="button">添加</button>
+        </div>
+        <div id="profileAddMsg" class="profile-msg"></div>
+      </div>
+
+      <div class="profile-section sync-section">
+        <div class="profile-section-title">☁️ 家庭同步码（跨手机 / iPad / APK 同步）</div>
+        <p class="profile-sync-tip">无需手机号/邮箱，凭 8 位同步码在多台设备间同步全家档案（仅存学习进度，录音不上传）。</p>
+        <div id="syncBoundBox" class="sync-bound-box hidden">
+          <div class="sync-code-row">
+            <span>当前同步码：</span>
+            <strong id="syncCodeText" class="sync-code-pill">-</strong>
+            <button id="copySyncCodeBtn" class="mini-btn" type="button">复制</button>
+          </div>
+          <div id="syncTimeText" class="sync-time-text"></div>
+          <div class="sync-action-row">
+            <button id="syncNowBtn" class="action-btn secondary small" type="button">☁️ 立即上传</button>
+            <button id="syncPullBtn" class="action-btn ghost small" type="button">⬇️ 从云端拉取</button>
+            <button id="syncUnbindBtn" class="mini-btn" type="button">解除绑定</button>
+          </div>
+        </div>
+        <div id="syncUnboundBox" class="sync-unbound-box">
+          <button id="syncCreateBtn" class="action-btn primary small" type="button">✨ 生成同步码并备份</button>
+          <div class="sync-join-row">
+            <input id="syncCodeInput" class="profile-input" type="text" maxlength="12" placeholder="输入已有同步码（如 ABCD-1234）" />
+            <button id="syncJoinBtn" class="action-btn secondary small" type="button">拉取同步</button>
+          </div>
+        </div>
+        <div id="syncStatusMsg" class="profile-msg"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
 
-  <script src="audio-map.js?v=6"></script>
-  <script src="analytics.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="audio-map.js?v=7"></script>
+  <script src="analytics.js?v=7"></script>
+  <script src="family-sync.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

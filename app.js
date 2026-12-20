@@ -1089,6 +1089,7 @@ function addStars(amount = 1) {
   if (starEl) starEl.textContent = state.stars;
   const stickerStarEl = document.getElementById('stickerStarPill');
   if (stickerStarEl) stickerStarEl.textContent = `可用 ⭐ ${state.stars}`;
+  if (window.SunnyFamily) window.SunnyFamily.scheduleAutoPush();
 }
 
 function launchConfetti() {
@@ -1172,6 +1173,7 @@ function init() {
   initBook();
   initShadow();
   initTracingCanvas();
+  initProfilesAndSync();
   initPwa();
 }
 
@@ -2252,6 +2254,7 @@ function getBookKey(setId, idx) {
 
 function saveBookProgress() {
   localStorage.setItem('sunny_kids_book_passed', JSON.stringify(state.bookPassed));
+  if (window.SunnyFamily) window.SunnyFamily.scheduleAutoPush();
 }
 
 function initBook() {
@@ -2302,6 +2305,81 @@ function initBook() {
   document.getElementById('bookSelfCheckBtn').addEventListener('click', () => {
     markBookPagePassed('self');
   });
+
+  const bookRecBtn = document.getElementById('bookRecBtn');
+  const bookReplayBtn = document.getElementById('bookReplayBtn');
+  const bookCompareBtn = document.getElementById('bookCompareBtn');
+  const getBookVoiceKey = () => `book:${state.bookSetId}:${state.bookPageIdx}`;
+
+  if (bookRecBtn) {
+    bookRecBtn.addEventListener('click', () => {
+      if (!window.SunnyFamily) return;
+      stopBookAutoPlay();
+      stopRecording();
+      const vKey = getBookVoiceKey();
+      const detectBox = document.getElementById('bookDetectBox');
+      window.SunnyFamily.voice.toggleRecord(vKey, {
+        onStart: () => {
+          bookRecBtn.classList.add('recording');
+          bookRecBtn.textContent = '⏹️ 点我停止';
+          if (detectBox) {
+            detectBox.className = 'book-detect-box';
+            detectBox.textContent = '🎙️ 正在录你的声音（最多 10 秒），读完点「停止」就能回放啦！';
+          }
+        },
+        onStop: (hadAudio) => {
+          bookRecBtn.classList.remove('recording');
+          bookRecBtn.textContent = hadAudio ? '🎙️ 重录我的声音' : '🎙️ 录我读';
+          updateBookReplayButtons();
+          if (hadAudio && detectBox) {
+            sfxPop();
+            detectBox.className = 'book-detect-box good';
+            detectBox.textContent = '✨ 录好啦！点「🔁 听我读」或「⚖️ 原声对比」听听看吧（录音仅保存在本机内存，不上传）。';
+          }
+        },
+        onError: () => {
+          bookRecBtn.classList.remove('recording');
+          bookRecBtn.textContent = '🎙️ 录我读';
+          if (detectBox) {
+            detectBox.className = 'book-detect-box mid';
+            detectBox.textContent = '当前环境无法访问麦克风，请检查浏览器录音权限。';
+          }
+        }
+      });
+    });
+  }
+
+  if (bookReplayBtn) {
+    bookReplayBtn.addEventListener('click', () => {
+      if (!window.SunnyFamily) return;
+      stopAllSpeech();
+      stopBookAutoPlay();
+      const vKey = getBookVoiceKey();
+      bookReplayBtn.textContent = '🔊 播放中...';
+      window.SunnyFamily.voice.playRecording(vKey, () => {
+        bookReplayBtn.textContent = '🔁 听我读';
+      });
+    });
+  }
+
+  if (bookCompareBtn) {
+    bookCompareBtn.addEventListener('click', () => {
+      if (!window.SunnyFamily) return;
+      stopBookAutoPlay();
+      stopRecording();
+      const vKey = getBookVoiceKey();
+      const page = getActiveBookSet().pages[state.bookPageIdx];
+      bookCompareBtn.textContent = '🔊 播放原声...';
+      speak(page.text, () => {
+        bookCompareBtn.textContent = '🔁 播放你的...';
+        setTimeout(() => {
+          window.SunnyFamily.voice.playRecording(vKey, () => {
+            bookCompareBtn.textContent = '⚖️ 原声对比';
+          });
+        }, 260);
+      });
+    });
+  }
 
   document.getElementById('bookPrevBtn').addEventListener('click', () => {
     stopBookAutoPlay();
@@ -2443,6 +2521,20 @@ function renderBookPage() {
   });
 
   document.getElementById('bookSelfCheckBtn').classList.add('hidden');
+  updateBookReplayButtons();
+}
+
+function updateBookReplayButtons() {
+  const recBtn = document.getElementById('bookRecBtn');
+  const replayBtn = document.getElementById('bookReplayBtn');
+  const compareBtn = document.getElementById('bookCompareBtn');
+  if (!recBtn || !replayBtn || !compareBtn || !window.SunnyFamily) return;
+  const vKey = `book:${state.bookSetId}:${state.bookPageIdx}`;
+  const hasRec = window.SunnyFamily.voice.hasRecording(vKey);
+  recBtn.classList.remove('recording');
+  recBtn.textContent = hasRec ? '🎙️ 重录我的声音' : '🎙️ 录我读';
+  replayBtn.classList.toggle('hidden', !hasRec);
+  compareBtn.classList.toggle('hidden', !hasRec);
 }
 
 function normalizeWords(str) {
@@ -2760,6 +2852,55 @@ function renderShadowScene() {
       markShadowDone(sc.id, idx, card, fbEl);
     });
 
+    const vKey = `shadow:${sc.id}:${idx}`;
+    const recBtn = document.createElement('button');
+    recBtn.type = 'button';
+    recBtn.className = 'mini-btn';
+    recBtn.textContent = (window.SunnyFamily && window.SunnyFamily.voice.hasRecording(vKey)) ? '🎙️ 重录' : '🎙️ 录我读';
+
+    const replayBtn = document.createElement('button');
+    replayBtn.type = 'button';
+    replayBtn.className = `mini-btn ${(window.SunnyFamily && window.SunnyFamily.voice.hasRecording(vKey)) ? '' : 'hidden'}`;
+    replayBtn.textContent = '🔁 听我读';
+
+    recBtn.addEventListener('click', () => {
+      if (!window.SunnyFamily) return;
+      stopRecording();
+      window.SunnyFamily.voice.toggleRecord(vKey, {
+        onStart: () => {
+          recBtn.classList.add('recording');
+          recBtn.textContent = '⏹️ 停止';
+          fbEl.className = 'shadow-feedback';
+          fbEl.textContent = '🎙️ 正在录音（仅本机内存回放，不上传）...';
+        },
+        onStop: (hadAudio) => {
+          recBtn.classList.remove('recording');
+          recBtn.textContent = hadAudio ? '🎙️ 重录' : '🎙️ 录我读';
+          replayBtn.classList.toggle('hidden', !hadAudio);
+          if (hadAudio) {
+            sfxPop();
+            fbEl.className = 'shadow-feedback good';
+            fbEl.textContent = '✨ 录好啦！点「🔁 听我读」回放对比原声吧。';
+          }
+        },
+        onError: () => {
+          recBtn.classList.remove('recording');
+          recBtn.textContent = '🎙️ 录我读';
+          fbEl.className = 'shadow-feedback mid';
+          fbEl.textContent = '无法使用麦克风，请检查浏览器录音权限。';
+        }
+      });
+    });
+
+    replayBtn.addEventListener('click', () => {
+      if (!window.SunnyFamily) return;
+      stopAllSpeech();
+      replayBtn.textContent = '🔊 播放中...';
+      window.SunnyFamily.voice.playRecording(vKey, () => {
+        replayBtn.textContent = '🔁 听我读';
+      });
+    });
+
     const head = document.createElement('div');
     head.className = 'shadow-card-head';
     head.innerHTML = `
@@ -2778,6 +2919,8 @@ function renderShadowScene() {
     actions.className = 'shadow-actions';
     actions.appendChild(listenBtn);
     if (hasSpeechRec) actions.appendChild(micBtn);
+    actions.appendChild(recBtn);
+    actions.appendChild(replayBtn);
     actions.appendChild(selfBtn);
 
     card.appendChild(head);
@@ -2793,6 +2936,7 @@ function markShadowDone(sceneId, idx, cardEl, fbEl) {
   const firstTime = !state.shadowDone[key];
   state.shadowDone[key] = true;
   localStorage.setItem('sunny_kids_shadow_done', JSON.stringify(state.shadowDone));
+  if (window.SunnyFamily) window.SunnyFamily.scheduleAutoPush();
   recordDailyShadow(sceneId, idx);
 
   sfxCorrect();
@@ -2877,6 +3021,7 @@ function ensureTodayDaily() {
 
 function saveDaily() {
   localStorage.setItem('sunny_kids_daily', JSON.stringify(state.daily));
+  if (window.SunnyFamily) window.SunnyFamily.scheduleAutoPush();
 }
 
 function getDailyTaskProgress() {
@@ -3188,6 +3333,294 @@ function renderStickerHouse() {
     card.appendChild(btn);
     shop.appendChild(card);
   });
+}
+
+// Family Profiles & Sync Code UI (Phase 1)
+let selectedNewAvatar = '🐻';
+
+function updateProfilePill() {
+  if (!window.SunnyFamily) return;
+  const p = window.SunnyFamily.getActiveProfile();
+  const av = document.getElementById('profileAvatar');
+  const nm = document.getElementById('profileName');
+  if (av) av.textContent = p.avatar || '🌞';
+  if (nm) nm.textContent = p.name || '小太阳宝贝';
+}
+
+function reloadStateFromStorage() {
+  state.stars = Number(localStorage.getItem('sunny_kids_stars') || 0);
+  state.ageLevel = localStorage.getItem('sunny_kids_age_level') || 'starter';
+  state.bookPassed = safeJsonParse(localStorage.getItem('sunny_kids_book_passed'), {});
+  state.shadowDone = safeJsonParse(localStorage.getItem('sunny_kids_shadow_done'), {});
+  state.mapStars = safeJsonParse(localStorage.getItem('sunny_kids_map_stars'), {});
+  state.stickers = safeJsonParse(localStorage.getItem('sunny_kids_stickers'), []);
+  state.streakDays = safeJsonParse(localStorage.getItem('sunny_kids_streak_days'), []);
+  state.daily = safeJsonParse(localStorage.getItem('sunny_kids_daily'), null);
+  ensureTodayDaily();
+
+  const starEl = document.getElementById('starCount');
+  if (starEl) starEl.textContent = state.stars;
+  document.querySelectorAll('.age-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.age === state.ageLevel);
+  });
+
+  updateProfilePill();
+  renderPlanPanel();
+  renderBookSetBar();
+  renderBookPage();
+  renderShadowSceneBar();
+  renderShadowScene();
+  if (typeof renderMapLevels === 'function' && state.quizMode === 'map') {
+    renderMapLevels();
+  }
+}
+
+function renderProfileModal() {
+  if (!window.SunnyFamily) return;
+  const list = document.getElementById('profileList');
+  if (!list) return;
+  const profiles = window.SunnyFamily.getProfiles();
+  const activeId = window.SunnyFamily.getActiveId();
+  list.innerHTML = '';
+
+  profiles.forEach((p) => {
+    const stats = window.SunnyFamily.getProfileStats(p.id);
+    const card = document.createElement('div');
+    card.className = `profile-card ${p.id === activeId ? 'active' : ''}`;
+    const levelLabel = p.ageLevel === 'explorer' ? '5–6岁进阶' : '4–5岁启蒙';
+    card.innerHTML = `
+      <div class="profile-card-avatar">${p.avatar || '🌞'}</div>
+      <div class="profile-card-name">${p.name}</div>
+      <div class="profile-card-meta">${levelLabel} · ⭐ ${stats.stars || 0}</div>
+    `;
+    card.addEventListener('click', () => {
+      if (p.id === activeId) return;
+      sfxPop();
+      window.SunnyFamily.switchProfile(p.id);
+      reloadStateFromStorage();
+      renderProfileModal();
+    });
+    if (profiles.length > 1) {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'profile-del-btn';
+      del.title = '删除档案';
+      del.textContent = '✕';
+      del.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!window.confirm(`确定删除宝宝档案「${p.name}」吗？（本机记录将清空）`)) return;
+        try {
+          window.SunnyFamily.deleteProfile(p.id);
+          reloadStateFromStorage();
+          renderProfileModal();
+        } catch (err) {
+          const msg = document.getElementById('profileAddMsg');
+          if (msg) {
+            msg.className = 'profile-msg err';
+            msg.textContent = err.message;
+          }
+        }
+      });
+      card.appendChild(del);
+    }
+    list.appendChild(card);
+  });
+
+  const picker = document.getElementById('profileAvatarPicker');
+  if (picker) {
+    picker.innerHTML = '';
+    window.SunnyFamily.AVATARS.forEach((emoji) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `avatar-opt ${emoji === selectedNewAvatar ? 'active' : ''}`;
+      b.textContent = emoji;
+      b.addEventListener('click', () => {
+        selectedNewAvatar = emoji;
+        picker.querySelectorAll('.avatar-opt').forEach((x) => x.classList.toggle('active', x === b));
+      });
+      picker.appendChild(b);
+    });
+  }
+
+  const syncCode = window.SunnyFamily.getSyncCode();
+  const boundBox = document.getElementById('syncBoundBox');
+  const unboundBox = document.getElementById('syncUnboundBox');
+  if (syncCode) {
+    boundBox.classList.remove('hidden');
+    unboundBox.classList.add('hidden');
+    document.getElementById('syncCodeText').textContent = syncCode;
+    const at = window.SunnyFamily.getLastSyncAt();
+    document.getElementById('syncTimeText').textContent = at
+      ? `最近同步：${new Date(at).toLocaleString('zh-CN', { hour12: false })}`
+      : '已绑定，学习进度将自动备份到云端';
+  } else {
+    boundBox.classList.add('hidden');
+    unboundBox.classList.remove('hidden');
+  }
+}
+
+function initProfilesAndSync() {
+  if (!window.SunnyFamily) return;
+  updateProfilePill();
+
+  const modal = document.getElementById('profileModal');
+  const openBtn = document.getElementById('profileBtn');
+  const closeBtn = document.getElementById('closeProfileModalBtn');
+  const backdrop = document.getElementById('profileBackdrop');
+  const syncMsg = document.getElementById('syncStatusMsg');
+  const addMsg = document.getElementById('profileAddMsg');
+
+  const closeModal = () => {
+    if (modal) modal.classList.add('hidden');
+  };
+
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      sfxPop();
+      if (syncMsg) syncMsg.textContent = '';
+      if (addMsg) addMsg.textContent = '';
+      renderProfileModal();
+      modal.classList.remove('hidden');
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+
+  const addBtn = document.getElementById('addProfileBtn');
+  if (addBtn) {
+    addBtn.addEventListener('click', () => {
+      const nameInput = document.getElementById('newProfileName');
+      const ageSelect = document.getElementById('newProfileAge');
+      try {
+        const p = window.SunnyFamily.addProfile({
+          name: nameInput.value,
+          avatar: selectedNewAvatar,
+          ageLevel: ageSelect.value
+        });
+        nameInput.value = '';
+        window.SunnyFamily.switchProfile(p.id);
+        reloadStateFromStorage();
+        renderProfileModal();
+        sfxCorrect();
+        if (addMsg) {
+          addMsg.className = 'profile-msg';
+          addMsg.textContent = `✅ 已添加并切换到「${p.avatar} ${p.name}」`;
+        }
+      } catch (err) {
+        if (addMsg) {
+          addMsg.className = 'profile-msg err';
+          addMsg.textContent = err.message;
+        }
+      }
+    });
+  }
+
+  const syncCreateBtn = document.getElementById('syncCreateBtn');
+  if (syncCreateBtn) {
+    syncCreateBtn.addEventListener('click', async () => {
+      syncCreateBtn.disabled = true;
+      syncMsg.className = 'profile-msg';
+      syncMsg.textContent = '正在生成同步码并上传...';
+      try {
+        const res = await window.SunnyFamily.createAndUpload();
+        renderProfileModal();
+        sfxCorrect();
+        syncMsg.textContent = `✅ 同步码 ${res.code} 已创建并完成备份！其他设备输入此码即可同步。`;
+      } catch (err) {
+        syncMsg.className = 'profile-msg err';
+        syncMsg.textContent = err.message;
+      } finally {
+        syncCreateBtn.disabled = false;
+      }
+    });
+  }
+
+  const syncJoinBtn = document.getElementById('syncJoinBtn');
+  if (syncJoinBtn) {
+    syncJoinBtn.addEventListener('click', async () => {
+      const code = document.getElementById('syncCodeInput').value;
+      syncJoinBtn.disabled = true;
+      syncMsg.className = 'profile-msg';
+      syncMsg.textContent = '正在从云端拉取家庭档案...';
+      try {
+        const res = await window.SunnyFamily.pullByCode(code);
+        reloadStateFromStorage();
+        renderProfileModal();
+        sfxCorrect();
+        syncMsg.textContent = `✅ 已成功同步 ${res.profiles.length} 个宝宝档案！`;
+      } catch (err) {
+        syncMsg.className = 'profile-msg err';
+        syncMsg.textContent = err.message;
+      } finally {
+        syncJoinBtn.disabled = false;
+      }
+    });
+  }
+
+  const copyBtn = document.getElementById('copySyncCodeBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const code = window.SunnyFamily.getSyncCode();
+      try {
+        await navigator.clipboard.writeText(code);
+        syncMsg.className = 'profile-msg';
+        syncMsg.textContent = '📋 同步码已复制！';
+      } catch (_) {
+        syncMsg.textContent = `同步码：${code}`;
+      }
+    });
+  }
+
+  const syncNowBtn = document.getElementById('syncNowBtn');
+  if (syncNowBtn) {
+    syncNowBtn.addEventListener('click', async () => {
+      syncNowBtn.disabled = true;
+      syncMsg.className = 'profile-msg';
+      syncMsg.textContent = '正在上传最新进度...';
+      try {
+        await window.SunnyFamily.pushNow();
+        renderProfileModal();
+        sfxCorrect();
+        syncMsg.textContent = '✅ 已上传到云端！';
+      } catch (err) {
+        syncMsg.className = 'profile-msg err';
+        syncMsg.textContent = err.message;
+      } finally {
+        syncNowBtn.disabled = false;
+      }
+    });
+  }
+
+  const syncPullBtn = document.getElementById('syncPullBtn');
+  if (syncPullBtn) {
+    syncPullBtn.addEventListener('click', async () => {
+      syncPullBtn.disabled = true;
+      syncMsg.className = 'profile-msg';
+      syncMsg.textContent = '正在从云端拉取最新进度...';
+      try {
+        await window.SunnyFamily.pullByCode(window.SunnyFamily.getSyncCode());
+        reloadStateFromStorage();
+        renderProfileModal();
+        sfxCorrect();
+        syncMsg.textContent = '✅ 已更新到云端最新进度！';
+      } catch (err) {
+        syncMsg.className = 'profile-msg err';
+        syncMsg.textContent = err.message;
+      } finally {
+        syncPullBtn.disabled = false;
+      }
+    });
+  }
+
+  const unbindBtn = document.getElementById('syncUnbindBtn');
+  if (unbindBtn) {
+    unbindBtn.addEventListener('click', () => {
+      window.SunnyFamily.unbindSync();
+      renderProfileModal();
+      syncMsg.className = 'profile-msg';
+      syncMsg.textContent = '已解除同步码绑定，本机进度仍完整保留。';
+    });
+  }
 }
 
 // Start

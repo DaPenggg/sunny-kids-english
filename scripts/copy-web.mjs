@@ -9,6 +9,7 @@ const files = [
   'styles.css',
   'audio-map.js',
   'analytics.js',
+  'family-sync.js',
   'app.js',
   'manifest.json',
   'sw.js',
