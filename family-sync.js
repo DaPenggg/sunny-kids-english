@@ -17,8 +17,23 @@
     mapStars: 'sunny_kids_map_stars',
     stickers: 'sunny_kids_stickers',
     streakDays: 'sunny_kids_streak_days',
-    daily: 'sunny_kids_daily'
+    daily: 'sunny_kids_daily',
+    srs: 'sunny_kids_srs',
+    usage: 'sunny_kids_usage',
+    settings: 'sunny_kids_settings'
   };
+
+  function defaultSettings() {
+    return { parentPin: '', dailyLimitMin: 20, eyeProtect: true, eyeIntervalMin: 15, eyeCare: false, reportNote: '', dailyExtraDate: '', dailyExtraMin: 0 };
+  }
+
+  function defaultSrs() {
+    return { items: {}, reviewsByDate: {}, totalReviewed: 0 };
+  }
+
+  function defaultUsage() {
+    return { byDate: {}, byType: {} };
+  }
 
   const AVATARS = ['🌞', '🐻', '🐰', '🐱', '🐼', '🦊', '🦁', '🦄', '🐸', '🐧'];
 
@@ -36,6 +51,9 @@
       stickers: safeParse(localStorage.getItem(STATE_KEYS.stickers), []),
       streakDays: safeParse(localStorage.getItem(STATE_KEYS.streakDays), []),
       daily: safeParse(localStorage.getItem(STATE_KEYS.daily), null),
+      srs: safeParse(localStorage.getItem(STATE_KEYS.srs), defaultSrs()),
+      usage: safeParse(localStorage.getItem(STATE_KEYS.usage), defaultUsage()),
+      settings: safeParse(localStorage.getItem(STATE_KEYS.settings), defaultSettings()),
       updatedAt: Date.now()
     };
   }
@@ -51,6 +69,9 @@
     localStorage.setItem(STATE_KEYS.streakDays, JSON.stringify(Array.isArray(s.streakDays) ? s.streakDays : []));
     if (s.daily) localStorage.setItem(STATE_KEYS.daily, JSON.stringify(s.daily));
     else localStorage.removeItem(STATE_KEYS.daily);
+    localStorage.setItem(STATE_KEYS.srs, JSON.stringify(s.srs || defaultSrs()));
+    localStorage.setItem(STATE_KEYS.usage, JSON.stringify(s.usage || defaultUsage()));
+    localStorage.setItem(STATE_KEYS.settings, JSON.stringify({ ...defaultSettings(), ...(s.settings || {}) }));
   }
 
   function ensureInit() {
@@ -106,7 +127,8 @@
   function getProfileStats(profileId) {
     if (profileId === getActiveId()) return snapshotActiveFromStorage();
     return safeParse(localStorage.getItem(`${DATA_PREFIX}${profileId}`), {
-      stars: 0, ageLevel: 'starter', bookPassed: {}, shadowDone: {}, mapStars: {}, stickers: [], streakDays: [], daily: null
+      stars: 0, ageLevel: 'starter', bookPassed: {}, shadowDone: {}, mapStars: {}, stickers: [], streakDays: [], daily: null,
+      srs: defaultSrs(), usage: defaultUsage(), settings: defaultSettings()
     });
   }
 
@@ -132,7 +154,10 @@
       mapStars: {},
       stickers: [],
       streakDays: [],
-      daily: null
+      daily: null,
+      srs: defaultSrs(),
+      usage: defaultUsage(),
+      settings: defaultSettings()
     });
     writeSnapshotToStorage(snap);
     return getActiveProfile();
@@ -155,7 +180,8 @@
     profiles.push(profile);
     localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
     localStorage.setItem(`${DATA_PREFIX}${id}`, JSON.stringify({
-      stars: 0, ageLevel: level, bookPassed: {}, shadowDone: {}, mapStars: {}, stickers: [], streakDays: [], daily: null, updatedAt: Date.now()
+      stars: 0, ageLevel: level, bookPassed: {}, shadowDone: {}, mapStars: {}, stickers: [], streakDays: [], daily: null,
+      srs: defaultSrs(), usage: defaultUsage(), settings: defaultSettings(), updatedAt: Date.now()
     }));
     scheduleAutoPush();
     return profile;

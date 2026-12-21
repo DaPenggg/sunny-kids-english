@@ -774,9 +774,13 @@ const state = {
   stickers: safeJsonParse(localStorage.getItem('sunny_kids_stickers'), []),
   streakDays: safeJsonParse(localStorage.getItem('sunny_kids_streak_days'), []),
   daily: safeJsonParse(localStorage.getItem('sunny_kids_daily'), null),
+  srs: safeJsonParse(localStorage.getItem('sunny_kids_srs'), null),
+  usage: safeJsonParse(localStorage.getItem('sunny_kids_usage'), null),
+  settings: safeJsonParse(localStorage.getItem('sunny_kids_settings'), null),
   memory: { cards: [], flipped: [], matchedPairs: 0, totalPairs: 4, moves: 0, locked: false },
   bubble: { target: null, score: 0, streak: 0, roundLocked: false, items: [] }
 };
+normalizePhase2State();
 
 // Audio: Web Speech + Web Audio chimes
 let audioCtx = null;
@@ -1107,6 +1111,981 @@ function launchConfetti() {
   }
 }
 
+// =========================================================
+// Phase 2: SRS Review Engine, Parent Center, Eye Protection, Weekly Poster
+// =========================================================
+const SRS_INTERVALS = [1, 2, 4, 7, 15];
+const SRS_DAILY_CAP = 8;
+const STUDY_TYPE_LABELS = {
+  quiz: '趣味闯关',
+  spelling: '拼写工坊',
+  sentence: '句型造句',
+  review: '复习巩固',
+  memory: '翻翻乐',
+  bubble: '泡泡游戏'
+};
+
+let pendingStudySeconds = 0;
+let eyeSessionSeconds = 0;
+let studyTickTimer = null;
+let eyeRestActive = false;
+let eyeRestCountdownTimer = null;
+let eyeRestTimer = null;
+let reviewSession = null;
+let pinModalMode = 'verify';
+
+function defaultPhase2Settings() {
+  return {
+    parentPin: '',
+    dailyLimitMin: 20,
+    eyeProtect: true,
+    eyeIntervalMin: 15,
+    eyeCare: false,
+    reportNote: '',
+    dailyExtraDate: '',
+    dailyExtraMin: 0
+  };
+}
+
+function normalizePhase2State() {
+  if (!state.srs || typeof state.srs !== 'object') state.srs = {};
+  if (!state.srs.items || typeof state.srs.items !== 'object') state.srs.items = {};
+  if (!state.srs.reviewsByDate || typeof state.srs.reviewsByDate !== 'object') state.srs.reviewsByDate = {};
+  if (typeof state.srs.totalReviewed !== 'number') state.srs.totalReviewed = 0;
+  if (!state.usage || typeof state.usage !== 'object') state.usage = {};
+  if (!state.usage.byDate || typeof state.usage.byDate !== 'object') state.usage.byDate = {};
+  if (!state.usage.byType || typeof state.usage.byType !== 'object') state.usage.byType = {};
+  state.settings = { ...defaultPhase2Settings(), ...(state.settings && typeof state.settings === 'object' ? state.settings : {}) };
+  state.settings.dailyLimitMin = Number(state.settings.dailyLimitMin) || 0;
+  state.settings.eyeIntervalMin = Math.max(5, Number(state.settings.eyeIntervalMin) || 15);
+  if (state.settings.eyeProtect === undefined) state.settings.eyeProtect = true;
+}
+
+function formatDateKey(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function addDaysKey(dateKey, days) {
+  const parts = String(dateKey || getTodayKey()).split('-').map(Number);
+  const d = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+  d.setDate(d.getDate() + days);
+  return formatDateKey(d);
+}
+
+function saveSrs() {
+  localStorage.setItem('sunny_kids_srs', JSON.stringify(state.srs));
+  if (window.SunnyFamily) window.SunnyFamily.scheduleAutoPush();
+}
+
+function saveUsage() {
+  localStorage.setItem('sunny_kids_usage', JSON.stringify(state.usage));
+  if (window.SunnyFamily) window.SunnyFamily.scheduleAutoPush();
+}
+
+function saveSettings() {
+  localStorage.setItem('sunny_kids_settings', JSON.stringify(state.settings));
+  if (window.SunnyFamily) window.SunnyFamily.scheduleAutoPush();
+}
+
+function getTodayUsage() {
+  const today = getTodayKey();
+  if (!state.usage.byDate[today]) {
+    state.usage.byDate[today] = { seconds: 0, correct: 0, total: 0, reviews: 0 };
+  }
+  return state.usage.byDate[today];
+}
+
+function trackAnswer(type, isCorrect) {
+  const day = getTodayUsage();
+  day.total = (day.total || 0) + 1;
+  if (isCorrect) day.correct = (day.correct || 0) + 1;
+  if (!state.usage.byType[type]) state.usage.byType[type] = { correct: 0, total: 0 };
+  state.usage.byType[type].total += 1;
+  if (isCorrect) state.usage.byType[type].correct += 1;
+  saveUsage();
+}
+
+// ---------- SRS (Ebbinghaus spaced repetition) ----------
+function wordSrsKey(word) {
+  return `word:${String(word || '').trim().toLowerCase()}`;
+}
+
+function sentenceSrsKey(text) {
+  return `sentence:${String(text || '').trim()}`;
+}
+
+function registerSrsPractice(payload, isCorrect) {
+  if (!payload || !payload.key) return null;
+  const today = getTodayKey();
+  let item = state.srs.items[payload.key];
+  if (!item) {
+    item = {
+      key: payload.key,
+      type: payload.type,
+      word: payload.word,
+      zh: payload.zh || '',
+      emoji: payload.emoji || '📘',
+      step: 0,
+      due: addDaysKey(today, 1),
+      reps: 0,
+      lapses: 0,
+      createdAt: new Date().toISOString(),
+      lastAt: new Date().toISOString(),
+      lastResult: isCorrect ? 'correct' : 'wrong'
+    };
+    state.srs.items[payload.key] = item;
+    if (!isCorrect) item.lapses = 1;
+  } else {
+    item.word = payload.word || item.word;
+    item.zh = payload.zh || item.zh;
+    item.emoji = payload.emoji || item.emoji;
+    item.lastAt = new Date().toISOString();
+    item.lastResult = isCorrect ? 'correct' : 'wrong';
+    if (!isCorrect) {
+      item.step = 0;
+      item.lapses = (item.lapses || 0) + 1;
+      item.due = addDaysKey(today, 1);
+    }
+  }
+  saveSrs();
+  renderReviewCard();
+  return item;
+}
+
+function registerPracticeWord(item, isCorrect) {
+  if (!item || !item.word) return null;
+  return registerSrsPractice({
+    key: wordSrsKey(item.word),
+    type: 'word',
+    word: item.word,
+    zh: item.zh || '',
+    emoji: item.emoji || '📘'
+  }, isCorrect);
+}
+
+function registerPracticeSentence(sentence, isCorrect) {
+  if (!sentence || !sentence.text) return null;
+  return registerSrsPractice({
+    key: sentenceSrsKey(sentence.text),
+    type: 'sentence',
+    word: sentence.text,
+    zh: sentence.zh || '',
+    emoji: sentence.emoji || '💬'
+  }, isCorrect);
+}
+
+function getSrsDueItems() {
+  const today = getTodayKey();
+  return Object.values(state.srs.items || {})
+    .filter((it) => it && it.due && it.due <= today)
+    .sort((a, b) => String(a.due || '').localeCompare(String(b.due || '')) || (a.step || 0) - (b.step || 0));
+}
+
+function getSrsReviewQueue() {
+  const due = getSrsDueItems();
+  if (due.length > 0) return due.slice(0, SRS_DAILY_CAP);
+  const all = Object.values(state.srs.items || {}).filter(Boolean);
+  if (all.length === 0) return [];
+  return shuffle(all).slice(0, Math.min(4, all.length));
+}
+
+function renderReviewCard() {
+  const pill = document.getElementById('reviewDuePill');
+  const sub = document.getElementById('reviewCardSub');
+  const btn = document.getElementById('startReviewBtn');
+  if (!pill || !sub || !btn) return;
+  const dueCount = getSrsDueItems().length;
+  const total = Object.keys(state.srs.items || {}).length;
+  pill.textContent = `今日复习 ${dueCount} 个`;
+  if (dueCount > 0) {
+    sub.textContent = `有 ${dueCount} 个学过的内容到复习时间啦，快去巩固拿星星！`;
+    btn.textContent = '开始复习 →';
+    btn.dataset.mode = 'review';
+  } else if (total > 0) {
+    sub.textContent = `今天没有到期复习，也可以点右侧提前巩固学过的 ${total} 个单词 / 句子。`;
+    btn.textContent = '提前复习 →';
+    btn.dataset.mode = 'review';
+  } else {
+    sub.textContent = '先去学几个新单词，明天这里就会出现你的第一个复习任务哦！';
+    btn.textContent = '去学新词 →';
+    btn.dataset.mode = 'learn';
+  }
+}
+
+function startReviewSession() {
+  const queue = getSrsReviewQueue();
+  if (queue.length === 0) {
+    switchTab('words');
+    return;
+  }
+  reviewSession = { queue, index: 0, correct: 0, answered: false };
+  document.getElementById('reviewModal').classList.remove('hidden');
+  renderReviewQuestion();
+}
+
+function closeReviewModal() {
+  const modal = document.getElementById('reviewModal');
+  if (modal) modal.classList.add('hidden');
+  stopAllSpeech();
+  reviewSession = null;
+  renderReviewCard();
+}
+
+function renderReviewQuestion() {
+  const s = reviewSession;
+  if (!s) return;
+  const body = document.getElementById('reviewBody');
+  const fb = document.getElementById('reviewFeedback');
+  if (!body || !fb) return;
+  fb.textContent = '';
+  fb.className = 'quiz-feedback';
+  const pill = document.getElementById('reviewProgressPill');
+  if (s.index >= s.queue.length) {
+    renderReviewSummary();
+    return;
+  }
+  pill.textContent = `${s.index + 1} / ${s.queue.length}`;
+  const item = s.queue[s.index];
+  s.answered = false;
+
+  const answerText = item.word;
+  const peers = Object.values(state.srs.items || {}).filter((x) => x && x.type === item.type && x.key !== item.key);
+  const pool = item.type === 'word'
+    ? getAllWordItems().map((w) => w.word)
+    : SENTENCES.map((x) => x.text);
+  const candidates = [...new Set([...peers.map((p) => p.word), ...pool])]
+    .filter((t) => t && t.toLowerCase() !== String(answerText).toLowerCase());
+  const distractors = shuffle(candidates).slice(0, item.type === 'word' ? 3 : 2);
+  const options = shuffle([answerText, ...distractors]);
+
+  body.innerHTML = `
+    <div class="review-prompt-emoji">${item.emoji || '📘'}</div>
+    <div class="review-prompt-zh">${item.zh || ''}</div>
+    <span class="review-prompt-tag">${item.type === 'word' ? '选出正确的英文单词' : '选出正确的英文句子'}</span>
+    <div class="review-options" id="reviewOptions"></div>
+    <div style="margin-top:12px">
+      <button id="reviewSpeakBtn" class="action-btn secondary small" type="button">🔊 再听一听</button>
+    </div>
+  `;
+  document.getElementById('reviewSpeakBtn').addEventListener('click', () => {
+    sfxPop();
+    speak(answerText);
+  });
+  const optionsEl = document.getElementById('reviewOptions');
+  options.forEach((text) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'review-option';
+    btn.textContent = text;
+    btn.addEventListener('click', () => answerReview(btn, text, answerText, item));
+    optionsEl.appendChild(btn);
+  });
+}
+
+function answerReview(btn, picked, answerText, item) {
+  const s = reviewSession;
+  if (!s || s.answered) return;
+  s.answered = true;
+  const isRight = picked === answerText;
+  const today = getTodayKey();
+  const day = getTodayUsage();
+  day.reviews = (day.reviews || 0) + 1;
+
+  document.querySelectorAll('#reviewOptions .review-option').forEach((b) => {
+    b.disabled = true;
+    if (b.textContent === answerText) b.classList.add('correct');
+  });
+
+  const fb = document.getElementById('reviewFeedback');
+  if (isRight) {
+    s.correct += 1;
+    item.step = Math.min((item.step || 0) + 1, SRS_INTERVALS.length - 1);
+    const interval = SRS_INTERVALS[item.step] || 15;
+    item.due = addDaysKey(today, interval);
+    item.reps = (item.reps || 0) + 1;
+    item.lastAt = new Date().toISOString();
+    item.lastResult = 'correct';
+    state.srs.totalReviewed += 1;
+    state.srs.reviewsByDate[today] = (state.srs.reviewsByDate[today] || 0) + 1;
+    addStars(1);
+    sfxCorrect();
+    launchConfetti();
+    fb.textContent = `🌟 太棒了！答对了，+1 星星（${interval} 天后再复习）`;
+    fb.className = 'quiz-feedback good';
+    speak('Great job!');
+  } else {
+    btn.classList.add('wrong');
+    item.step = 0;
+    item.due = addDaysKey(today, 1);
+    item.lapses = (item.lapses || 0) + 1;
+    item.lastAt = new Date().toISOString();
+    item.lastResult = 'wrong';
+    state.srs.totalReviewed += 1;
+    state.srs.reviewsByDate[today] = (state.srs.reviewsByDate[today] || 0) + 1;
+    sfxWrong();
+    fb.textContent = `正确答案是「${answerText}」，明天我们再复习一次吧～`;
+    fb.className = 'quiz-feedback try';
+    speak(answerText);
+  }
+  trackAnswer('review', isRight);
+  saveSrs();
+  s.index += 1;
+  setTimeout(() => {
+    if (reviewSession === s) renderReviewQuestion();
+  }, isRight ? 900 : 1800);
+}
+
+function renderReviewSummary() {
+  const s = reviewSession;
+  if (!s) return;
+  document.getElementById('reviewProgressPill').textContent = `${s.queue.length} / ${s.queue.length}`;
+  const body = document.getElementById('reviewBody');
+  const fb = document.getElementById('reviewFeedback');
+  if (fb) {
+    fb.textContent = '';
+    fb.className = 'quiz-feedback';
+  }
+  body.innerHTML = `
+    <div class="review-done">
+      <div class="review-done-emoji">🎉</div>
+      <h4>复习完成！答对 ${s.correct} / ${s.queue.length}</h4>
+      <p>每天复习一点点，记忆更牢固～</p>
+      <button id="reviewDoneBtn" class="action-btn primary" type="button">太棒啦 ✓</button>
+    </div>
+  `;
+  document.getElementById('reviewDoneBtn').addEventListener('click', closeReviewModal);
+  launchConfetti();
+  sfxCorrect();
+  renderReviewCard();
+  const planTab = document.getElementById('tab-plan');
+  if (planTab && planTab.classList.contains('active')) renderPlanPanel();
+}
+
+// ---------- PIN & Parent Center ----------
+function hashPin(pin) {
+  const str = `sunny_kids_pin_salt_${String(pin || '')}`;
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+function openParentCenter() {
+  if (!state.settings.parentPin) openPinModal('setup');
+  else openPinModal('verify');
+}
+
+function openPinModal(mode) {
+  pinModalMode = mode;
+  const modal = document.getElementById('parentPinModal');
+  if (!modal) return;
+  document.getElementById('pinSetupFields').classList.toggle('hidden', mode !== 'setup');
+  document.getElementById('pinVerifyFields').classList.toggle('hidden', mode !== 'verify');
+  document.getElementById('parentPinTitle').textContent = mode === 'setup' ? '🔐 设置家长 PIN' : '🔐 家长验证';
+  document.getElementById('parentPinSub').textContent = mode === 'setup'
+    ? '首次使用家长中心，请设置 4 位数字 PIN 码'
+    : '请输入 4 位家长 PIN 码';
+  document.getElementById('forgotPinBtn').classList.toggle('hidden', mode === 'setup');
+  const msg = document.getElementById('pinMsg');
+  msg.textContent = '';
+  msg.className = 'profile-msg';
+  document.getElementById('pinNewInput').value = '';
+  document.getElementById('pinConfirmInput').value = '';
+  document.getElementById('pinInput').value = '';
+  modal.classList.remove('hidden');
+  setTimeout(() => {
+    const el = document.getElementById(mode === 'setup' ? 'pinNewInput' : 'pinInput');
+    if (el) el.focus();
+  }, 50);
+}
+
+function closePinModal() {
+  const modal = document.getElementById('parentPinModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function submitPinModal() {
+  const msg = document.getElementById('pinMsg');
+  msg.className = 'profile-msg err';
+  if (pinModalMode === 'setup') {
+    const pin = document.getElementById('pinNewInput').value.trim();
+    const confirm = document.getElementById('pinConfirmInput').value.trim();
+    if (!/^\d{4}$/.test(pin)) {
+      msg.textContent = '请输入 4 位数字 PIN';
+      return;
+    }
+    if (pin !== confirm) {
+      msg.textContent = '两次输入的 PIN 不一致';
+      return;
+    }
+    state.settings.parentPin = hashPin(pin);
+    saveSettings();
+    sfxCorrect();
+    closePinModal();
+    openParentModal();
+  } else {
+    const pin = document.getElementById('pinInput').value.trim();
+    if (!/^\d{4}$/.test(pin) || hashPin(pin) !== state.settings.parentPin) {
+      msg.textContent = 'PIN 不正确，请再试一次';
+      sfxWrong();
+      return;
+    }
+    sfxCorrect();
+    closePinModal();
+    openParentModal();
+  }
+}
+
+function forgotParentPin() {
+  if (!window.confirm('忘记家长 PIN？将重置 PIN 码（不会删除宝宝的学习数据）。')) return;
+  state.settings.parentPin = '';
+  saveSettings();
+  openPinModal('setup');
+}
+
+function openParentModal() {
+  flushStudyTime();
+  const modal = document.getElementById('parentModal');
+  if (!modal) return;
+  document.getElementById('parentDailyLimit').value = state.settings.dailyLimitMin;
+  document.getElementById('parentEyeInterval').value = state.settings.eyeIntervalMin;
+  document.getElementById('parentEyeProtect').checked = state.settings.eyeProtect !== false;
+  document.getElementById('parentEyeCare').checked = !!state.settings.eyeCare;
+  document.getElementById('parentReportNote').value = state.settings.reportNote || '';
+  document.getElementById('parentSettingsMsg').textContent = '';
+  document.getElementById('parentSettingsMsg').className = 'profile-msg';
+  document.getElementById('parentPosterMsg').textContent = '';
+  renderParentStats();
+  renderWeeklyPoster();
+  modal.classList.remove('hidden');
+}
+
+function closeParentModal() {
+  const modal = document.getElementById('parentModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function getWeekRangeInfo() {
+  const today = new Date();
+  const day = today.getDay();
+  const diffToMon = (day + 6) % 7;
+  const start = new Date(today);
+  start.setDate(today.getDate() - diffToMon);
+  const keys = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    keys.push(formatDateKey(d));
+  }
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+  return { start: formatDateKey(start), end: formatDateKey(end), keys };
+}
+
+function renderParentStats() {
+  const today = getTodayKey();
+  const week = getWeekRangeInfo();
+  const todaySec = (state.usage.byDate[today] && state.usage.byDate[today].seconds) || 0;
+  let weekSec = 0;
+  week.keys.forEach((k) => {
+    const d = state.usage.byDate[k];
+    if (d) weekSec += d.seconds || 0;
+  });
+  const totals = Object.values(state.usage.byType || {}).reduce((acc, t) => {
+    acc.correct += t.correct || 0;
+    acc.total += t.total || 0;
+    return acc;
+  }, { correct: 0, total: 0 });
+  const accuracy = totals.total > 0 ? `${Math.round((totals.correct / totals.total) * 100)}%` : '--';
+  const items = Object.values(state.srs.items || {});
+  const mastered = items.filter((it) => it && it.type === 'word' && (it.reps || 0) >= 2).length;
+  const due = getSrsDueItems().length;
+
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  setText('parentStatToday', `${Math.round(todaySec / 60)} 分钟`);
+  setText('parentStatWeek', `${Math.round(weekSec / 60)} 分钟`);
+  setText('parentStatAccuracy', accuracy);
+  setText('parentStatMastered', `${mastered}`);
+  setText('parentStatDue', `${due}`);
+  setText('parentStatRewards', `${state.stickers.length} / ⭐${state.stars}`);
+
+  const weakList = document.getElementById('parentWeakList');
+  if (!weakList) return;
+  const weakTypes = Object.entries(state.usage.byType || {})
+    .map(([type, t]) => ({ type, wrong: (t.total || 0) - (t.correct || 0), total: t.total || 0 }))
+    .filter((x) => x.wrong > 0)
+    .sort((a, b) => b.wrong - a.wrong)
+    .slice(0, 3);
+  const weakWords = items
+    .filter((it) => it && (it.lapses || 0) > 0)
+    .sort((a, b) => (b.lapses || 0) - (a.lapses || 0))
+    .slice(0, 4);
+  const parts = [];
+  if (weakTypes.length > 0) {
+    parts.push(`<div><strong>待加强环节：</strong>${weakTypes.map((x) => `${STUDY_TYPE_LABELS[x.type] || x.type}（错 ${x.wrong} 次）`).join('、')}</div>`);
+  } else {
+    parts.push('<div><strong>待加强环节：</strong>暂无，表现很棒！</div>');
+  }
+  if (weakWords.length > 0) {
+    parts.push(`<div><strong>容易忘记：</strong>${weakWords.map((w) => `${w.emoji || ''} ${w.word}`).join('、')}</div>`);
+  }
+  weakList.innerHTML = parts.join('');
+}
+
+function saveParentSettings() {
+  const limitEl = document.getElementById('parentDailyLimit');
+  const intervalEl = document.getElementById('parentEyeInterval');
+  const limit = Math.max(0, Math.min(120, Number(limitEl.value) || 0));
+  const interval = Math.max(5, Math.min(60, Number(intervalEl.value) || 15));
+  state.settings.dailyLimitMin = limit;
+  state.settings.eyeIntervalMin = interval;
+  state.settings.eyeProtect = document.getElementById('parentEyeProtect').checked;
+  state.settings.eyeCare = document.getElementById('parentEyeCare').checked;
+  saveSettings();
+  applyEyeCareMode();
+  eyeSessionSeconds = 0;
+  const msg = document.getElementById('parentSettingsMsg');
+  msg.className = 'profile-msg ok';
+  msg.textContent = '✅ 设置已保存';
+  sfxCorrect();
+}
+
+function applyEyeCareMode() {
+  document.body.classList.toggle('eye-care', !!state.settings.eyeCare);
+}
+
+// ---------- Weekly poster ----------
+function canvasRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const chars = String(text || '').split('');
+  let line = '';
+  let lines = [];
+  chars.forEach((ch) => {
+    if (ch === '\n') {
+      lines.push(line);
+      line = '';
+      return;
+    }
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = ch;
+    } else {
+      line = test;
+    }
+  });
+  if (line) lines.push(line);
+  if (lines.length > maxLines) lines = lines.slice(0, maxLines);
+  lines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineHeight));
+  return lines.length;
+}
+
+function computeWeeklyReportData() {
+  const week = getWeekRangeInfo();
+  let weekSec = 0;
+  let weekReviews = 0;
+  week.keys.forEach((k) => {
+    const d = state.usage.byDate[k];
+    if (d) {
+      weekSec += d.seconds || 0;
+      weekReviews += d.reviews || 0;
+    }
+  });
+  const checkDays = week.keys.filter((k) => state.streakDays.includes(k)).length;
+  const items = Object.values(state.srs.items || {}).filter(Boolean);
+  const newItems = items.filter((it) => {
+    if (!it.createdAt) return false;
+    const key = formatDateKey(new Date(it.createdAt));
+    return week.keys.includes(key);
+  }).length;
+  const mastered = items.filter((it) => it.type === 'word' && (it.reps || 0) >= 2).length;
+  const profile = window.SunnyFamily ? window.SunnyFamily.getActiveProfile() : { name: '小太阳宝贝', avatar: '🌞' };
+  return {
+    week,
+    minutes: Math.round(weekSec / 60),
+    reviews: weekReviews,
+    checkDays,
+    newItems,
+    mastered,
+    profile
+  };
+}
+
+function renderWeeklyPoster() {
+  const canvas = document.getElementById('weeklyPosterCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  const data = computeWeeklyReportData();
+  const noteEl = document.getElementById('parentReportNote');
+  const note = ((noteEl ? noteEl.value : state.settings.reportNote) || '宝贝这周真棒，继续加油！').trim();
+  const fontFamily = '"PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif';
+
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#fff7e6');
+  grad.addColorStop(1, '#e0f2fe');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = 'rgba(253, 230, 138, 0.55)';
+  ctx.beginPath(); ctx.arc(70, 74, 54, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(191, 219, 254, 0.6)';
+  ctx.beginPath(); ctx.arc(W - 58, H - 96, 74, 0, Math.PI * 2); ctx.fill();
+
+  canvasRoundRect(ctx, 26, 26, W - 52, H - 52, 28);
+  ctx.fillStyle = '#fffdf7';
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#fcd34d';
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#1f2d42';
+  ctx.font = `bold 28px ${fontFamily}`;
+  ctx.fillText('🌞 Sunny Kids', W / 2, 86);
+  ctx.font = `bold 21px ${fontFamily}`;
+  ctx.fillText('本周学习周报', W / 2, 120);
+  ctx.fillStyle = '#ff7a59';
+  ctx.font = `bold 20px ${fontFamily}`;
+  ctx.fillText(`${data.profile.avatar || '🌞'} ${data.profile.name || '小太阳宝贝'}`, W / 2, 160);
+  ctx.fillStyle = '#64748b';
+  ctx.font = `13px ${fontFamily}`;
+  ctx.fillText(`${data.week.start} ~ ${data.week.end}`, W / 2, 184);
+
+  const tiles = [
+    ['📅 本周打卡', `${data.checkDays} 天`],
+    ['⏱️ 学习时长', `${data.minutes} 分钟`],
+    ['🧠 复习次数', `${data.reviews} 次`],
+    ['📚 新学内容', `${data.newItems} 个`],
+    ['🏅 已掌握词汇', `${data.mastered} 个`],
+    ['⭐ 星星 / 贴纸', `${state.stars} / ${state.stickers.length}`]
+  ];
+  const tileW = (W - 104 - 16) / 2;
+  const tileH = 66;
+  const startX = 52;
+  const startY = 208;
+  tiles.forEach((t, i) => {
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const x = startX + col * (tileW + 16);
+    const y = startY + row * (tileH + 12);
+    canvasRoundRect(ctx, x, y, tileW, tileH, 14);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.font = `bold 12px ${fontFamily}`;
+    ctx.fillText(t[0], x + 14, y + 24);
+    ctx.fillStyle = '#1e293b';
+    ctx.font = `bold 19px ${fontFamily}`;
+    ctx.fillText(t[1], x + 14, y + 50);
+  });
+
+  // Sticker wall
+  const stickerY = 466;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#64748b';
+  ctx.font = `bold 12px ${fontFamily}`;
+  ctx.fillText('🏅 我的贴纸墙', 52, stickerY);
+  const owned = new Set(state.stickers || []);
+  const ownedStickers = STICKERS.filter((st) => owned.has(st.id));
+  ctx.font = `22px ${fontFamily}`;
+  if (ownedStickers.length === 0) {
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = `13px ${fontFamily}`;
+    ctx.fillText('还没有贴纸，继续学习攒星星兑换吧～', 52, stickerY + 28);
+  } else {
+    ctx.fillText(ownedStickers.slice(0, 12).map((st) => st.emoji).join(' '), 52, stickerY + 30);
+  }
+
+  // Parent note
+  canvasRoundRect(ctx, 52, 512, W - 104, 96, 16);
+  ctx.fillStyle = '#fff8e7';
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#fcd34d';
+  ctx.stroke();
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#b45309';
+  ctx.font = `bold 12px ${fontFamily}`;
+  ctx.fillText('💌 家长寄语', 70, 536);
+  ctx.fillStyle = '#334155';
+  ctx.font = `15px ${fontFamily}`;
+  wrapCanvasText(ctx, note, 70, 560, W - 140, 21, 2);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = `11px ${fontFamily}`;
+  ctx.fillText(`生成于 ${getTodayKey()} · Sunny Kids 英语乐园`, W / 2, H - 44);
+}
+
+function downloadWeeklyPoster() {
+  const canvas = document.getElementById('weeklyPosterCanvas');
+  if (!canvas) return;
+  const msg = document.getElementById('parentPosterMsg');
+  const filename = `sunny-kids-report-${getTodayKey()}.png`;
+  const triggerDownload = (url) => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    msg.className = 'profile-msg ok';
+    msg.textContent = '✅ 周报海报已保存！';
+  };
+  try {
+    if (canvas.toBlob) {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          triggerDownload(canvas.toDataURL('image/png'));
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        triggerDownload(url);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }, 'image/png');
+    } else {
+      triggerDownload(canvas.toDataURL('image/png'));
+    }
+    sfxCorrect();
+  } catch (err) {
+    msg.className = 'profile-msg err';
+    msg.textContent = '保存失败，请长按海报图片保存';
+  }
+}
+
+// ---------- Study timer & eye protection ----------
+function flushStudyTime() {
+  if (pendingStudySeconds <= 0) return;
+  const day = getTodayUsage();
+  day.seconds = (day.seconds || 0) + pendingStudySeconds;
+  pendingStudySeconds = 0;
+  saveUsage();
+}
+
+function getDailyLimitStatus() {
+  const today = getTodayKey();
+  const base = Number(state.settings.dailyLimitMin) || 0;
+  if (base <= 0) return { limited: false, limitSec: 0, usedSec: 0 };
+  const extraMin = state.settings.dailyExtraDate === today ? Number(state.settings.dailyExtraMin || 0) : 0;
+  const limitSec = (base + extraMin) * 60;
+  const usedSec = ((state.usage.byDate[today] && state.usage.byDate[today].seconds) || 0) + pendingStudySeconds;
+  return { limited: usedSec >= limitSec, limitSec, usedSec };
+}
+
+function studyTickEverySecond() {
+  if (document.hidden || eyeRestActive) return;
+  pendingStudySeconds += 1;
+  eyeSessionSeconds += 1;
+  if (pendingStudySeconds >= 15) flushStudyTime();
+  const limit = getDailyLimitStatus();
+  if (limit.limited) {
+    showDailyLimitModal();
+    return;
+  }
+  if (state.settings.eyeProtect !== false) {
+    const intervalSec = Math.max(1, Number(state.settings.eyeIntervalMin) || 15) * 60;
+    if (eyeSessionSeconds >= intervalSec) showEyeRestModal();
+  }
+}
+
+function showEyeRestModal() {
+  if (eyeRestActive) return;
+  eyeRestActive = true;
+  stopAllSpeech();
+  const modal = document.getElementById('eyeRestModal');
+  if (!modal) return;
+  document.getElementById('eyeRestEmoji').textContent = '🌿';
+  document.getElementById('eyeRestTitle').textContent = '休息一下眼睛吧～';
+  document.getElementById('eyeRestDesc').textContent = '看看远处的绿色，眨眨眼睛，休息 20 秒吧～';
+  const cd = document.getElementById('eyeRestCountdown');
+  cd.classList.remove('hidden');
+  const ok = document.getElementById('eyeRestOkBtn');
+  ok.disabled = true;
+  ok.textContent = '我休息好啦 ✓';
+  document.getElementById('eyeRestParentBtn').classList.add('hidden');
+  document.getElementById('eyeRestPinWrap').classList.add('hidden');
+  document.getElementById('eyeRestPinMsg').textContent = '';
+  modal.classList.remove('hidden');
+
+  let remaining = 20;
+  cd.textContent = String(remaining);
+  if (eyeRestCountdownTimer) clearInterval(eyeRestCountdownTimer);
+  eyeRestCountdownTimer = setInterval(() => {
+    remaining -= 1;
+    cd.textContent = String(Math.max(0, remaining));
+    if (remaining <= 0) {
+      clearInterval(eyeRestCountdownTimer);
+      eyeRestCountdownTimer = null;
+      ok.disabled = false;
+      sfxPop();
+    }
+  }, 1000);
+}
+
+function showDailyLimitModal() {
+  flushStudyTime();
+  if (eyeRestActive) return;
+  eyeRestActive = true;
+  stopAllSpeech();
+  const modal = document.getElementById('eyeRestModal');
+  if (!modal) return;
+  const limitMin = Number(state.settings.dailyLimitMin) || 20;
+  const extraMin = state.settings.dailyExtraDate === getTodayKey() ? Number(state.settings.dailyExtraMin || 0) : 0;
+  document.getElementById('eyeRestEmoji').textContent = '⏰';
+  document.getElementById('eyeRestTitle').textContent = '今日学习时间到啦！';
+  document.getElementById('eyeRestDesc').textContent = `今天已经学习 ${limitMin + extraMin} 分钟啦，休息一下，明天再继续吧～`;
+  document.getElementById('eyeRestCountdown').classList.add('hidden');
+  const ok = document.getElementById('eyeRestOkBtn');
+  ok.disabled = true;
+  ok.textContent = '休息一下';
+  document.getElementById('eyeRestParentBtn').classList.remove('hidden');
+  document.getElementById('eyeRestPinWrap').classList.add('hidden');
+  document.getElementById('eyeRestPinMsg').textContent = '';
+  modal.classList.remove('hidden');
+}
+
+function finishEyeRest() {
+  if (eyeRestCountdownTimer) {
+    clearInterval(eyeRestCountdownTimer);
+    eyeRestCountdownTimer = null;
+  }
+  const modal = document.getElementById('eyeRestModal');
+  if (modal) modal.classList.add('hidden');
+  eyeRestActive = false;
+  eyeSessionSeconds = 0;
+  flushStudyTime();
+}
+
+function unlockDailyLimit() {
+  const msg = document.getElementById('eyeRestPinMsg');
+  const today = getTodayKey();
+  if (!state.settings.parentPin) {
+    grantDailyExtra(today);
+    return;
+  }
+  const wrap = document.getElementById('eyeRestPinWrap');
+  if (wrap.classList.contains('hidden')) {
+    wrap.classList.remove('hidden');
+    document.getElementById('eyeRestPinInput').value = '';
+    msg.textContent = '';
+    document.getElementById('eyeRestPinInput').focus();
+    return;
+  }
+  const pin = document.getElementById('eyeRestPinInput').value.trim();
+  if (!/^\d{4}$/.test(pin) || hashPin(pin) !== state.settings.parentPin) {
+    msg.className = 'profile-msg err';
+    msg.textContent = 'PIN 不正确，无法解锁';
+    sfxWrong();
+    return;
+  }
+  grantDailyExtra(today);
+}
+
+function grantDailyExtra(today) {
+  const base = Number(state.settings.dailyExtraDate === today ? state.settings.dailyExtraMin || 0 : 0);
+  state.settings.dailyExtraDate = today;
+  state.settings.dailyExtraMin = base + 10;
+  saveSettings();
+  const modal = document.getElementById('eyeRestModal');
+  if (modal) modal.classList.add('hidden');
+  eyeRestActive = false;
+  eyeSessionSeconds = 0;
+  sfxCorrect();
+}
+
+function initPhase2() {
+  normalizePhase2State();
+  applyEyeCareMode();
+
+  const safeBind = (id, event, handler) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(event, handler);
+  };
+
+  // Review modal
+  safeBind('startReviewBtn', 'click', () => {
+    sfxPop();
+    const btn = document.getElementById('startReviewBtn');
+    if (btn && btn.dataset.mode === 'learn') {
+      switchTab('words');
+      return;
+    }
+    startReviewSession();
+  });
+  safeBind('closeReviewModalBtn', 'click', closeReviewModal);
+  safeBind('reviewBackdrop', 'click', closeReviewModal);
+
+  // Parent center
+  safeBind('parentBtn', 'click', () => {
+    sfxPop();
+    openParentCenter();
+  });
+  safeBind('closePinModalBtn', 'click', closePinModal);
+  safeBind('parentPinBackdrop', 'click', closePinModal);
+  safeBind('pinSubmitBtn', 'click', submitPinModal);
+  safeBind('forgotPinBtn', 'click', forgotParentPin);
+  safeBind('pinInput', 'keydown', (e) => { if (e.key === 'Enter') submitPinModal(); });
+  safeBind('pinConfirmInput', 'keydown', (e) => { if (e.key === 'Enter') submitPinModal(); });
+  safeBind('closeParentModalBtn', 'click', closeParentModal);
+  safeBind('parentBackdrop', 'click', closeParentModal);
+  safeBind('parentSaveSettingsBtn', 'click', saveParentSettings);
+  safeBind('parentChangePinBtn', 'click', () => {
+    closeParentModal();
+    state.settings.parentPin = '';
+    saveSettings();
+    openPinModal('setup');
+  });
+  safeBind('parentReportNote', 'input', () => {
+    state.settings.reportNote = document.getElementById('parentReportNote').value;
+    renderWeeklyPoster();
+  });
+  safeBind('parentReportNote', 'change', () => {
+    state.settings.reportNote = document.getElementById('parentReportNote').value;
+    saveSettings();
+  });
+  safeBind('parentDownloadPosterBtn', 'click', downloadWeeklyPoster);
+
+  // Eye rest modal
+  safeBind('eyeRestOkBtn', 'click', finishEyeRest);
+  safeBind('eyeRestParentBtn', 'click', unlockDailyLimit);
+  safeBind('eyeRestPinConfirmBtn', 'click', unlockDailyLimit);
+  safeBind('eyeRestPinInput', 'keydown', (e) => { if (e.key === 'Enter') unlockDailyLimit(); });
+
+  // Timers
+  if (studyTickTimer) clearInterval(studyTickTimer);
+  studyTickTimer = setInterval(studyTickEverySecond, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) flushStudyTime();
+  });
+  window.addEventListener('beforeunload', flushStudyTime);
+
+  renderReviewCard();
+}
+
+
 // UI Init
 function switchTab(target) {
   stopAbcReading();
@@ -1176,6 +2155,7 @@ function init() {
   initShadow();
   initTracingCanvas();
   initProfilesAndSync();
+  initPhase2();
   initPwa();
 }
 
@@ -1297,6 +2277,7 @@ function renderWords() {
       sfxPop();
       speak(item.word);
       recordDailyWord(cat.id, item.word);
+      registerPracticeWord(item, true);
     });
     grid.appendChild(btn);
   });
@@ -1766,6 +2747,10 @@ function generateQuestion() {
 function handleAnswer(btn, isRight, praiseWord) {
   if (state.quizLocked) return;
   const feedback = document.getElementById('quizFeedback');
+  if (state.quizAnswer && state.quizAnswer.word) {
+    registerPracticeWord(state.quizAnswer, isRight);
+  }
+  trackAnswer('quiz', isRight);
 
   if (isRight) {
     state.quizLocked = true;
@@ -1870,6 +2855,9 @@ function handleMemoryFlip(idx) {
     m.locked = false;
     sfxCorrect();
     renderMemoryGrid();
+    const matchedWord = getAllWordItems().find((w) => w.word.toLowerCase() === c1.key.toLowerCase());
+    registerPracticeWord(matchedWord || { word: c1.key, zh: '', emoji: c1.emoji }, true);
+    trackAnswer('memory', true);
 
     if (m.matchedPairs >= m.totalPairs) {
       addStars(3);
@@ -1940,6 +2928,8 @@ function handleBubblePop(btn, item) {
     sfxCorrect();
     addStars(1);
     launchConfetti();
+    registerPracticeWord(item, true);
+    trackAnswer('bubble', true);
     recordDailyQuiz('bubble', 1);
     document.getElementById('bubbleScore').textContent = `命中: ${b.score}`;
     document.getElementById('bubbleStreak').textContent = `连中: ${b.streak}`;
@@ -1952,6 +2942,7 @@ function handleBubblePop(btn, item) {
     }, 1250);
   } else {
     b.streak = 0;
+    trackAnswer('bubble', false);
     document.getElementById('bubbleStreak').textContent = `连中: ${b.streak}`;
     btn.classList.add('wrong');
     sfxWrong();
@@ -2100,6 +3091,8 @@ function checkSpellingCompletion() {
   if (guess === target) {
     state.spellLocked = true;
     state.spellDone += 1;
+    registerPracticeWord(state.spellCurrent, true);
+    trackAnswer('spelling', true);
     document.getElementById('spellStreak').textContent = `完成: ${state.spellDone}`;
     sfxCorrect();
     addStars(2);
@@ -2110,6 +3103,8 @@ function checkSpellingCompletion() {
     renderSpellingBoard();
     speak(`${praise} ${target}`);
   } else {
+    registerPracticeWord(state.spellCurrent, false);
+    trackAnswer('spelling', false);
     sfxWrong();
     fb.textContent = '还差一点点，点字母可以重新调整哦！';
     fb.className = 'quiz-feedback try';
@@ -2138,6 +3133,8 @@ function initSentence() {
     if (answer === state.sentCurrent.text) {
       state.sentLocked = true;
       state.sentDone += 1;
+      registerPracticeSentence(state.sentCurrent, true);
+      trackAnswer('sentence', true);
       document.getElementById('sentCountBadge').textContent = `已完成: ${state.sentDone}`;
       document.getElementById('sentAnswerArea').classList.add('correct');
       sfxCorrect();
@@ -2152,6 +3149,8 @@ function initSentence() {
       fb.textContent = '还有单词没放上去哦～';
       fb.className = 'quiz-feedback try';
     } else {
+      registerPracticeSentence(state.sentCurrent, false);
+      trackAnswer('sentence', false);
       sfxWrong();
       fb.textContent = '顺序不太对，再听一遍试试！';
       fb.className = 'quiz-feedback try';
@@ -3231,6 +4230,7 @@ function renderPlanPanel() {
 
   renderStreakCalendar();
   renderStickerHouse();
+  renderReviewCard();
 }
 
 function renderStreakCalendar() {
@@ -3358,6 +4358,13 @@ function reloadStateFromStorage() {
   state.stickers = safeJsonParse(localStorage.getItem('sunny_kids_stickers'), []);
   state.streakDays = safeJsonParse(localStorage.getItem('sunny_kids_streak_days'), []);
   state.daily = safeJsonParse(localStorage.getItem('sunny_kids_daily'), null);
+  state.srs = safeJsonParse(localStorage.getItem('sunny_kids_srs'), null);
+  state.usage = safeJsonParse(localStorage.getItem('sunny_kids_usage'), null);
+  state.settings = safeJsonParse(localStorage.getItem('sunny_kids_settings'), null);
+  normalizePhase2State();
+  pendingStudySeconds = 0;
+  eyeSessionSeconds = 0;
+  applyEyeCareMode();
   ensureTodayDaily();
 
   const starEl = document.getElementById('starCount');
@@ -3398,6 +4405,7 @@ function renderProfileModal() {
     card.addEventListener('click', () => {
       if (p.id === activeId) return;
       sfxPop();
+      flushStudyTime();
       window.SunnyFamily.switchProfile(p.id);
       reloadStateFromStorage();
       renderProfileModal();
