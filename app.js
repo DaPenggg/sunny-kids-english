@@ -847,6 +847,7 @@ const state = {
   quizMode: 'map',
   quizAnswer: null,
   quizLocked: false,
+  quizWrongStreak: 0,
   streak: 0,
   abcReading: false,
   spellLevel: 'easy',
@@ -1013,6 +1014,12 @@ function applyAgeTierUi() {
   document.querySelectorAll('.age-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.age === getAgeTierKey());
   });
+
+  // 2.5) 今日计划页只读年龄标签（年龄切换只在家长中心 PIN 后进行）
+  /* UI-POLISH START */
+  const planAgeLabel = document.getElementById('planAgeLabel');
+  if (planAgeLabel) planAgeLabel.textContent = `👶 ${getAgeTier().label}`;
+  /* UI-POLISH END */
 
   // 3) seed 不显示 SRS 复习入口（不排队列）
   const srsBtn = document.getElementById('srsReviewBtn');
@@ -1973,6 +1980,10 @@ function renderStageQuestion() {
   const st = state.activeStage;
   if (!st) return;
   state.quizLocked = false;
+  state.quizWrongStreak = 0;
+  /* UI-POLISH：新题先清掉上一题的提示态。 */
+  const stageSpeakBtn = document.getElementById('quizSpeakBtn');
+  if (stageSpeakBtn) stageSpeakBtn.classList.remove('is-hint');
 
   document.getElementById('stageBannerTitle').textContent = `${st.icon} ${st.name}岛`;
   document.getElementById('stageQuestionPill').textContent = `第 ${st.index + 1} / ${st.questions.length} 题`;
@@ -1999,6 +2010,7 @@ function renderStageQuestion() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'quiz-option';
+    btn.dataset.correct = item.word === answer.word ? '1' : '0';
     const visual = item.colorHex
       ? `<span class="color-blob" style="background:${item.colorHex};width:52px;height:52px;border-radius:50%;display:inline-block;"></span>`
       : `<span class="opt-emoji">${item.emoji}</span>`;
@@ -2078,6 +2090,10 @@ function generateQuestion() {
   if (window.SunnyListen2 && window.SunnyListen2.syncQuiz()) return;
   /* B2-LISTEN2 END */
   state.quizLocked = false;
+  state.quizWrongStreak = 0;
+  /* UI-POLISH：新题先清掉上一题的提示态。 */
+  const speakBtnReset = document.getElementById('quizSpeakBtn');
+  if (speakBtnReset) speakBtnReset.classList.remove('is-hint');
   document.getElementById('nextQuestionBtn').textContent = '下一题 ➡️';
   const feedback = document.getElementById('quizFeedback');
   feedback.textContent = '';
@@ -2109,6 +2125,7 @@ function generateQuestion() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quiz-option';
+      btn.dataset.correct = item.word === answer.word ? '1' : '0';
       btn.innerHTML = `
         <span class="opt-emoji">${item.emoji}</span>
         <span class="opt-label zh-hint">${item.zh}</span>
@@ -2137,6 +2154,7 @@ function generateQuestion() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quiz-option';
+      btn.dataset.correct = item.letter === answer.letter ? '1' : '0';
       btn.innerHTML = `
         <span class="opt-letter" style="color:${item.color}">${item.letter}${item.lower}</span>
       `;
@@ -2162,6 +2180,11 @@ function handleAnswer(btn, isRight, praiseWord) {
   if (isRight) {
     state.quizLocked = true;
     state.streak += 1;
+    state.quizWrongStreak = 0;
+    /* UI-POLISH：答对后清掉脚手架提示。 */
+    document.querySelectorAll('.quiz-option.is-hint').forEach((el) => el.classList.remove('is-hint'));
+    const speakBtn = document.getElementById('quizSpeakBtn');
+    if (speakBtn) speakBtn.classList.remove('is-hint');
     if (state.activeStage) {
       state.activeStage.correct += 1;
     } else {
@@ -2178,10 +2201,25 @@ function handleAnswer(btn, isRight, praiseWord) {
     speak(`${praise} ${praiseWord}`);
   } else {
     state.streak = 0;
+    state.quizWrongStreak = (state.quizWrongStreak || 0) + 1;
     document.getElementById('quizStreak').textContent = `连对: ${state.streak}`;
     btn.classList.add('wrong');
     sfxWrong();
-    feedback.textContent = '再试一次哦，加油！💪';
+    /* UI-POLISH START：连续答错两次后高亮正确答案，并强调「再听一遍」大按钮。 */
+    if (state.quizWrongStreak >= 2) {
+      const optionsEl = document.getElementById('quizOptions');
+      if (optionsEl) {
+        optionsEl.querySelectorAll('.quiz-option[data-correct="1"]').forEach((el) => el.classList.add('is-hint'));
+      }
+      const speakBtn = document.getElementById('quizSpeakBtn');
+      if (speakBtn) speakBtn.classList.add('is-hint');
+      const speakLabel = document.getElementById('quizSpeakLabel');
+      if (speakLabel) speakLabel.textContent = '再听一遍';
+      feedback.textContent = '看，发光的就是答案！点大按钮再听一遍 💡';
+    } else {
+      feedback.textContent = '再试一次哦，加油！💪';
+    }
+    /* UI-POLISH END */
     feedback.className = 'quiz-feedback try';
     speak('Try again');
     setTimeout(() => btn.classList.remove('wrong'), 450);
@@ -2840,29 +2878,33 @@ function initBook() {
 function renderBookSetBar() {
   const setBar = document.getElementById('bookSetBar');
   if (!setBar) return;
-  setBar.innerHTML = '';
   /* AGE-TIER-B0 START */
+  const sets = getVisibleBookSets();
   const totalBadge = document.getElementById('bookTotalBadge');
-  if (totalBadge) totalBadge.textContent = `共 ${getVisibleBookSets().length} 套绘本`;
-  getVisibleBookSets().forEach((set) => {
+  if (totalBadge) totalBadge.textContent = `共 ${sets.length} 套绘本`;
   /* AGE-TIER-B0 END */
+  const active = sets.find((set) => set.id === state.bookSetId) || sets[0];
+  if (!active) {
+    setBar.innerHTML = '';
+    return;
+  }
+  if (state.bookSetId !== active.id) state.bookSetId = active.id;
+  /* UI-POLISH START：集合选择收进下拉，主区只留三个大按钮。 */
+  setBar.innerHTML = sets.map((set) => {
     const passed = set.pages.filter((_, i) => state.bookPassed[getBookKey(set.id, i)]).length;
     const isDone = passed >= set.pages.length;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `cat-btn ${set.id === state.bookSetId ? 'active' : ''} ${isDone ? 'done' : ''}`;
-    btn.innerHTML = `${set.icon} ${set.name}${passed > 0 ? `<span class="chip-badge">${isDone ? '✓' : `${passed}/${set.pages.length}`}</span>` : ''}`;
-    btn.addEventListener('click', () => {
-      stopBookAutoPlay();
-      stopRecording();
-      state.bookSetId = set.id;
-      state.bookPageIdx = 0;
-      renderBookSetBar();
-      sfxPop();
-      renderBookPage();
-    });
-    setBar.appendChild(btn);
-  });
+    const suffix = passed > 0 ? ` · ${isDone ? '✓' : `${passed}/${set.pages.length}`}` : '';
+    return `<option value="${set.id}"${set.id === state.bookSetId ? ' selected' : ''}>${set.icon} ${set.name}${suffix}</option>`;
+  }).join('');
+  setBar.onchange = () => {
+    stopBookAutoPlay();
+    stopRecording();
+    state.bookSetId = setBar.value;
+    state.bookPageIdx = 0;
+    sfxPop();
+    renderBookPage();
+  };
+  /* UI-POLISH END */
 }
 
 let bookAutoTimer = null;
@@ -2951,31 +2993,23 @@ function renderBookPage() {
   }
   /* AGE-TIER-B0 END */
 
-  // Progress dots 1..N
-  const dots = document.getElementById('bookPageDots');
-  dots.innerHTML = '';
-  set.pages.forEach((_, idx) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'book-dot';
-    if (idx === state.bookPageIdx) dot.classList.add('active');
-    if (state.bookPassed[getBookKey(set.id, idx)]) dot.classList.add('passed');
-    dot.textContent = idx + 1;
-    dot.title = set.pages[idx].word;
-    dot.addEventListener('click', () => {
-      stopBookAutoPlay();
-      stopRecording();
-      state.bookPageIdx = idx;
-      sfxPop();
-      renderBookPage();
-    });
-    dots.appendChild(dot);
-  });
+  // 进度：第 N/M 页 + 进度条（替代一排可点的页码点）
+  /* UI-POLISH START */
+  const pageLabel = document.getElementById('bookPageLabel');
+  if (pageLabel) pageLabel.textContent = `第 ${state.bookPageIdx + 1} / ${set.pages.length} 页`;
+  const pageBarFill = document.getElementById('bookPageBarFill');
+  if (pageBarFill) pageBarFill.style.width = `${Math.round(((state.bookPageIdx + 1) / set.pages.length) * 100)}%`;
+  const pageBarWrap = document.querySelector('.book-page-bar');
+  if (pageBarWrap) {
+    pageBarWrap.setAttribute('aria-valuemax', String(set.pages.length));
+    pageBarWrap.setAttribute('aria-valuenow', String(state.bookPageIdx + 1));
+  }
+  /* UI-POLISH END */
 
   /* AGE-TIER-B0 START */
   const selfCheckBtn = document.getElementById('bookSelfCheckBtn');
   if (selfCheckBtn) {
-    selfCheckBtn.textContent = isSeedTier() ? '家长确认读好啦 ⭐' : '我读好啦 ⭐';
+    selfCheckBtn.textContent = isSeedTier() ? '⭐ 家长确认' : '⭐ 我读好啦';
     selfCheckBtn.classList.toggle('hidden', !isSeedTier());
   }
   /* AGE-TIER-B0 END */
@@ -3186,8 +3220,6 @@ function markBookPagePassed(source) {
 
   const passedCount = set.pages.filter((_, i) => state.bookPassed[getBookKey(set.id, i)]).length;
   document.getElementById('bookSetProgress').textContent = `已通过: ${passedCount} / ${set.pages.length}`;
-  const dots = document.querySelectorAll('.book-dot');
-  if (dots[state.bookPageIdx]) dots[state.bookPageIdx].classList.add('passed');
   document.getElementById('bookSelfCheckBtn').classList.add('hidden');
   renderBookSetBar();
 }
@@ -3582,41 +3614,10 @@ function recordDailyQuiz(type, amount = 1) {
 }
 
 function initPlan() {
-  /* AGE-GATE START */
-  // 年龄档属于宝宝档案设置，不是孩子能随手点的开关：家长需长按 2 秒解锁。
-  let ageUnlockUntil = 0;
-  const ageHint = document.getElementById('ageGateHint');
-  function showAgeHint(text) {
-    if (!ageHint) return;
-    ageHint.textContent = text;
-    ageHint.classList.add('show');
-    clearTimeout(showAgeHint._timer);
-    showAgeHint._timer = setTimeout(() => ageHint.classList.remove('show'), 2600);
-  }
-  /* AGE-GATE END */
   document.querySelectorAll('.age-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.age === getAgeTierKey());
-    /* AGE-GATE START */
-    let pressTimer = null;
-    const startPress = () => {
-      clearTimeout(pressTimer);
-      pressTimer = setTimeout(() => {
-        ageUnlockUntil = Date.now() + 10000;
-        showAgeHint('家长已解锁，10 秒内可选择');
-      }, 2000);
-    };
-    const cancelPress = () => clearTimeout(pressTimer);
-    btn.addEventListener('pointerdown', startPress);
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, cancelPress));
-    /* AGE-GATE END */
     btn.addEventListener('click', () => {
       /* AGE-TIER-B0 START */
-      /* AGE-GATE START */
-      if (Date.now() > ageUnlockUntil) {
-        showAgeHint('请家长长按 2 秒再切换');
-        return;
-      }
-      /* AGE-GATE END */
       sfxPop();
       setAgeTier(btn.dataset.age);
       /* AGE-TIER-B0 END */

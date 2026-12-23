@@ -34,6 +34,31 @@
   transform: scale(0.96);
 }
 
+/* UI-POLISH START：家长入口移入顶栏后不再悬浮遮挡内容。 */
+.topbar .sunny-parent-entry {
+  position: static;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 3px 0 #e2e8f0;
+  backdrop-filter: none;
+}
+
+.topbar .sunny-parent-entry:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #e2e8f0;
+}
+
+.topbar .sunny-parent-entry:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #e2e8f0;
+}
+/* UI-POLISH END */
+
 /* ===== 通用遮罩与面板 ===== */
 .sp-overlay {
   position: fixed;
@@ -956,3 +981,34 @@ body.sp-no-scroll {
   font-style: italic;
 }
 /* B2-PARENTCOACH END */
+
+/* UI-POLISH START：未设 PIN 的只读模式 */
+.sp-readonly-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff7e6;
+  border: 2px dashed #ffd166;
+  color: #8a5a00;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.sp-readonly-banner .sp-btn {
+  margin-left: auto;
+}
+
+.sp-readonly-section {
+  opacity: 0.55;
+}
+
+.sp-readonly-section button,
+.sp-readonly-section input,
+.sp-readonly-section label {
+  pointer-events: none;
+}
+/* UI-POLISH END */

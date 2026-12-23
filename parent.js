@@ -511,6 +511,7 @@
   };
 
   let currentView = 'pin';
+  let parentReadOnly = false;
   let lockTimer = null;
   let restTimer = null;
   let restRemain = 0;
@@ -651,6 +652,7 @@
         <div class="sp-pin-links">
           ${pinState.mode === 'verify' ? '<button type="button" class="sp-link" data-sp-action="forgot">忘记 PIN？</button>' : ''}
           ${pinState.mode === 'confirm' ? '<button type="button" class="sp-link" data-sp-action="pin-restart">重新输入</button>' : ''}
+          ${pinState.mode === 'setup' ? '<button type="button" class="sp-link" data-sp-action="pin-later">稍后设置（只读查看）</button>' : ''}
           <button type="button" class="sp-link" data-sp-close>取消</button>
         </div>
       </div>
@@ -764,6 +766,7 @@
       pinState.pendingPin = '';
       pinState.message = '';
       beep('ok');
+      parentReadOnly = false;
       onParentAuthSuccess();
       renderPanelView('✅ 家长 PIN 已设置');
       return;
@@ -967,7 +970,13 @@
           <div class="sp-limit-bar"><span style="width:${info.enabled ? Math.min(100, Math.round((info.usedSec / info.limitSec) * 100)) : 0}%"></span></div>
         </div>
 
-        <section class="sp-section">
+        ${parentReadOnly ? `
+        <div class="sp-readonly-banner" role="status">
+          <span>👀 只读模式：现在只能查看数据，不能修改设置。</span>
+          <button type="button" class="sp-btn sp-btn-primary" data-sp-action="pin-setup">🔐 设置 PIN 以修改</button>
+        </div>` : ''}
+
+        <section class="sp-section${parentReadOnly ? ' sp-readonly-section' : ''}">
           <!-- AGE-TIER-B0 START -->
           <h3>👶 宝宝年龄档</h3>
           <p class="sp-hint">当前：${ageLevelLabel(ageLevel)}。切换后会同步调整儿童端可见模块、内容难度与默认护眼时长。</p>
@@ -981,7 +990,7 @@
         ${renderCoachSection()}
         <!-- B2-PARENTCOACH END -->
 
-        <section class="sp-section">
+        <section class="sp-section${parentReadOnly ? ' sp-readonly-section' : ''}">
           <h3>⏱ 每日使用时长上限</h3>
           <p class="sp-hint">${settings.dailyLimitSet ? '0 表示不限；到达上限后会弹出友好的休息提醒，而不是惩罚。' : `当前按「${ageLevelLabel(ageLevel)}」默认 ${effectiveLimit} 分钟；点选后以你的选择为准。`}</p>
           <div class="sp-segmented" role="group" aria-label="每日使用时长上限">
@@ -989,7 +998,7 @@
           </div>
         </section>
 
-        <section class="sp-section">
+        <section class="sp-section${parentReadOnly ? ' sp-readonly-section' : ''}">
           <h3>🎛 学习偏好</h3>
           <label class="sp-switch-row">
             <span class="sp-switch-text"><strong>默认慢速发音</strong><small>打开时英语发音更慢，更适合启蒙</small></span>
@@ -1003,7 +1012,7 @@
           </label>
         </section>
 
-        <section class="sp-section sp-danger">
+        <section class="sp-section sp-danger${parentReadOnly ? ' sp-readonly-section' : ''}">
           <h3>🧹 数据管理</h3>
           <p class="sp-hint">重置会清除所有宝宝档案的星星、绘本通过、复习记录、贴纸与学习时长；家长 PIN 和设置会保留。</p>
           <div id="spResetZone"></div>
@@ -1168,6 +1177,16 @@
       handlePinKey(keyBtn.dataset.spKey);
       return;
     }
+    if (parentReadOnly) {
+      if (e.target.closest('[data-sp-action="pin-setup"]')) {
+        handleAction('pin-setup');
+        return;
+      }
+      if (e.target.closest('[data-sp-limit], [data-sp-age], [data-sp-toggle], [data-sp-action="reset-start"]')) {
+        showToast('请先设置家长 PIN 再修改设置');
+        return;
+      }
+    }
     const limitBtn = e.target.closest('[data-sp-limit]');
     if (limitBtn) {
       handleLimitChange(Number(limitBtn.dataset.spLimit));
@@ -1187,6 +1206,11 @@
   function onRootChange(e) {
     const input = e.target.closest('[data-sp-toggle]');
     if (!input) return;
+    if (parentReadOnly) {
+      input.checked = !input.checked;
+      showToast('请先设置家长 PIN 再修改设置');
+      return;
+    }
     const name = input.dataset.spToggle;
     const value = !!input.checked;
     saveSettings({ [name]: value });
@@ -1201,6 +1225,18 @@
     if (action === 'forgot') {
       pinState.mode = 'forgot';
       pinState.forgotStage = 1;
+      renderPinView();
+    } else if (action === 'pin-later') {
+      /* UI-POLISH：不设 PIN 也能看数据，但不能改设置。 */
+      parentReadOnly = true;
+      renderPanelView();
+    } else if (action === 'pin-setup') {
+      parentReadOnly = false;
+      pinState.mode = hasPin() ? 'verify' : 'setup';
+      pinState.entry = '';
+      pinState.pendingPin = '';
+      pinState.message = '';
+      pinState.tone = '';
       renderPinView();
     } else if (action === 'forgot-next') {
       pinState.forgotStage = 2;
@@ -1371,6 +1407,7 @@
 
   function closeCenter() {
     if (!isParentOpen()) return;
+    parentReadOnly = false;
     dom.root.hidden = true;
     updateScrollLock();
     if (restActive) {

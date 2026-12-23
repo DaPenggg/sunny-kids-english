@@ -284,3 +284,23 @@
   }
 }
 /* B2-LISTEN2 END */
+
+/* UI-POLISH START：连错两次的脚手架提示 */
+.listen2-option.is-hint {
+  border-color: #ffb703;
+  background: linear-gradient(160deg, #fffdf2, #fff3c4);
+  box-shadow: 0 0 0 5px rgba(255, 183, 3, 0.35), 0 6px 0 rgba(255, 183, 3, 0.25);
+  animation: hintPulse 1.4s ease-in-out infinite;
+}
+
+.listen2-speak-btn.is-hint {
+  animation: hintPulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listen2-option.is-hint,
+  .listen2-speak-btn.is-hint {
+    animation: none;
+  }
+}
+/* UI-POLISH END */

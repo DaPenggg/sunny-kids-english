@@ -22,7 +22,10 @@
   let activeThemeId = null;
   let lastFocusedCard = null;
   let heard = { words: {}, sentences: {} };
+  let pendingReturn = null;
   let initialized = false;
+  /* UI-POLISH：从故事里跳去绘本时，记住主题 + 步骤，返回时自动重开。 */
+  const RETURN_KEY = 'sunny_story_return_v1';
 
   // ---------- 基础工具 ----------
   function escapeHtml(value) {
@@ -324,6 +327,37 @@
   }
 
   // ---------- 打开现有绘本 tab ----------
+  /* UI-POLISH START：记录返回位置，读完绘本回到「主题单词」时自动重开故事。 */
+  function readPendingReturn() {
+    try {
+      const raw = window.sessionStorage ? window.sessionStorage.getItem(RETURN_KEY) : '';
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.themeId !== 'string' || !parsed.themeId) return null;
+      return {
+        themeId: parsed.themeId,
+        stepType: typeof parsed.stepType === 'string' && parsed.stepType ? parsed.stepType : 'book'
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function savePendingReturn(data) {
+    pendingReturn = data;
+    try {
+      if (window.sessionStorage) window.sessionStorage.setItem(RETURN_KEY, JSON.stringify(data));
+    } catch (_) { /* 隐私模式静默降级 */ }
+  }
+
+  function clearPendingReturn() {
+    pendingReturn = null;
+    try {
+      if (window.sessionStorage) window.sessionStorage.removeItem(RETURN_KEY);
+    } catch (_) { /* noop */ }
+  }
+  /* UI-POLISH END */
+
   function openBook(bookId) {
     try {
       if (typeof window.switchTab !== 'function') return false;
@@ -561,6 +595,10 @@
 
   function open(themeId, sourceEl) {
     if (!getUnitData(themeId)) return false;
+    /* UI-POLISH START：如果是读完绘本回来，落回原来的步骤。 */
+    const restore = pendingReturn && pendingReturn.themeId === themeId ? pendingReturn : null;
+    if (pendingReturn && !restore) clearPendingReturn();
+    /* UI-POLISH END */
     activeThemeId = themeId;
     heard = { words: {}, sentences: {} };
     lastFocusedCard = sourceEl || document.activeElement;
@@ -569,6 +607,17 @@
     overlay.classList.remove('hidden');
     document.body.classList.add('su-open');
     playSfx('pop');
+    /* UI-POLISH START */
+    if (restore) {
+      clearPendingReturn();
+      setTimeout(() => {
+        const stepEl = overlay.querySelector(`.su-step-${restore.stepType}`);
+        if (stepEl && typeof stepEl.scrollIntoView === 'function') {
+          try { stepEl.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (_) { stepEl.scrollIntoView(); }
+        }
+      }, 80);
+    }
+    /* UI-POLISH END */
     const closeBtn = overlay.querySelector('.su-close');
     if (closeBtn && typeof closeBtn.focus === 'function') {
       try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); }
@@ -631,6 +680,8 @@
     const ok = openBook(bookId);
     markStepDone(themeId, 'book');
     if (ok) {
+      /* UI-POLISH：保存主题 + 步骤，回到主题单词页时自动重开。 */
+      savePendingReturn({ themeId, stepType: 'book' });
       close();
     } else {
       const unit = raw ? resolveUnit(raw) : null;
@@ -721,6 +772,7 @@
     if (initialized || typeof document === 'undefined') return;
     initialized = true;
     loadStore();
+    pendingReturn = readPendingReturn();
     renderMount();
     patchAgeTier();
 
@@ -733,7 +785,15 @@
         return;
       }
       if (target.closest('.age-btn')) window.setTimeout(refresh, 0);
-      if (target.closest('.tab-btn') && activeThemeId) close();
+      /* UI-POLISH START：读完绘本回到主题单词页时，自动重开刚才的故事。 */
+      const tabBtn = target.closest('.tab-btn');
+      if (tabBtn && pendingReturn && tabBtn.dataset.tab === 'words') {
+        const themeId = pendingReturn.themeId;
+        window.setTimeout(() => open(themeId), 60);
+        return;
+      }
+      /* UI-POLISH END */
+      if (tabBtn && activeThemeId) close();
     }, false);
 
     document.addEventListener('keydown', (event) => {
