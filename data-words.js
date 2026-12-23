@@ -192,6 +192,7 @@
       name: '职业',
       icon: '🧑‍🚀',
       items: [
+        { word: 'Nurse', zh: '护士', emoji: '🧑‍⚕️', level: 1 },
         { word: 'Police', zh: '警察', emoji: '👮', level: 2 },
         { word: 'Farmer', zh: '农夫', emoji: '🧑‍🌾', level: 2 },
         { word: 'Singer', zh: '歌手', emoji: '🧑‍🎤', level: 2 },

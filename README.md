@@ -1,6 +1,6 @@
 # Sunny Kids 英语乐园（3–6 岁启蒙与互动学习）
 
-面向 3–6 岁儿童的零依赖静态英语启蒙应用，支持 **Web / PWA / GitHub Pages / Vercel / Capacitor Android APK**。主打「有计划的每日微任务 + 娱乐闯关」，内置 **474 个离线 MP3 音频**，国内网络与离线环境也可即点即听。
+面向 3–6 岁儿童的零依赖静态英语启蒙应用，支持 **Web / PWA / GitHub Pages / Vercel / Capacitor Android APK**。主打「有计划的每日微任务 + 娱乐闯关」，内置 **1051 个离线 MP3 音频**，国内网络与离线环境也可即点即听。
 
 ## 在线访问
 
@@ -12,14 +12,14 @@
 
 | 模块 | 内容与亮点 |
 | --- | --- |
-| **📅 今日学习计划 & 贴纸屋** | 支持 **3–4 岁亲子 / 4–5 岁启蒙 / 5–6 岁进阶** 三档难度；每天按日期自动轮换 3 个微任务（学主题词 → 绘本/跟读 → 趣味小游戏）；7 天连续打卡日历 + 16 个星星兑换贴纸 |
+| **📅 今日学习计划 & 贴纸屋** | 支持 **3–4 岁亲子 / 4–5 岁启蒙 / 5–6 岁进阶** 三档难度；每天按日期自动轮换 3 个微任务（学主题词 → 绘本/跟读 → 趣味小游戏）；7 天连续打卡日历 + 42 个星星兑换贴纸 |
 | **🔤 字母学习与描红** | 26 个英文字母发音、代表词、连续朗读与描红练习弹窗 |
-| **🧸 主题单词** | **14 个主题、114 个单词**（动物、水果、颜色、数字、校园、动作、美食、交通工具、身体、家庭、天气、衣服、居家、情绪） |
-| **📚 绘本跟读** | **18 套绘本、164 页**，覆盖高频生活场景；支持 **一键自动翻页连读** 与进度星标 |
-| **🎤 场景跟读** | **6 大日常对话场景、42 句短句**（打招呼、餐桌礼仪、情绪表达、玩具分享、天气穿搭、去公园）；支持语音识别判定，兼容无语音识别环境下的自评打卡 |
+| **🧸 主题单词** | **20 个主题、273 个单词**（动物、水果、颜色、数字、校园、动作、美食、交通工具、身体、家庭、天气、衣服、居家、情绪、形状、蔬菜、海洋、职业、乐器、太空） |
+| **📚 绘本跟读** | **45 套绘本、380 页**，覆盖高频生活场景；支持 **一键自动翻页连读** 与进度星标 |
+| **🎤 场景跟读** | **19 个日常场景、158 句短句**（打招呼、餐桌礼仪、情绪表达、玩具分享、天气穿搭、去公园、起床刷牙、超市、看医生等）；支持语音识别判定，兼容无语音识别环境下的自评打卡 |
 | **🗺️ 趣味闯关 & 小游戏** | 主题闯关地图（按关解锁 + 星级奖励）、**翻翻乐记忆配对**、**戳泡泡听音找图**、听音选图、首字母配对 |
-| **✏️ 拼写 & 句型** | **37 个拼写单词**（简单 18 / 进阶 19）与 **20 个常用句子** 排词练习 |
-| **🔊 离线音频** | `audio/` 内置 **474 个标准 MP3 音频**（由 `audio-map.js` 索引），本地优先播放，网络/TTS 自动兜底 |
+| **✏️ 拼写 & 句型** | **117 个拼写单词**（简单 58 / 进阶 59）与 **108 个常用句子** 排词练习 |
+| **🔊 离线音频** | `audio/` 内置 **1051 个标准 MP3 音频**（由 `audio-map.js` 索引），本地优先播放，网络/TTS 自动兜底 |
 | **📊 匿名访问统计** | 通过 `analytics.js` 上报匿名访问事件到 Supabase（自动区分 `vercel` / `pages` / `apk` / `web`），`admin.html` 提供趋势图、端/设备分布与热门模块排行 |
 
 > 说明：孩子端的学习进度（星星、打卡日历、贴纸、绘本/跟读进度、闯关星级、难度档位）默认保存在各自设备的 `localStorage` 中，无需登录即可使用。
@@ -32,7 +32,9 @@
 | --- | --- | --- | --- |
 | 🧸 3–4 岁亲子 | `seed` | 听、做、指认 | 只保留 5 个入口（今日计划 / 主题单词 / 绘本 / 闯关 / 贴纸）；无 SRS 复习、无麦克风评分；闯关只保留 2 选项听音选图；护眼默认 10 分钟 |
 | 🌱 4–5 岁启蒙 | `starter` | 听 + 跟读 | 9 个入口全开；SRS 每日上限 8；护眼默认 15 分钟 |
-| 🚀 5–6 岁进阶 | `explorer` | 说 + 拼读 | 9 个入口全开；SRS 每日上限 15、选项更多；护眼默认 20 分钟 |
+| 🚀 5–6 岁进阶 | `explorer` | 说 + 拼读 | 9 个入口全开；SRS 每日上限 8、选项更多；护眼默认 20 分钟 |
+
+> SRS 每日上限以代码为准：`app.js` 的 `AGE_TIER_PROFILES`（seed 0 / starter 8 / explorer 8）。
 
 分层新增的主要模块：
 
@@ -59,7 +61,7 @@
 ├── styles.css                 # 样式与响应式布局
 ├── app.js                     # 核心数据与交互逻辑
 ├── analytics.js               # Supabase 匿名埋点上报
-├── audio-map.js               # 离线音频索引（474 条）
+├── audio-map.js               # 离线音频索引（1051 条）
 ├── audio/                     # 预生成的 MP3 音频资源
 ├── sw.js                      # Service Worker（应用壳 network-first，音频 cache-first）
 ├── manifest.json              # PWA 配置
@@ -68,9 +70,13 @@
 ├── scripts/
 │   ├── vite-entry.js          # Vite build 的空入口（构建后删除）
 │   ├── copy-web.mjs           # 旧流程：复制静态资源与 audio/ 到 www/
-│   └── generate-audio.mjs     # 增量生成并校验 MP3 音频与 audio-map.js
+│   ├── generate-audio.mjs     # 增量生成并校验 MP3 音频与 audio-map.js
+│   ├── lib/app-data.mjs       # Node 侧加载纯数据（主题词/绘本/跟读…），供脚本共用
+│   ├── check-syntax.mjs       # 全量 JS 语法检查（node --check）
+│   ├── content-check.mjs      # 主题 × 三档矩阵 + 音频映射覆盖校验
+│   └── smoke.mjs              # 三档浏览器 smoke（Playwright）
 ├── android/                   # Capacitor Android 工程
-└── .github/workflows/         # GitHub Pages 与 Android APK 自动构建部署
+└── .github/workflows/         # CI 回归、GitHub Pages 与 Android APK 自动构建部署
 ```
 
 ## 开发 / 构建 / 部署
@@ -102,11 +108,21 @@ npx cap open android  # 可选：打开 Android Studio
 ### 检查 JS 语法
 
 ```bash
-node --check app.js
-node --check analytics.js
-node --check sw.js
-node --check scripts/generate-audio.mjs
+npm run check:syntax   # 对仓库内全部 .js/.mjs 执行 node --check
 ```
+
+### CI 回归（三档 smoke + 内容矩阵）
+
+`.github/workflows/ci.yml` 在 push / PR 时跑三个 job：
+
+```bash
+npm run check:syntax    # 语法
+npm run check:content   # 主题 × 三档无空档 + audio-map 100% 覆盖
+npx playwright install chromium   # 首次跑 smoke 前安装浏览器
+npm run test:smoke      # seed / starter / explorer：打开、切 tab、完成 1 个任务、家长中心、周报
+```
+
+`test:smoke` 只依赖开发依赖 `playwright`，用本地静态服务器加载真实页面，不进入应用运行依赖。
 
 ### 补齐新增词句的离线音频
 
@@ -116,7 +132,7 @@ node --check scripts/generate-audio.mjs
 node scripts/generate-audio.mjs
 ```
 
-脚本会增量生成缺失的音频（跳过已有的合法 MP3，拒绝 WAV 伪装文件），并同步更新 `audio-map.js`。
+脚本会从 `app.js` 与各内容扩充包（`data-words.js`、`books-l1.js`、`data-shadow.js`、`data-sentences.js`、`data-spelling.js`、`data-books-more.js`）汇总所有可发音文本，增量生成缺失音频（跳过已有的合法 MP3，拒绝 WAV 伪装文件），并同步更新 `audio-map.js`。
 
 ## 相关文档
 

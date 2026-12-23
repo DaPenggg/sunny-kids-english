@@ -4,7 +4,7 @@
 // 字段与 app.js 的 SHADOW_SCENES 完全一致：
 // { id, name, icon, desc, level, items: [{ emoji, text, zh, tip }] }。
 // 本文件必须在 app.js 之后加载：向全局 SHADOW_SCENES 追加（参考 books-l1.js 追加 BOOK_SETS）。
-// 内容全部原创，主题正向；新句子暂无离线 MP3，会走系统 TTS 朗读。
+// 内容全部原创，主题正向；句子音频由 scripts/generate-audio.mjs 统一生成，缺失时走系统 TTS 朗读。
 (function () {
   'use strict';
 
