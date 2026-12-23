@@ -35,11 +35,6 @@
   align-items: flex-start;
 }
 
-.identity-pill-text {
-  line-height: 1.05;
-  white-space: nowrap;
-}
-
 .identity-pill-bar {
   display: block;
   width: 74px;
@@ -110,24 +105,6 @@
   min-width: 0;
 }
 
-.identity-card-title {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-  color: #2b3445;
-}
-
-.identity-card-title strong {
-  font-size: 1.15rem;
-}
-
-.identity-card-title span {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #94a3b8;
-}
-
 .identity-xp-row {
   display: flex;
   align-items: center;
@@ -150,14 +127,6 @@
   border-radius: inherit;
   background: linear-gradient(90deg, #48c78e, #ffd166, #ff7a59);
   transition: width 0.5s ease;
-}
-
-.identity-xp-num {
-  flex: 0 0 auto;
-  font-size: 0.78rem;
-  font-weight: 900;
-  color: #e55f3f;
-  white-space: nowrap;
 }
 
 .identity-xp-hint {
@@ -387,16 +356,20 @@ body.identity-lock {
   font-size: 1.5rem;
 }
 
-.identity-passport-leveltext {
-  font-weight: 900;
-  font-size: 0.9rem;
+.identity-passport-bar {
+  flex: 1 1 auto;
+  height: 10px;
+  border-radius: 999px;
+  background: #f6e2c3;
+  overflow: hidden;
 }
 
-.identity-passport-xp {
-  margin-left: auto;
-  font-weight: 900;
-  color: #e55f3f;
-  font-size: 0.82rem;
+.identity-passport-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #48c78e, #ffd166, #ff7a59);
+  transition: width 0.4s ease;
 }
 
 .identity-stamp-group {

@@ -430,7 +430,18 @@
   async function pullByCode(inputCode) {
     const code = String(inputCode || '').trim().toUpperCase();
     if (!code) throw new Error('请输入家庭同步码');
-    const res = await callRpc('sunny_kids_pull_family', { p_sync_code: code });
+    /* P06-SYNC START */
+    assertPullAllowed();
+    /* P06-SYNC END */
+    let res;
+    try {
+      res = await callRpc('sunny_kids_pull_family', { p_sync_code: code });
+    } catch (err) {
+      /* P06-SYNC START */
+      notePullResult(false);
+      /* P06-SYNC END */
+      throw err;
+    }
     const profiles = Array.isArray(res.profiles) && res.profiles.length > 0 ? res.profiles : getProfiles();
     const progress = res.progress && typeof res.progress === 'object' ? res.progress : {};
 
@@ -450,12 +461,23 @@
 
     localStorage.setItem(SYNC_CODE_KEY, code);
     localStorage.setItem(SYNC_AT_KEY, res.updated_at || new Date().toISOString());
+    /* P06-SYNC START */
+    noteSyncCode(code);
+    notePullResult(true);
+    /* P06-SYNC END */
     return { code, profiles, updatedAt: res.updated_at };
   }
 
   function unbindSync() {
     localStorage.removeItem(SYNC_CODE_KEY);
     localStorage.removeItem(SYNC_AT_KEY);
+    /* P06-SYNC START */
+    // 只清掉同步码与有效期信息，保留限速 / 冷却时间，避免解绑后立刻绕过限制。
+    const meta = loadSyncMeta();
+    meta.code = '';
+    meta.createdAt = 0;
+    saveSyncMeta(meta);
+    /* P06-SYNC END */
   }
 
   let pushTimer = null;
@@ -603,6 +625,10 @@
     saveCurrentSnapshot,
     getSyncCode,
     getLastSyncAt,
+    /* P06-SYNC START */
+    getSyncStatus,
+    SYNC_TTL_MS,
+    /* P06-SYNC END */
     createAndUpload,
     pullByCode,
     pushNow,

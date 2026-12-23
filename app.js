@@ -875,7 +875,9 @@ const state = {
   streakDays: safeJsonParse(localStorage.getItem('sunny_kids_streak_days'), []),
   daily: safeJsonParse(localStorage.getItem('sunny_kids_daily'), null),
   memory: { cards: [], flipped: [], matchedPairs: 0, totalPairs: 4, moves: 0, locked: false },
-  bubble: { target: null, score: 0, streak: 0, roundLocked: false, items: [] }
+  bubble: { target: null, score: 0, streak: 0, roundLocked: false, items: [] },
+  // P-08：seed 收藏入口内的分流（sticker / world）。
+  collectionView: 'sticker'
 };
 
 /* AGE-TIER-B0 START */
@@ -892,7 +894,8 @@ const AGE_TIER_PROFILES = {
     mic: false,
     newWords: 6,
     eyeMinutes: 10,
-    tabs: ['plan', 'words', 'book', 'quiz', 'stickers']
+    // P-08：3–4 岁只保留 4 个入口；听音选图从今日计划任务卡进入（不占 tab）。
+    tabs: ['plan', 'words', 'book', 'stickers']
   },
   starter: {
     label: '4–5岁启蒙',
@@ -1003,12 +1006,22 @@ function applyAgeTierEyeCareDefault() {
 }
 
 function applyAgeTierUi() {
-  // 1) 顶部 9 个 tab 按档位显隐
+  // 1) 顶部 tab 按档位显隐
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.classList.toggle('hidden', isTabHiddenForAge(btn.dataset.tab));
   });
-  const activeTab = document.querySelector('.tab-btn.active');
-  if (activeTab && activeTab.classList.contains('hidden')) switchTab('plan');
+  // P-08：面板可能由任务卡强行打开（如 seed 的听音选图），这时 tab 按钮保持隐藏，
+  // 但当前面板如果对当前档位不可见，就回到今日计划。
+  const activePanel = document.querySelector('.panel.active');
+  const activeTabKey = activePanel ? activePanel.id.replace(/^tab-/, '') : 'plan';
+  if (isTabHiddenForAge(activeTabKey)) {
+    switchTab('plan');
+  } else {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === activeTabKey);
+    });
+  }
+  applyCollectionTierUi();
 
   // 2) 今日计划顶部的年龄档按钮
   document.querySelectorAll('.age-btn').forEach((btn) => {
@@ -1054,6 +1067,35 @@ function applyAgeTierUi() {
   if (window.SunnyWorldPath) window.SunnyWorldPath.refresh();
   /* WORLD-PATH END */
 }
+
+/* P08-COLLECTION START
+   seed 档把「贴纸屋」和「我的小世界」合并成「收藏」入口，进来再用分段按钮分流。
+   starter / explorer 保持原来的两个区块都可见。 */
+function applyCollectionTierUi() {
+  const section = document.getElementById('tab-stickers');
+  const switcher = document.getElementById('collectionSwitcher');
+  const label = document.getElementById('stickersTabLabel');
+  const seed = isSeedTier();
+  if (label) label.textContent = seed ? '收藏' : '贴纸收集屋';
+  if (switcher) switcher.classList.toggle('hidden', !seed);
+  if (!section) return;
+  section.classList.toggle('collection-seed', seed);
+  if (!seed) {
+    delete section.dataset.collection;
+    return;
+  }
+  const view = state.collectionView === 'world' ? 'world' : 'sticker';
+  state.collectionView = view;
+  section.dataset.collection = view;
+  if (switcher) {
+    switcher.querySelectorAll('[data-collection]').forEach((btn) => {
+      const on = btn.dataset.collection === view;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+}
+/* P08-COLLECTION END */
 
 // 3–4 岁不进入 SRS 队列：包一层 record，不修改 srs.js 本身。
 function applyAgeTierSrsPolicy() {
@@ -1430,15 +1472,22 @@ function launchConfetti() {
 }
 
 // UI Init
-function switchTab(target) {
+function switchTab(target, options) {
   /* AGE-TIER-B0 START */
-  if (isTabHiddenForAge(target)) target = 'plan';
+  // P-08：任务卡可以在 tab 隐藏时打开对应面板（如 seed 的听音选图），
+  // 普通点击仍然遵守年龄档显隐。
+  const force = Boolean(options && options.force);
+  if (!force && isTabHiddenForAge(target)) target = 'plan';
   /* AGE-TIER-B0 END */
   stopAbcReading();
   stopBookAutoPlay();
   stopRecording();
   if (window.SunnyAnalytics) window.SunnyAnalytics.track('tab_switch', target);
-  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
+  const targetBtn = document.querySelector(`.tab-btn[data-tab="${target}"]`);
+  // 强开隐藏 tab 时保留原 tab 的高亮，避免底部/左侧导航出现「什么都没选中」。
+  if (!targetBtn || !targetBtn.classList.contains('hidden')) {
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
+  }
   document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
 
   if (target === 'plan') {
@@ -1460,6 +1509,9 @@ function switchTab(target) {
     renderShadowScene();
   } else if (target === 'stickers') {
     renderStickerHouse();
+    /* P08-COLLECTION START */
+    applyCollectionTierUi();
+    /* P08-COLLECTION END */
   }
 }
 
@@ -3623,6 +3675,18 @@ function initPlan() {
       /* AGE-TIER-B0 END */
     });
   });
+  /* P08-COLLECTION START */
+  document.querySelectorAll('#collectionSwitcher [data-collection]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sfxPop();
+      state.collectionView = btn.dataset.collection === 'world' ? 'world' : 'sticker';
+      applyCollectionTierUi();
+      if (state.collectionView === 'world' && window.SunnyStickerWorld && typeof window.SunnyStickerWorld.render === 'function') {
+        setTimeout(() => window.SunnyStickerWorld.render(), 0);
+      }
+    });
+  });
+  /* P08-COLLECTION END */
   renderPlanPanel();
 }
 
@@ -3637,13 +3701,16 @@ function renderPlanPanel() {
   const seedPlanGrid = document.getElementById('dailyTasksGrid');
   const seedPlanHeading = document.getElementById('plan-heading');
   if (isSeedTier() && window.SunnySeedPlan && window.SunnySeedPlan.render()) {
-    if (seedPlanHeading) seedPlanHeading.textContent = '今日 4 个亲子小任务，轻轻松松玩英语 🌟';
+    // P-10：标题里的任务数来自实际渲染的任务，而不是写死。
+    const seedTaskCount = typeof window.SunnySeedPlan.getTasks === 'function'
+      ? window.SunnySeedPlan.getTasks().length
+      : 2;
+    if (seedPlanHeading) seedPlanHeading.textContent = `今日 ${seedTaskCount} 个亲子小任务，轻轻松松玩英语 🌟`;
     renderStreakCalendar();
     renderStickerHouse();
     return;
   }
   if (seedPlanGrid) seedPlanGrid.classList.remove('seed-plan-grid');
-  if (seedPlanHeading) seedPlanHeading.textContent = '今日 3 个小任务，轻松学英语 🌟';
   /* B2-SEEDPLAN END */
   const { cfg, wordCount, storyCount, gameCount, t1Done, t2Done, t3Done, doneTotal } = getDailyTaskProgress();
   const now = new Date();
@@ -3651,21 +3718,8 @@ function renderPlanPanel() {
   document.getElementById('planDateLabel').textContent =
     `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · ${weekNames[now.getDay()]} · ${getAgeTier().planLabel}`;
 
-  document.getElementById('planOverallFill').style.width = `${Math.round((doneTotal / 3) * 100)}%`;
-  document.getElementById('planOverallText').textContent = `${doneTotal} / 3`;
-
   const titleEl = document.getElementById('planStatusTitle');
   const subEl = document.getElementById('planStatusSub');
-  if (doneTotal === 3) {
-    titleEl.textContent = '🎉 今日计划全部达成！太棒啦！';
-    subEl.textContent = '今天已点亮打卡并获得 +5 星星奖励，快去贴纸屋看看吧～';
-  } else if (doneTotal > 0) {
-    titleEl.textContent = `真棒！已经完成 ${doneTotal} 个小任务啦`;
-    subEl.textContent = `还差 ${3 - doneTotal} 个小任务就能点亮今日打卡 +5 星星哦`;
-  } else {
-    titleEl.textContent = '今天的小冒险开始啦！';
-    subEl.textContent = '完成全部 3 个任务即可点亮今日打卡并获得 +5 星星奖励';
-  }
 
   const tasks = [
     {
@@ -3720,6 +3774,22 @@ function renderPlanPanel() {
       }
     }
   ];
+
+  // P-10：标题 / 进度 / 副标题都用实际任务数，三档一致。
+  const taskTotal = tasks.length;
+  if (seedPlanHeading) seedPlanHeading.textContent = `今日 ${taskTotal} 个小任务，轻松学英语 🌟`;
+  document.getElementById('planOverallFill').style.width = `${Math.round((doneTotal / Math.max(1, taskTotal)) * 100)}%`;
+  document.getElementById('planOverallText').textContent = `${doneTotal} / ${taskTotal}`;
+  if (doneTotal === taskTotal) {
+    titleEl.textContent = '🎉 今日计划全部达成！太棒啦！';
+    subEl.textContent = '今天已点亮打卡并获得 +5 星星奖励，快去贴纸屋看看吧～';
+  } else if (doneTotal > 0) {
+    titleEl.textContent = `真棒！已经完成 ${doneTotal} 个小任务啦`;
+    subEl.textContent = `还差 ${taskTotal - doneTotal} 个小任务就能点亮今日打卡 +5 星星哦`;
+  } else {
+    titleEl.textContent = '今天的小冒险开始啦！';
+    subEl.textContent = `完成全部 ${taskTotal} 个任务即可点亮今日打卡并获得 +5 星星奖励`;
+  }
 
   const grid = document.getElementById('dailyTasksGrid');
   grid.innerHTML = '';
@@ -4001,6 +4071,25 @@ function renderProfileModal() {
     document.getElementById('syncTimeText').textContent = at
       ? `最近同步：${new Date(at).toLocaleString('zh-CN', { hour12: false })}`
       : '已绑定，学习进度将自动备份到云端';
+    /* P06-SYNC START */
+    const expiryEl = document.getElementById('syncExpiryText');
+    if (expiryEl) {
+      const status = typeof window.SunnyFamily.getSyncStatus === 'function' ? window.SunnyFamily.getSyncStatus() : null;
+      let expiryText = '';
+      if (status && status.expired) {
+        expiryText = `⚠️ 同步码已超过建议有效期（${status.ttlDays} 天），建议重新生成。云端是否过期需 Supabase 服务端支持。`;
+      } else if (status && status.expiresAt) {
+        expiryText = `同步码有效期：至 ${new Date(status.expiresAt).toLocaleDateString('zh-CN')}（剩 ${status.daysLeft} 天）`;
+      }
+      if (status && status.cooldownMs > 0) {
+        expiryText += `${expiryText ? ' · ' : ''}失败次数过多，请 ${Math.ceil(status.cooldownMs / 60000)} 分钟后再试`;
+      } else if (status && status.failsLeft < 5) {
+        expiryText += `${expiryText ? ' · ' : ''}还可尝试 ${status.failsLeft} 次`;
+      }
+      expiryEl.textContent = expiryText;
+      expiryEl.classList.toggle('warn', Boolean(status && (status.expired || status.cooldownMs > 0)));
+    }
+    /* P06-SYNC END */
   } else {
     boundBox.classList.add('hidden');
     unboundBox.classList.remove('hidden');

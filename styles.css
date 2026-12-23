@@ -1787,6 +1787,47 @@ body.hide-zh .zh-hint {
   box-shadow: 0 6px 0 rgba(234, 179, 8, 0.14);
 }
 
+/* P08-COLLECTION START
+   seed 档的「收藏」入口：贴纸屋 / 我的小世界 在同一个入口内分流。 */
+.collection-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.collection-switcher.hidden {
+  display: none;
+}
+
+.collection-chip {
+  border: 2px solid #fde68a;
+  background: #fffdf7;
+  color: #92600e;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.collection-chip.active {
+  background: linear-gradient(135deg, #ffe9a8, #ffd166);
+  border-color: #f5c542;
+  color: #7a4b1f;
+  box-shadow: 0 3px 0 rgba(234, 179, 8, 0.25);
+}
+
+#tab-stickers.collection-seed[data-collection="sticker"] #stickerWorld {
+  display: none;
+}
+
+#tab-stickers.collection-seed[data-collection="world"] .sticker-house > :not(#stickerWorld) {
+  display: none;
+}
+/* P08-COLLECTION END */
+
 .sticker-stats {
   display: flex;
   flex-wrap: wrap;
@@ -2650,6 +2691,11 @@ body.hide-zh .zh-hint {
   font-size: 0.78rem;
   color: #64748b;
   margin-bottom: 8px;
+}
+
+.sync-time-text.warn {
+  color: #b45309;
+  font-weight: 700;
 }
 
 .sync-join-row {

@@ -29,6 +29,22 @@
   font-size: 0.92rem;
 }
 
+.listen2-back-btn {
+  padding: 8px 14px;
+  border: 2px solid #bae6fd;
+  border-radius: 999px;
+  background: #fff;
+  color: #145b8f;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.listen2-back-btn:active {
+  transform: translateY(2px);
+}
+
 .listen2-stars {
   padding: 6px 14px;
   border-radius: 999px;

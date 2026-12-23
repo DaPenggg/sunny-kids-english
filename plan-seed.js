@@ -154,7 +154,8 @@
   }
 
   function openListen2() {
-    if (typeof window.switchTab === 'function') window.switchTab('quiz');
+    // P-08：听音选图不占 seed 的 tab，由今日计划任务卡直接打开面板。
+    if (typeof window.switchTab === 'function') window.switchTab('quiz', { force: true });
     if (typeof window.setQuizMode === 'function') window.setQuizMode('listen');
   }
 
@@ -239,7 +240,7 @@
         ? '🎉 今天的亲子小任务全部完成！'
         : doneCount > 0
           ? `真棒！已经完成 ${doneCount} 个亲子小任务`
-          : '今天和宝宝一起玩 2 个小任务吧！';
+          : `今天和宝宝一起玩 ${tasks.length} 个小任务吧！`;
     }
     if (subEl) {
       subEl.textContent = allDone
