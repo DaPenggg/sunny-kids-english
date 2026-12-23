@@ -1,0 +1,354 @@
+/* Sunny Kids 英语乐园 - 小太阳角色化身（P0 UI 创新 A）
+   纯 CSS 绘制：圆脸 + 光芒 + 表情，无图片资源。
+   动画慢而柔和（参考 Sago Mini 的克制节奏），不闪烁。 */
+
+.sunny-char-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 2px 4px;
+}
+
+.sunny-char-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 4px;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sunny-char-btn:focus-visible {
+  outline: 3px solid #4ea8de;
+  outline-offset: 2px;
+}
+
+.sunny-char-btn:active .sunny-char {
+  transform: scale(0.94);
+  transition: transform 0.15s ease;
+}
+
+/* ---------- 角色本体 ---------- */
+.sunny-char {
+  --sc-sun: #ffc93c;
+  --sc-sun-light: #ffe082;
+  --sc-ink: #7a4a00;
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-size: 54px;
+  line-height: 1;
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.sunny-char--sm { font-size: 54px; }
+.sunny-char--mini { font-size: 32px; }
+.sunny-char-slot--seed .sunny-char--sm { font-size: 64px; }
+
+.sunny-char-rays {
+  position: absolute;
+  inset: 0;
+  animation: sunnyCharSpin 60s linear infinite;
+  will-change: transform;
+}
+
+.sunny-char-ray {
+  position: absolute;
+  left: calc(50% - 0.045em);
+  top: calc(50% - 0.045em);
+  width: 0.09em;
+  height: 0.2em;
+  border-radius: 0.05em;
+  background: linear-gradient(180deg, #ffe082, #ffb938);
+  transform: rotate(calc(var(--i) * 45deg)) translateY(-0.52em);
+  transform-origin: 0.045em 0.045em;
+}
+
+.sunny-char-face {
+  position: absolute;
+  inset: 0.1875em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, var(--sc-sun-light), var(--sc-sun) 68%, #ffb52e 100%);
+  box-shadow: inset 0 -0.05em 0.08em rgba(214, 138, 0, 0.28), 0 0.04em 0.12em rgba(255, 170, 40, 0.35);
+  overflow: hidden;
+  animation: sunnyCharBob 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.sc-eye {
+  position: absolute;
+  top: 0.24em;
+  width: 0.075em;
+  height: 0.1em;
+  border-radius: 50%;
+  background: var(--sc-ink);
+  transition: all 0.25s ease;
+}
+
+.sc-eye-l { left: 0.2em; }
+.sc-eye-r { right: 0.2em; }
+
+.sc-brow {
+  position: absolute;
+  top: 0.16em;
+  width: 0.1em;
+  height: 0.03em;
+  border-radius: 0.02em;
+  background: rgba(122, 74, 0, 0.55);
+  opacity: 0;
+  transition: all 0.25s ease;
+}
+
+.sc-brow-l { left: 0.18em; }
+.sc-brow-r { right: 0.18em; }
+
+.sc-blush {
+  position: absolute;
+  top: 0.36em;
+  width: 0.1em;
+  height: 0.06em;
+  border-radius: 50%;
+  background: #ff9f80;
+  opacity: 0.5;
+  transition: all 0.25s ease;
+}
+
+.sc-blush-l { left: 0.11em; }
+.sc-blush-r { right: 0.11em; }
+
+.sc-mouth {
+  position: absolute;
+  left: 50%;
+  bottom: 0.17em;
+  width: 0.16em;
+  height: 0.08em;
+  margin-left: -0.08em;
+  border-bottom: 0.035em solid var(--sc-ink);
+  border-radius: 0 0 0.12em 0.12em;
+  transition: all 0.25s ease;
+}
+
+.sc-zzz {
+  position: absolute;
+  right: -0.03em;
+  top: -0.04em;
+  z-index: 2;
+  font-size: 0.16em;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #6b7fd7;
+  opacity: 0;
+  transform: translateY(0.05em);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ---------- 表情：开心（默认） ---------- */
+.sunny-char[data-mood="happy"] .sc-mouth {
+  border-bottom-color: var(--sc-ink);
+}
+
+/* ---------- 表情：欢呼 ---------- */
+.sunny-char[data-mood="cheer"] .sc-eye {
+  height: 0.06em;
+  top: 0.25em;
+  border-radius: 0.04em 0.04em 0 0;
+  background: transparent;
+  border-top: 0.035em solid var(--sc-ink);
+}
+
+.sunny-char[data-mood="cheer"] .sc-mouth {
+  width: 0.2em;
+  height: 0.14em;
+  margin-left: -0.1em;
+  bottom: 0.12em;
+  border: 0;
+  border-radius: 0.03em 0.03em 0.16em 0.16em;
+  background: var(--sc-ink);
+}
+
+.sunny-char[data-mood="cheer"] .sc-blush {
+  opacity: 0.85;
+  transform: scale(1.18);
+}
+
+/* ---------- 表情：思考 ---------- */
+.sunny-char[data-mood="think"] .sc-eye {
+  top: 0.21em;
+  height: 0.08em;
+}
+
+.sunny-char[data-mood="think"] .sc-eye-l { left: 0.21em; }
+.sunny-char[data-mood="think"] .sc-eye-r { right: 0.19em; }
+
+.sunny-char[data-mood="think"] .sc-brow { opacity: 0.8; }
+.sunny-char[data-mood="think"] .sc-brow-r { transform: translateY(-0.02em) rotate(-12deg); }
+
+.sunny-char[data-mood="think"] .sc-mouth {
+  width: 0.09em;
+  height: 0.09em;
+  margin-left: -0.045em;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(122, 74, 0, 0.85);
+}
+
+/* ---------- 表情：睡觉 / 夜间 ---------- */
+.sunny-char[data-mood="sleep"] .sc-eye {
+  top: 0.26em;
+  height: 0.03em;
+  border-radius: 0.02em;
+  background: var(--sc-ink);
+}
+
+.sunny-char[data-mood="sleep"] .sc-mouth {
+  width: 0.09em;
+  height: 0.03em;
+  margin-left: -0.045em;
+  border: 0;
+  border-radius: 0.03em;
+  background: rgba(122, 74, 0, 0.7);
+}
+
+.sunny-char[data-mood="sleep"] .sc-zzz {
+  opacity: 1;
+  animation: sunnyCharZzz 3.8s ease-in-out infinite;
+}
+
+.sunny-char[data-mood="sleep"] .sunny-char-face {
+  animation: sunnyCharBreathe 7s ease-in-out infinite;
+}
+
+/* ---------- 气泡 ---------- */
+.sunny-char-bubble {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 150px;
+  max-width: min(280px, 72vw);
+  padding: 8px 12px;
+  border: 2px solid #ffe0a3;
+  border-radius: 16px;
+  background: #fff;
+  color: #5b4636;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.45;
+  box-shadow: 0 10px 24px rgba(43, 52, 69, 0.14);
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+  transform-origin: top right;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.sunny-char-bubble:empty { display: none; }
+
+.sunny-char-bubble::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px 0 0 0;
+  background: #fff;
+  border-left: 2px solid #ffe0a3;
+  border-top: 2px solid #ffe0a3;
+  transform: rotate(45deg);
+}
+
+.sunny-char-bubble.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 固定在角落的气泡（非今日计划页时） ---------- */
+.sunny-char-toast {
+  position: fixed;
+  left: 14px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(360px, 86vw);
+  padding: 8px 14px 8px 10px;
+  border: 2px solid #ffe0a3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(43, 52, 69, 0.2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.sunny-char-toast[hidden] { display: none !important; }
+
+.sunny-char-toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.sunny-char-toast-text {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #5b4636;
+}
+
+/* ---------- 动画（慢、柔和、不闪烁） ---------- */
+@keyframes sunnyCharSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sunnyCharBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.025em); }
+}
+
+@keyframes sunnyCharBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes sunnyCharZzz {
+  0% { opacity: 0.25; transform: translate(0.02em, 0.04em) scale(0.9); }
+  50% { opacity: 0.9; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0.25; transform: translate(-0.02em, -0.05em) scale(0.9); }
+}
+
+@media (max-width: 640px) {
+  .sunny-char--sm { font-size: 48px; }
+  .sunny-char-slot--seed .sunny-char--sm { font-size: 58px; }
+  .sunny-char-bubble {
+    right: auto;
+    left: 0;
+    max-width: min(280px, calc(100vw - 76px));
+    font-size: 0.8rem;
+    transform-origin: top left;
+  }
+  .sunny-char-bubble::before {
+    right: auto;
+    left: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunny-char-rays,
+  .sunny-char-face,
+  .sc-zzz,
+  .sunny-char-bubble,
+  .sunny-char-toast {
+    animation: none !important;
+    transition: none !important;
+  }
+}
