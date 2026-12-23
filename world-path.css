@@ -636,10 +636,7 @@
   box-shadow: 0 2px 0 #d95f00;
 }
 
-/* 点「今日计划」时，短暂高亮原来的计划区域。 */
-.plan-hero.wp-plan-flash {
-  animation: wp-plan-flash 1.8s ease;
-}
+/* 空状态 / 视图切换后的计划区不再使用高亮动画。 */
 
 @keyframes wp-current-breathe {
   0%, 100% { transform: translateY(0); }
@@ -656,11 +653,6 @@
   25% { transform: translateX(-5px); }
   50% { transform: translateX(5px); }
   75% { transform: translateX(-3px); }
-}
-
-@keyframes wp-plan-flash {
-  0%, 100% { box-shadow: 0 6px 16px rgba(43, 52, 69, 0.06); }
-  30% { box-shadow: 0 0 0 6px rgba(255, 183, 3, 0.45); }
 }
 
 @media (max-width: 640px) {

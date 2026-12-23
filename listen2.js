@@ -296,11 +296,14 @@
     els.feedback.textContent = '';
     els.feedback.className = 'listen2-feedback';
     els.options.innerHTML = '';
+    /* UI-POLISH：新题清掉上一题的提示态。 */
+    if (els.speakBtn) els.speakBtn.classList.remove('is-hint');
 
     q.choices.forEach((item) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'listen2-option';
+      btn.dataset.correct = String(item.word).toLowerCase() === String(q.answer.word).toLowerCase() ? '1' : '0';
       btn.setAttribute('aria-label', `${item.word}${item.zh ? ` ${item.zh}` : ''}`);
       btn.innerHTML = `
         <span class="listen2-option-emoji" aria-hidden="true">${item.emoji || '🖼️'}</span>
@@ -335,6 +338,7 @@
       Array.prototype.forEach.call(els.options.querySelectorAll('button'), (b) => {
         b.disabled = true;
       });
+      if (els.speakBtn) els.speakBtn.classList.remove('is-hint');
       const praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
       els.feedback.textContent = `🌟 ${praise} +1 星星`;
       els.feedback.className = 'listen2-feedback good';
@@ -350,7 +354,17 @@
       q.attempts += 1;
       playTapSound();
       btn.classList.add('wrong');
-      els.feedback.textContent = '再听一次，试试另一张图哦～ 💛';
+      /* UI-POLISH START：连错两次后高亮正确答案，并强调「再听一遍」。 */
+      if (q.attempts >= 2) {
+        Array.prototype.forEach.call(els.options.querySelectorAll('button'), (b) => {
+          if (b.dataset.correct === '1') b.classList.add('is-hint');
+        });
+        if (els.speakBtn) els.speakBtn.classList.add('is-hint');
+        els.feedback.textContent = '看，发光的就是答案！点「再听一遍」再试试 💡';
+      } else {
+        els.feedback.textContent = '再听一次，试试另一张图哦～ 💛';
+      }
+      /* UI-POLISH END */
       els.feedback.className = 'listen2-feedback try';
       clearTimeout(wrongTimer);
       wrongTimer = setTimeout(() => btn.classList.remove('wrong'), 700);

@@ -1509,9 +1509,6 @@ body.hide-zh .zh-hint {
 /* AGE-TIER-B0 END */
 
 /* AGE-SWITCH-TOPBAR START */
-.topbar .age-toggle {
-  order: -1;
-}
 @media (max-width: 640px) {
   .topbar .age-toggle {
     flex-wrap: nowrap;
@@ -2694,6 +2691,165 @@ body.hide-zh .zh-hint {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+}
+/* UI-POLISH END */
+
+/* UI-POLISH START */
+/* ===== 世界路径 / 今日计划 双子视图 ===== */
+.plan-subview[hidden] {
+  display: none !important;
+}
+
+.plan-view-back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+
+.plan-back-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #e2e8f0;
+}
+
+.plan-back-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #e2e8f0;
+}
+
+.plan-age-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fff7e6;
+  border: 1.5px solid #ffe3b3;
+  color: #8a6d3b;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.plan-ritual-mount {
+  margin: 0 0 12px;
+}
+
+/* ===== 绘本控件收敛 ===== */
+.book-set-select {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  color: #2b3445;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.book-page-label {
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.book-page-bar {
+  flex: 1 1 160px;
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.book-page-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4ea8de, #48c78e);
+  transition: width 0.25s ease;
+}
+
+.book-actions-main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.book-actions-main .action-btn {
+  min-height: 56px;
+  padding: 14px 8px;
+  border-radius: 18px;
+  font-size: 1rem;
+}
+
+.book-more {
+  margin-top: 2px;
+  padding: 2px 12px;
+  border: 1.5px dashed #e2e8f0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.book-more summary {
+  padding: 9px 0;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.book-more-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+
+/* ===== 答错脚手架 ===== */
+.quiz-option.is-hint {
+  border-color: #ffb703;
+  background: #fffbea;
+  box-shadow: 0 0 0 4px rgba(255, 183, 3, 0.35), 0 8px 18px rgba(255, 183, 3, 0.22);
+  animation: hintPulse 1.4s ease-in-out infinite;
+}
+
+.big-sound-btn.is-hint {
+  animation: hintPulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 0 5px rgba(255, 183, 3, 0.35), 0 6px 0 #246a9f;
+}
+
+@keyframes hintPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@media (max-width: 640px) {
+  .book-actions-main .action-btn {
+    min-height: 52px;
+    font-size: 0.92rem;
+    padding: 12px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-option.is-hint,
+  .big-sound-btn.is-hint {
+    animation: none;
   }
 }
 /* UI-POLISH END */

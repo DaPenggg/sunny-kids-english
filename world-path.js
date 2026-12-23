@@ -12,6 +12,8 @@
   const STORAGE_KEY = 'sunny_world_path_v1';
   const STORAGE_VERSION = 1;
   const MAX_STATIONS = 24;
+  /* UI-POLISH：世界路径 / 今日计划两个子视图的持久化键。 */
+  const VIEW_KEY = 'sunny_plan_view_v1';
 
   const EN_NAMES = {
     animals: 'Animals',
@@ -42,6 +44,7 @@
     islands: [],
     currentIndex: -1,
     allCleared: false,
+    planView: 'world',
     saved: loadSaved(),
     scrollTimer: null,
     hintTimer: null,
@@ -101,10 +104,6 @@
 
   function englishName(id) {
     return EN_NAMES[id] || String(id || '').replace(/^\w/, (c) => c.toUpperCase());
-  }
-
-  function prefersReducedMotion() {
-    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
   // ---------- 岛与进度（全部来自既有数据） ----------
@@ -481,19 +480,54 @@
   function handleTodayClick() {
     const b = bridge();
     if (b && typeof b.sfxPop === 'function') b.sfxPop();
-    const hero = document.querySelector('#tab-plan .plan-hero');
-    if (hero) {
-      if (typeof hero.scrollIntoView === 'function') {
-        hero.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-      }
-      hero.classList.remove('wp-plan-flash');
-      void hero.offsetWidth;
-      hero.classList.add('wp-plan-flash');
-      setTimeout(() => hero.classList.remove('wp-plan-flash'), 1800);
-    } else if (b && typeof b.showTab === 'function') {
-      b.showTab('plan');
+    /* UI-POLISH：切到「今日计划」子视图（不再滚动高亮）。 */
+    setPlanView('plan', { focusBack: true });
+  }
+
+  /* UI-POLISH START
+     世界路径 = 默认首页视图；今日计划 = 第二个视图。
+     同一个 tab 内用 hidden 切换，状态存 localStorage，刷新后恢复。 */
+  function getViewEls() {
+    return {
+      world: document.getElementById('worldPathView'),
+      plan: document.getElementById('planDetailView')
+    };
+  }
+
+  function readSavedView() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(VIEW_KEY) : '';
+      return raw === 'plan' ? 'plan' : 'world';
+    } catch (_) {
+      return 'world';
     }
   }
+
+  function setPlanView(view, options) {
+    const opts = options || {};
+    const els = getViewEls();
+    if (!els.world || !els.plan) return;
+    const next = view === 'plan' ? 'plan' : 'world';
+    els.world.hidden = next !== 'world';
+    els.plan.hidden = next !== 'plan';
+    state.planView = next;
+    if (opts.persist !== false) {
+      try {
+        if (window.localStorage) window.localStorage.setItem(VIEW_KEY, next);
+      } catch (_) { /* 隐私模式静默降级 */ }
+    }
+    if (next === 'plan' && opts.focusBack) {
+      const back = document.getElementById('planBackToWorldBtn');
+      if (back && typeof back.focus === 'function') {
+        try { back.focus({ preventScroll: true }); } catch (_) { back.focus(); }
+      }
+    }
+  }
+
+  function getPlanView() {
+    return state.planView;
+  }
+  /* UI-POLISH END */
 
   function handleTrackScroll() {
     if (state.scrollTimer) clearTimeout(state.scrollTimer);
@@ -556,6 +590,17 @@
     state.els.track.addEventListener('scroll', handleTrackScroll, { passive: true });
     state.els.todayBtn.addEventListener('click', handleTodayClick);
     state.els.continueBtn.addEventListener('click', handleContinueClick);
+    /* UI-POLISH START：恢复上次子视图，并绑定「返回世界」。 */
+    setPlanView(readSavedView(), { persist: false });
+    const backBtn = document.getElementById('planBackToWorldBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        const b = bridge();
+        if (b && typeof b.sfxPop === 'function') b.sfxPop();
+        setPlanView('world');
+      });
+    }
+    /* UI-POLISH END */
     state.initialized = true;
     refresh({ restore: true });
     watchPlanChanges();
@@ -563,8 +608,11 @@
 
   window.SunnyWorldPath = {
     STORAGE_KEY,
+    VIEW_KEY,
     init,
     refresh,
+    setPlanView,
+    getPlanView,
     // 调试 / 自动化测试读取用（不参与渲染逻辑）。
     getIslands: () => state.islands.map((island) => ({
       id: island.id,

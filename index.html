@@ -82,13 +82,7 @@
     </div>
 
     <div class="controls">
-      <!-- AGE-SWITCH-TOPBAR START -->
-      <div class="age-toggle" role="group" aria-label="年龄难度切换">
-        <button class="age-btn" data-age="seed" type="button"><span class="age-emoji" aria-hidden="true">🧸</span><span class="age-label">3–4岁亲子</span></button>
-        <button class="age-btn active" data-age="starter" type="button"><span class="age-emoji" aria-hidden="true">🌱</span><span class="age-label">4–5岁启蒙</span></button>
-        <button class="age-btn" data-age="explorer" type="button"><span class="age-emoji" aria-hidden="true">🚀</span><span class="age-label">5–6岁进阶</span></button>
-      </div>
-      <!-- AGE-SWITCH-TOPBAR END -->
+      <!-- UI-POLISH：年龄切换属于家长设置，已从儿童顶栏移除（保留家长中心 PIN 后的控件）。 -->
       <button id="profileBtn" class="pill-btn profile-pill" type="button" title="切换宝宝档案 / 家庭同步码">
         <span id="profileAvatar">🌞</span>
         <span id="profileName">小太阳宝贝</span>
@@ -121,6 +115,21 @@
         </span>
       </button>
       <!-- IDENTITY END -->
+      <!-- PHASE2-PARENT START -->
+      <!-- UI-POLISH：家长入口移入顶栏，不再悬浮遮挡内容。 -->
+      <button id="sunnyParentEntryBtn" class="sunny-parent-entry" type="button" title="家长中心（需要 PIN）" aria-haspopup="dialog">
+        <span aria-hidden="true">👨‍👩‍👧</span> 家长 · Parent
+      </button>
+      <!-- PHASE2-PARENT END -->
+      <!-- AGE-SWITCH-TOPBAR START -->
+      <div class="age-switch-wrap">
+        <div class="age-toggle" role="group" aria-label="年龄难度切换">
+          <button class="age-btn" data-age="seed" type="button"><span class="age-emoji" aria-hidden="true">🧸</span><span class="age-label">3–4岁亲子</span></button>
+          <button class="age-btn active" data-age="starter" type="button"><span class="age-emoji" aria-hidden="true">🌱</span><span class="age-label">4–5岁启蒙</span></button>
+          <button class="age-btn" data-age="explorer" type="button"><span class="age-emoji" aria-hidden="true">🚀</span><span class="age-label">5–6岁进阶</span></button>
+        </div>
+      </div>
+      <!-- AGE-SWITCH-TOPBAR END -->
     </div>
   </header>
 
@@ -167,61 +176,75 @@
   <main class="container">
     <!-- Section 1: Daily Plan & Sticker House -->
     <section id="tab-plan" class="panel active" aria-labelledby="plan-heading">
-      <!-- WORLD-PATH START -->
-      <div id="worldPathRoot" class="world-path-root"></div>
-      <!-- WORLD-PATH END -->
-      <!-- AGE-TIER-B0 START -->
-      <div id="seedParentTip" class="seed-parent-tip hidden" role="note">
-        <span class="seed-parent-tip-icon" aria-hidden="true">👨‍👩‍👧</span>
-        <span class="seed-parent-tip-text">请家长一起做 · Please play together</span>
-        <button id="seedParentTipClose" class="seed-parent-tip-close" type="button" aria-label="关闭提示">✕</button>
-      </div>
-      <!-- AGE-TIER-B0 END -->
-      <div class="panel-header">
-        <div>
-          <h2 id="plan-heading">今日 3 个小任务，轻松学英语 🌟</h2>
-          <p id="planDateLabel" class="panel-sub"></p>
-        </div>
+      <!-- UI-POLISH START：世界路径是默认首页视图，今日计划收进第二个视图 -->
+      <div id="worldPathView" class="plan-subview world-view">
+        <!-- WORLD-PATH START -->
+        <div id="worldPathRoot" class="world-path-root"></div>
+        <!-- WORLD-PATH END -->
       </div>
 
-      <div class="plan-hero">
-        <div class="plan-hero-info">
-          <div id="planStatusTitle" class="plan-hero-title">今天的小冒险开始啦！</div>
-          <div id="planStatusSub" class="plan-hero-sub zh-hint">完成全部 3 个任务即可点亮今日打卡并获得 +5 星星奖励</div>
+      <div id="planDetailView" class="plan-subview plan-detail-view" hidden>
+        <div class="plan-view-back-row">
+          <button id="planBackToWorldBtn" class="plan-back-btn" type="button">⬅ 返回世界 · Back</button>
+          <span id="planAgeLabel" class="plan-age-label">🌱 年龄档</span>
         </div>
-        <div class="plan-overall-wrap">
-          <div class="plan-overall-bar"><div id="planOverallFill" class="plan-overall-fill"></div></div>
-          <span id="planOverallText" class="progress-pill">0 / 3</span>
+
+        <div id="planRitualMount" class="plan-ritual-mount"></div>
+
+        <!-- AGE-TIER-B0 START -->
+        <div id="seedParentTip" class="seed-parent-tip hidden" role="note">
+          <span class="seed-parent-tip-icon" aria-hidden="true">👨‍👩‍👧</span>
+          <span class="seed-parent-tip-text">请家长一起做 · Please play together</span>
+          <button id="seedParentTipClose" class="seed-parent-tip-close" type="button" aria-label="关闭提示">✕</button>
         </div>
-      </div>
-
-      <div id="dailyTasksGrid" class="daily-tasks-grid"></div>
-
-
-
-      <!-- 7-Day Streak Calendar -->
-      <div class="streak-card">
-        <div class="streak-header">
+        <!-- AGE-TIER-B0 END -->
+        <div class="panel-header">
           <div>
-            <h3>🔥 7 天打卡日历</h3>
-            <p class="streak-sub zh-hint">坚持每天完成小计划，养成快乐好习惯</p>
-          </div>
-          <span id="streakCountPill" class="progress-pill warm">已连续打卡 0 天</span>
-        </div>
-        <div id="streakCalendar" class="streak-calendar"></div>
-      </div>
-
-      <!-- Discoverable Family Profile & Cloud Sync Banner（UI-POLISH：移到今日计划页最底部，避免占据儿童首屏） -->
-      <div id="familyPromoBar" class="family-promo-bar">
-        <div class="family-promo-text">
-          <span class="family-promo-icon" aria-hidden="true">👨‍👩‍👧</span>
-          <div>
-            <strong>多宝宝档案 & 跨设备同步</strong>
-            <p>支持为每个宝宝单独记录进度，用 8 位同步码在手机 / iPad / APK 间同步。</p>
+            <h2 id="plan-heading">今日 3 个小任务，轻松学英语 🌟</h2>
+            <p id="planDateLabel" class="panel-sub"></p>
           </div>
         </div>
-        <button id="familyPromoBtn" class="action-btn secondary small" type="button">管理档案 / 同步码 →</button>
+
+        <div class="plan-hero">
+          <div class="plan-hero-info">
+            <div id="planStatusTitle" class="plan-hero-title">今天的小冒险开始啦！</div>
+            <div id="planStatusSub" class="plan-hero-sub zh-hint">完成全部 3 个任务即可点亮今日打卡并获得 +5 星星奖励</div>
+          </div>
+          <div class="plan-overall-wrap">
+            <div class="plan-overall-bar"><div id="planOverallFill" class="plan-overall-fill"></div></div>
+            <span id="planOverallText" class="progress-pill">0 / 3</span>
+          </div>
+        </div>
+
+        <div id="dailyTasksGrid" class="daily-tasks-grid"></div>
+
+
+
+        <!-- 7-Day Streak Calendar -->
+        <div class="streak-card">
+          <div class="streak-header">
+            <div>
+              <h3>🔥 7 天打卡日历</h3>
+              <p class="streak-sub zh-hint">坚持每天完成小计划，养成快乐好习惯</p>
+            </div>
+            <span id="streakCountPill" class="progress-pill warm">已连续打卡 0 天</span>
+          </div>
+          <div id="streakCalendar" class="streak-calendar"></div>
+        </div>
+
+        <!-- Discoverable Family Profile & Cloud Sync Banner（UI-POLISH：放在今日计划页最底部） -->
+        <div id="familyPromoBar" class="family-promo-bar">
+          <div class="family-promo-text">
+            <span class="family-promo-icon" aria-hidden="true">👨‍👩‍👧</span>
+            <div>
+              <strong>多宝宝档案 & 跨设备同步</strong>
+              <p>支持为每个宝宝单独记录进度，用 8 位同步码在手机 / iPad / APK 间同步。</p>
+            </div>
+          </div>
+          <button id="familyPromoBtn" class="action-btn secondary small" type="button">管理档案 / 同步码 →</button>
+        </div>
       </div>
+      <!-- UI-POLISH END -->
 
     </section>
 
@@ -258,10 +281,15 @@
         <span id="bookTotalBadge" class="progress-pill">共 18 套绘本</span>
       </div>
 
-      <div id="bookSetBar" class="book-set-bar scrollable-chips" role="group" aria-label="绘本集合"></div>
+      <!-- UI-POLISH：集合选择收进下拉 -->
+      <select id="bookSetBar" class="book-set-select" aria-label="绘本集合"></select>
 
+      <!-- UI-POLISH：页码点改成「第 1/10 页 + 进度条」 -->
       <div class="book-progress-row">
-        <div id="bookPageDots" class="book-dots" aria-label="本集进度"></div>
+        <span id="bookPageLabel" class="book-page-label">第 1 / 10 页</span>
+        <div class="book-page-bar" role="progressbar" aria-label="本集阅读进度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+          <span id="bookPageBarFill"></span>
+        </div>
         <span id="bookSetProgress" class="progress-pill">已通过: 0 / 10</span>
       </div>
 
@@ -276,26 +304,30 @@
           <div id="bookSentence" class="book-sentence">I see a cat.</div>
           <div id="bookZh" class="book-zh zh-hint">我看见一只小猫。</div>
 
-          <div class="book-actions">
-            <button id="bookListenBtn" class="action-btn secondary" type="button">🔊 听它讲</button>
-            <button id="bookAutoBtn" class="action-btn purple" type="button">▶️ 自动连读</button>
-            <button id="bookWordBtn" class="action-btn ghost small" type="button">🔤 听核心词</button>
-            <button id="bookMicBtn" class="action-btn primary" type="button">🎤 跟读检测</button>
+          <!-- UI-POLISH：主区只留三个大按钮：听 / 跟读 / 下一页（seed 用家长确认代替跟读）。 -->
+          <div class="book-actions book-actions-main">
+            <button id="bookListenBtn" class="action-btn secondary" type="button">🔊 听</button>
+            <button id="bookMicBtn" class="action-btn primary" type="button">🎤 跟读</button>
+            <button id="bookSelfCheckBtn" class="action-btn primary hidden" type="button">⭐ 我读好啦</button>
+            <button id="bookNextBtn" class="action-btn secondary" type="button">下一页 ➡️</button>
           </div>
-          <div class="book-replay-row">
-            <button id="bookRecBtn" class="mini-btn" type="button">🎙️ 录我读</button>
-            <button id="bookReplayBtn" class="mini-btn hidden" type="button">🔁 听我读</button>
-            <button id="bookCompareBtn" class="mini-btn reward hidden" type="button">⚖️ 原声对比</button>
-          </div>
+
+          <details class="book-more">
+            <summary>更多练习 · More</summary>
+            <div class="book-more-body">
+              <button id="bookPrevBtn" class="action-btn ghost small" type="button">⬅️ 上一页</button>
+              <button id="bookAutoBtn" class="action-btn purple small" type="button">▶️ 自动连读</button>
+              <button id="bookWordBtn" class="action-btn ghost small" type="button">🔤 听核心词</button>
+              <div class="book-replay-row">
+                <button id="bookRecBtn" class="mini-btn" type="button">🎙️ 录我读</button>
+                <button id="bookReplayBtn" class="mini-btn hidden" type="button">🔁 听我读</button>
+                <button id="bookCompareBtn" class="mini-btn reward hidden" type="button">⚖️ 原声对比</button>
+              </div>
+            </div>
+          </details>
 
           <div id="bookDetectBox" class="book-detect-box" aria-live="polite">
             <div class="detect-tip zh-hint">点击「🎤 跟读检测」，大声读出上面的英文短句～</div>
-          </div>
-
-          <div class="book-nav">
-            <button id="bookPrevBtn" class="action-btn ghost small" type="button">⬅️ 上一页</button>
-            <button id="bookSelfCheckBtn" class="mini-btn reward hidden" type="button">我读好啦 ⭐</button>
-            <button id="bookNextBtn" class="action-btn secondary small" type="button">下一页 ➡️</button>
           </div>
         </div>
       </article>
@@ -648,12 +680,6 @@
 
 
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
-
-  <!-- PHASE2-PARENT START -->
-  <button id="sunnyParentEntryBtn" class="sunny-parent-entry" type="button" title="家长中心（需要 PIN）" aria-haspopup="dialog">
-    <span aria-hidden="true">👨‍👩‍👧</span> 家长 · Parent
-  </button>
-  <!-- PHASE2-PARENT END -->
 
   <script src="audio-map.js?v=13"></script>
   <script src="analytics.js?v=13"></script>

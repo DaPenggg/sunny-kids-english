@@ -439,23 +439,23 @@
     if (!panel) return;
 
     /* UI-POLISH START
-       入口放到世界路径顶部，并降级为轻量小按钮，让「继续」成为唯一主 CTA。 */
-    const pathHost = document.querySelector('#worldPathRoot .wp-heading');
+       仪式入口属于「今日计划」子视图，保持轻量小按钮，不和任务卡抢主操作。 */
+    const planHost = document.getElementById('planRitualMount');
     let wrap = document.getElementById('dailyRitualEntry');
     if (!wrap) {
       wrap = document.createElement('div');
       wrap.id = 'dailyRitualEntry';
       wrap.className = 'sdr-entry-wrap';
-      if (pathHost) pathHost.appendChild(wrap);
+      if (planHost) planHost.appendChild(wrap);
       else {
         const header = panel.querySelector('.panel-header');
         if (header && header.parentNode === panel) panel.insertBefore(wrap, header);
         else panel.insertBefore(wrap, panel.firstChild);
       }
     }
-    if (pathHost && wrap.parentNode !== pathHost) pathHost.appendChild(wrap);
-    wrap.classList.toggle('sdr-entry-wrap--compact', Boolean(pathHost));
-    const compact = Boolean(pathHost);
+    if (planHost && wrap.parentNode !== planHost) planHost.appendChild(wrap);
+    wrap.classList.toggle('sdr-entry-wrap--compact', Boolean(planHost));
+    const compact = Boolean(planHost);
 
     const progress = loadProgress();
     const mode = modeKey();
