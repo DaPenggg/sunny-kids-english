@@ -8,6 +8,7 @@ body.songs-open {
 /* ---- 今日计划里的入口卡片 ---- */
 .songs-entry-card {
   margin: 16px 0 4px;
+  cursor: pointer;
   padding: 16px 18px;
   display: flex;
   align-items: center;

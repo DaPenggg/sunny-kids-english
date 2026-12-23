@@ -475,12 +475,17 @@
   // Init
   // ---------------------------------------------------------
   function bindUi() {
-    const entry = el('songsEntryBtn');
-    if (entry) {
-      entry.addEventListener('click', () => {
-        sfx('sfxPop');
-        open();
-      });
+    // 整张入口卡片都可点击（不只是按钮），并用事件委托兜底，
+    // 避免入口被重新渲染后丢失监听。
+    const openFromEvent = (event) => {
+      const target = event && event.target;
+      if (!target || typeof target.closest !== 'function') return;
+      if (!target.closest('#songsEntryBtn, .songs-entry-card')) return;
+      sfx('sfxPop');
+      open();
+    };
+    if (typeof document !== 'undefined') {
+      document.addEventListener('click', openFromEvent);
     }
 
     const pairs = [
