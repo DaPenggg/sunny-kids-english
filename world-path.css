@@ -15,7 +15,8 @@
     radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.92), transparent 44%),
     linear-gradient(160deg, #eaf8ff 0%, #f4fbff 40%, #f1ffea 100%);
   box-shadow: 0 10px 28px rgba(43, 52, 69, 0.08);
-  overflow: hidden;
+  /* UI-FIX：clip 保留圆角裁切，但不建立滚动容器，世界路径改为整页滚动。 */
+  overflow: clip;
 }
 
 .world-path::before {
@@ -130,8 +131,10 @@
 
 /* 最大的「继续」按钮：优先今日计划未完成任务，其次当前岛。 */
 .wp-continue-btn {
-  position: relative;
-  z-index: 1;
+  /* UI-FIX：整页滚动后「继续」保持可见（sticky）。 */
+  position: sticky;
+  top: 8px;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -218,10 +221,7 @@
 
 .wp-track {
   position: relative;
-  max-height: min(58vh, 540px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+  /* UI-FIX：世界路径是首页视图，改为整页滚动（不再做页内嵌套滚动区）。 */
   padding: 12px 10px 20px;
   border-radius: 18px;
   scrollbar-width: thin;
@@ -709,7 +709,6 @@
   }
 
   .wp-track {
-    max-height: 62vh;
     padding: 10px 4px 16px;
   }
 
@@ -786,7 +785,6 @@
   }
 
   .wp-track {
-    max-height: min(64vh, 620px);
     padding: 16px 16px 24px;
   }
 
@@ -835,7 +833,6 @@
   }
 
   .wp-track {
-    max-height: min(58vh, 660px);
     padding: 18px 22px 28px;
   }
 

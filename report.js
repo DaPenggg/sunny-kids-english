@@ -488,6 +488,66 @@
     return ['新的旅程开始啦，一起点亮第一颗星！', "Let's start a bright new week!"];
   }
 
+  /* P07-REPORT START */
+  // 家长周报的两条行动建议：1 句能说的话 + 1 个亲子活动。
+  // seed / starter / explorer 共用，字段缺失时逐级降级。
+  function parentSayLine(data) {
+    const d = data || {};
+    const days = Number(d.learningDays) || 0;
+    const books = Number(d.books != null ? d.books : d.bookPages) || 0;
+    const stars = Number(d.stars) || 0;
+    const listen = Number(d.listenCorrect) || 0;
+    if (days >= 5) return '「这周你几乎每天都来玩英语，我看到了你的坚持，真棒！」';
+    if (books > 0) return '「你读绘本的声音真好听，能再读给我听一次吗？」';
+    if (listen > 0 || stars > 0) return '「你答对啦！你是怎么找到答案的？教教我吧。」';
+    return '「今天想听哪个英语小故事？我们一起挑一个吧！」';
+  }
+
+  function parentActivityLine(data) {
+    const d = data || {};
+    const bookSets = Array.isArray(d.bookSets) ? d.bookSets : [];
+    if (bookSets.length) return '睡前读一本这周读过的绘本，让宝宝当小老师讲给你听。';
+    if ((Number(d.bookPages) || 0) > 0 || (Number(d.books) || 0) > 0) return '把绘本摊开，让宝宝指着图用英语说出记得的词。';
+    if (Number(d.listenCorrect) > 0) return '玩一次「你说我指」：家长说单词，宝宝在家里找到对应物品。';
+    return '一起唱一首 ABC 儿歌，边唱边用手比出字母。';
+  }
+
+  // 画一条「行动建议」卡片（周报底部）。
+  function drawParentActionCard(ctx, x, y, w, h, say, activity, opts) {
+    const o = opts || {};
+    ctx.save();
+    roundRect(ctx, x, y, w, h, o.radius || 30);
+    ctx.fillStyle = o.bg || '#F0FDF4';
+    ctx.fill();
+    ctx.strokeStyle = o.stroke || '#BBF7D0';
+    ctx.lineWidth = o.lineWidth || 3;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    setFont(ctx, o.headSize || 24, 'bold');
+    ctx.fillStyle = o.headColor || '#15803D';
+    ctx.fillText(o.head || '给家长的行动建议 · Try this', x + 28, y + 36);
+
+    const rows = [
+      { emoji: '💬', text: `可以说：${say}`, color: o.sayColor || '#166534' },
+      { emoji: '🧸', text: `一起做：${activity}`, color: o.doColor || '#166534' }
+    ];
+    rows.forEach((row, idx) => {
+      const rowY = y + (o.headSize || 24) + 44 + idx * (o.rowGap || 46);
+      ctx.font = `${o.emojiSize || 30}px ${EMOJI_STACK}`;
+      ctx.fillStyle = '#1f2d42';
+      ctx.fillText(row.emoji, x + 28, rowY);
+      const size = fitFontSize(ctx, row.text, w - 100, o.textSize || 26, 'bold');
+      setFont(ctx, size, 'bold');
+      ctx.fillStyle = row.color;
+      ctx.fillText(row.text, x + 72, rowY);
+    });
+    ctx.textAlign = 'center';
+  }
+  /* P07-REPORT END */
+
   /* B2-REPORTSEED START */
   // ===== 3–4 岁（seed）周报模板：只写鼓励，不出现分数 / 排名 / 正确率 =====
   // 数据来源：sunny_kids_book_passed / sunny_listen2_v1 / 学习天数与连续天数
@@ -777,21 +837,24 @@
     ctx.textAlign = 'center';
 
     const noteY = stripY + 176;
-    roundRect(ctx, left, noteY, contentW, 142, 42);
-    ctx.fillStyle = '#FFF8E7';
-    ctx.fill();
-    ctx.strokeStyle = '#FCD34D';
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    setFont(ctx, 32, 'bold');
-    ctx.fillStyle = '#B45309';
-    ctx.fillText('给爸爸妈妈：陪着唱、陪着做，比多学一个词更重要。', centerX, noteY + 56);
-    setFont(ctx, 27, 'bold');
-    ctx.fillStyle = '#D97706';
-    ctx.fillText('Sing, move and read together. You are doing great!', centerX, noteY + 104);
+    const noteH = 206;
+    drawParentActionCard(ctx, left, noteY, contentW, noteH, parentSayLine(d), parentActivityLine(d), {
+      head: '给爸爸妈妈 · For parents',
+      headColor: '#B45309',
+      bg: '#FFF8E7',
+      stroke: '#FCD34D',
+      lineWidth: 4,
+      radius: 42,
+      sayColor: '#92400E',
+      doColor: '#92400E',
+      emojiSize: 34,
+      textSize: 30,
+      headSize: 27,
+      rowGap: 52
+    });
 
-    ctx.font = `58px ${EMOJI_STACK}`;
-    ctx.fillText('🌈   ⭐   🧸   🎈', centerX, noteY + 190);
+    ctx.font = `48px ${EMOJI_STACK}`;
+    ctx.fillText('🌈   ⭐   🎈', centerX, noteY + noteH - 14);
 
     setFont(ctx, 25, 'bold');
     ctx.fillStyle = '#94A3B8';
@@ -903,10 +966,10 @@
     ctx.textAlign = 'center';
 
     // Stat cards.
-    const gap = 28;
+    const gap = 26;
     const statW = (contentW - gap) / 2;
-    const statH = 208;
-    const statY = 418;
+    const statH = 190;
+    const statY = 410;
     const cards = [
       { emoji: '⭐', label: '本周星星', value: data.stars, unit: '颗', bg: '#FFF4CC', accent: '#B45309' },
       { emoji: '📚', label: '通过的绘本', value: data.books, unit: '本', bg: '#E0F2FE', accent: '#0369A1' },
@@ -920,8 +983,8 @@
     });
 
     // Learned content strip.
-    const stripY = statY + statH * 2 + gap + 34;
-    roundRect(ctx, left, stripY, contentW, 100, 30);
+    const stripY = statY + statH * 2 + gap + 32;
+    roundRect(ctx, left, stripY, contentW, 96, 30);
     ctx.fillStyle = '#F0F9FF';
     ctx.fill();
     ctx.strokeStyle = '#BAE6FD';
@@ -945,24 +1008,29 @@
 
     // Motivation card.
     const msg = motivationFor(data);
-    const msgY = stripY + 128;
-    roundRect(ctx, left, msgY, contentW, 116, 30);
+    const msgY = stripY + 118;
+    roundRect(ctx, left, msgY, contentW, 104, 30);
     ctx.fillStyle = '#FFF8E7';
     ctx.fill();
     ctx.strokeStyle = '#FCD34D';
     ctx.lineWidth = 3;
     ctx.stroke();
-    setFont(ctx, 31, 'bold');
+    setFont(ctx, 29, 'bold');
     ctx.fillStyle = '#B45309';
-    ctx.fillText(msg[0], centerX, msgY + 48);
-    setFont(ctx, 25, 'bold');
+    ctx.fillText(msg[0], centerX, msgY + 42);
+    setFont(ctx, 24, 'bold');
     ctx.fillStyle = '#D97706';
-    ctx.fillText(msg[1], centerX, msgY + 88);
+    ctx.fillText(msg[1], centerX, msgY + 78);
+
+    /* P07-REPORT START */
+    // 1 句能说的话 + 1 个亲子活动。
+    drawParentActionCard(ctx, left, msgY + 120, contentW, 146, parentSayLine(data), parentActivityLine(data));
+    /* P07-REPORT END */
 
     // Sun mascot + clouds.
-    drawCloud(ctx, 250, 1252, 0.8, 0.55);
-    drawCloud(ctx, W - 310, 1232, 0.7, 0.5);
-    drawSunMascot(ctx, centerX, 1250, 68);
+    drawCloud(ctx, 250, 1302, 0.72, 0.5);
+    drawCloud(ctx, W - 310, 1288, 0.62, 0.45);
+    drawSunMascot(ctx, centerX, 1300, 46);
 
     // Footer.
     setFont(ctx, 21, 'bold');

@@ -7,15 +7,14 @@
   if (window.SunnyParent) return; // 避免脚本被重复加载时重复初始化
 
   // ===== 常量 =====
-  const PIN_KEY = 'sunny_parent_pin';
   const SETTINGS_KEY = 'sunny_parent_settings';
   const USAGE_KEY = 'sunny_parent_usage';
   const STREAK_KEY = 'sunny_parent_streak';
 
-  const PIN_MIN = 4;
-  const PIN_MAX = 6;
-  const MAX_FAILS = 5;
-  const LOCK_MS = 60000;
+  // P-11：PIN 的存储 / 校验 / 锁定统一由 parent-gate.js 提供。
+  const Gate = window.SunnyParentGate;
+  const PIN_MIN = Gate ? Gate.PIN_MIN : 4;
+  const PIN_MAX = Gate ? Gate.PIN_MAX : 6;
   const TICK_MS = 30000;
   const REST_SECONDS = 60;
   const HOLD_MS = 3000;
@@ -167,106 +166,29 @@
     return keys;
   }
 
-  // ===== PIN 哈希（djb2 + 随机盐，不存明文） =====
-  function djb2(str) {
-    let h = 5381;
-    for (let i = 0; i < str.length; i += 1) {
-      h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
-    }
-    return h >>> 0;
-  }
-
-  function hashPin(pin, salt) {
-    let h = djb2(`sunny|${salt}|${pin}`);
-    for (let i = 0; i < 200; i += 1) {
-      h = djb2(`${h.toString(16)}|${salt}|${pin}|${i}`);
-    }
-    const tail = djb2(`${salt}|${pin}|${h}`);
-    return h.toString(16).padStart(8, '0') + tail.toString(16).padStart(8, '0');
-  }
-
-  function makeSalt() {
-    const parts = [];
-    try {
-      if (window.crypto && window.crypto.getRandomValues) {
-        const buf = new Uint32Array(3);
-        window.crypto.getRandomValues(buf);
-        for (let i = 0; i < buf.length; i += 1) parts.push(buf[i].toString(36));
-      }
-    } catch (_) {}
-    parts.push(Date.now().toString(36), Math.random().toString(36).slice(2, 10));
-    return parts.join('');
-  }
-
+  // ===== PIN（统一组件 parent-gate.js，这里只保留调用别名） =====
   function loadPinRecord() {
-    const rec = readJson(PIN_KEY, null);
-    if (!rec || typeof rec !== 'object' || !rec.hash || !rec.salt) return null;
-    return {
-      v: 1,
-      salt: String(rec.salt),
-      hash: String(rec.hash),
-      len: clampInt(rec.len, PIN_MIN, PIN_MAX, 4),
-      failCount: Math.max(0, Number(rec.failCount) || 0),
-      lockUntil: Math.max(0, Number(rec.lockUntil) || 0),
-      updatedAt: rec.updatedAt || ''
-    };
+    return Gate ? Gate.getRecord() : null;
   }
 
   function savePinRecord(rec) {
-    rec.updatedAt = new Date().toISOString();
-    writeJson(PIN_KEY, rec);
+    if (Gate) Gate.saveRecord(rec);
   }
 
   function hasPin() {
-    return !!loadPinRecord();
+    return Gate ? Gate.hasPin() : false;
   }
 
   function setPin(pin) {
-    const salt = makeSalt();
-    savePinRecord({
-      v: 1,
-      salt,
-      hash: hashPin(pin, salt),
-      len: pin.length,
-      failCount: 0,
-      lockUntil: 0
-    });
+    if (Gate) Gate.setPin(pin);
   }
 
   function clearPin() {
-    removeLocal(PIN_KEY);
+    if (Gate) Gate.clearPin();
   }
 
   function verifyPin(pin) {
-    const rec = loadPinRecord();
-    if (!rec) return { ok: false, noPin: true };
-    const now = Date.now();
-    if (rec.lockUntil > now) {
-      return { ok: false, locked: true, remainingMs: rec.lockUntil - now };
-    }
-    if (rec.lockUntil && rec.lockUntil <= now) {
-      rec.failCount = 0;
-      rec.lockUntil = 0;
-    }
-    if (hashPin(pin, rec.salt) === rec.hash) {
-      rec.failCount = 0;
-      rec.lockUntil = 0;
-      savePinRecord(rec);
-      return { ok: true };
-    }
-    rec.failCount += 1;
-    let locked = false;
-    if (rec.failCount >= MAX_FAILS) {
-      rec.lockUntil = now + LOCK_MS;
-      locked = true;
-    }
-    savePinRecord(rec);
-    return {
-      ok: false,
-      locked,
-      remainingMs: locked ? LOCK_MS : 0,
-      attemptsLeft: Math.max(0, MAX_FAILS - rec.failCount)
-    };
+    return Gate ? Gate.verifyPin(pin) : { ok: false, noPin: true };
   }
 
   // ===== 家长设置 =====
@@ -587,8 +509,7 @@
 
   // ===== PIN 视图 =====
   function pinLocked() {
-    const rec = loadPinRecord();
-    return !!(rec && rec.lockUntil > Date.now());
+    return Gate ? Gate.isLocked() : false;
   }
 
   function renderPinView() {
@@ -766,6 +687,7 @@
       pinState.pendingPin = '';
       pinState.message = '';
       beep('ok');
+      if (Gate) Gate.markUnlocked();
       parentReadOnly = false;
       onParentAuthSuccess();
       renderPanelView('✅ 家长 PIN 已设置');
@@ -779,6 +701,7 @@
       pinState.message = '';
       pinState.tone = '';
       beep('ok');
+      if (Gate) Gate.markUnlocked();
       onParentAuthSuccess();
       renderPanelView();
       return;
@@ -1263,7 +1186,19 @@
       pinState.entry = '';
       renderPinView();
     } else if (action === 'reset-start') {
-      renderResetZone(true);
+      // P-11：重置与家长中心共用同一个家长门组件。
+      const openReset = () => renderResetZone(true);
+      if (Gate && typeof Gate.request === 'function') {
+        Gate.request({
+          title: '重置学习进度',
+          subtitle: '请输入家长 PIN，确认后还需要按住 3 秒',
+          danger: true
+        }).then((ok) => {
+          if (ok && isParentOpen()) openReset();
+        });
+      } else {
+        openReset();
+      }
     } else if (action === 'reset-cancel') {
       renderResetZone(false);
     } else if (action === 'lock') {
@@ -1410,6 +1345,8 @@
     parentReadOnly = false;
     dom.root.hidden = true;
     updateScrollLock();
+    // P-11：关闭家长中心即结束本次会话解锁，下次敏感操作重新验证。
+    if (Gate) Gate.lockSession();
     if (restActive) {
       const info = getLimitInfo();
       if (!info.enabled || info.usedSec < info.limitSec) hideRest();

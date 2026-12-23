@@ -443,6 +443,7 @@
     return `
       <div id="listen2Play" class="listen2-play">
         <div class="listen2-topbar">
+          <button id="listen2BackBtn" class="listen2-back-btn" type="button" aria-label="返回今日计划">📅 今日计划</button>
           <span id="listen2Progress" class="listen2-pill">第 1 / 5 题</span>
           <span id="listen2Dots" class="listen2-dots" aria-hidden="true"></span>
           <span id="listen2Stars" class="listen2-stars">⭐ 0</span>
@@ -485,6 +486,12 @@
   }
 
   function bindInlineEvents() {
+    const backBtn = document.getElementById('listen2BackBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        if (typeof window.switchTab === 'function') window.switchTab('plan');
+      });
+    }
     els.speakBtn.addEventListener('click', () => {
       if (!round || round.finished) return;
       const q = round.questions[round.index];

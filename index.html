@@ -169,7 +169,7 @@
     </button>
     <button class="tab-btn" data-tab="stickers" type="button">
       <span class="tab-emoji">🎁</span>
-      <span>贴纸收集屋</span>
+      <span id="stickersTabLabel">贴纸收集屋</span>
     </button>
   </nav>
 
@@ -200,7 +200,7 @@
         <!-- AGE-TIER-B0 END -->
         <div class="panel-header">
           <div>
-            <h2 id="plan-heading">今日 3 个小任务，轻松学英语 🌟</h2>
+            <h2 id="plan-heading">今日小任务，轻松学英语 🌟</h2>
             <p id="planDateLabel" class="panel-sub"></p>
           </div>
         </div>
@@ -508,6 +508,13 @@
       <!-- IDENTITY START -->
       <div id="identityHomeMount" class="identity-home-mount"></div>
       <!-- IDENTITY END -->
+      <!-- P08-COLLECTION START -->
+      <!-- seed 档：「贴纸屋」和「我的小世界」合并成一个「收藏」入口，进来再分流。 -->
+      <div id="collectionSwitcher" class="collection-switcher hidden" role="group" aria-label="收藏分类">
+        <button type="button" class="collection-chip active" data-collection="sticker">🎁 贴纸屋</button>
+        <button type="button" class="collection-chip" data-collection="world">🌍 我的小世界</button>
+      </div>
+      <!-- P08-COLLECTION END -->
       <div class="sticker-house">
         <div class="sticker-header">
           <div>
@@ -644,6 +651,7 @@
             <button id="copySyncCodeBtn" class="mini-btn" type="button">复制</button>
           </div>
           <div id="syncTimeText" class="sync-time-text"></div>
+          <div id="syncExpiryText" class="sync-time-text"></div>
           <div class="sync-action-row">
             <button id="syncNowBtn" class="action-btn secondary small" type="button">☁️ 立即上传</button>
             <button id="syncPullBtn" class="action-btn ghost small" type="button">⬇️ 从云端拉取</button>
@@ -726,6 +734,9 @@
   <script src="srs.js?v=1"></script>
   <!-- PHASE2-SRS END -->
   <!-- PHASE2-PARENT START -->
+  <!-- P11-PARENTGATE START -->
+  <script src="parent-gate.js?v=1"></script>
+  <!-- P11-PARENTGATE END -->
   <!-- B2-PARENTCOACH START -->
   <script src="coach-tips.js?v=1"></script>
   <!-- B2-PARENTCOACH END -->

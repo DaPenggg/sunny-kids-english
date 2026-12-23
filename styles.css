@@ -39,7 +39,8 @@ html, body {
   font-family: "Fredoka", "Nunito", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   background: linear-gradient(180deg, #dff5ff 0%, #fff9ec 38%, #fff3d6 100%);
   color: var(--ink);
-  overflow-x: hidden;
+  /* UI-FIX：clip 横向裁切但不建立滚动容器（hidden 会让 body 变成滚动容器，破坏 sticky）。 */
+  overflow-x: clip;
 }
 
 .bg-clouds {
@@ -158,6 +159,8 @@ html, body {
 .tab-btn {
   flex: 1 1 0;
   min-width: 112px;
+  /* TOUCH-FIX：触控目标 ≥ 44×44。 */
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1443,6 +1446,9 @@ body.hide-zh .zh-hint {
   color: #475569;
   font-weight: 800;
   font-size: 0.9rem;
+  /* TOUCH-FIX：触控目标 ≥ 44×44（ iPad 上原来约 35px 高）。 */
+  min-height: 44px;
+  min-width: 44px;
   padding: 8px 14px;
   border-radius: 999px;
   cursor: pointer;
@@ -1786,6 +1792,47 @@ body.hide-zh .zh-hint {
   border: 2px solid #fde68a;
   box-shadow: 0 6px 0 rgba(234, 179, 8, 0.14);
 }
+
+/* P08-COLLECTION START
+   seed 档的「收藏」入口：贴纸屋 / 我的小世界 在同一个入口内分流。 */
+.collection-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.collection-switcher.hidden {
+  display: none;
+}
+
+.collection-chip {
+  border: 2px solid #fde68a;
+  background: #fffdf7;
+  color: #92600e;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.collection-chip.active {
+  background: linear-gradient(135deg, #ffe9a8, #ffd166);
+  border-color: #f5c542;
+  color: #7a4b1f;
+  box-shadow: 0 3px 0 rgba(234, 179, 8, 0.25);
+}
+
+#tab-stickers.collection-seed[data-collection="sticker"] #stickerWorld {
+  display: none;
+}
+
+#tab-stickers.collection-seed[data-collection="world"] .sticker-house > :not(#stickerWorld) {
+  display: none;
+}
+/* P08-COLLECTION END */
 
 .sticker-stats {
   display: flex;
@@ -2650,6 +2697,11 @@ body.hide-zh .zh-hint {
   font-size: 0.78rem;
   color: #64748b;
   margin-bottom: 8px;
+}
+
+.sync-time-text.warn {
+  color: #b45309;
+  font-weight: 700;
 }
 
 .sync-join-row {

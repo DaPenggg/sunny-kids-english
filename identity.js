@@ -505,32 +505,25 @@
 
   function renderLevelUp(snap) {
     if (!snap.seenLevel || snap.levelNumber <= snap.seenLevel) return '';
-    return `<div class="identity-levelup" role="status">🎉 升级啦！你现在是 ${snap.level.emoji} ${esc(snap.level.zh)} Lv.${snap.levelNumber} · Level up!</div>`;
+    // P-09：升级提示只给鼓励，不显示 Lv 数字 / 等级名称（这些只在家长中心成长页）。
+    return '<div class="identity-levelup" role="status">🎉 升级啦！新的徽章到手啦 · Level up!</div>';
   }
 
   function renderHome(snap) {
     const mount = document.getElementById('identityHomeMount');
     if (!mount) return;
     const pending = getMilestones(snap).filter((m) => m.reached && !m.earned).length;
-    const hint = snap.maxed
-      ? '已是最高等级，超级棒！ · Max level!'
-      : `再得 <strong>${snap.xpToNext}</strong> XP 就升级！ · ${snap.xpToNext} XP to Lv.${snap.nextLevel.level}`;
     mount.innerHTML = `
       <section class="identity-card" aria-label="我的成长 My growth">
         <div class="identity-card-main">
           <div class="identity-badge" aria-hidden="true">${snap.level.emoji}</div>
           <div class="identity-card-info">
-            <div class="identity-card-title">
-              <strong>Lv.${snap.levelNumber} ${esc(snap.level.zh)}</strong>
-              <span>${esc(snap.level.en)}</span>
-            </div>
             <div class="identity-xp-row">
-              <div class="identity-xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${snap.progress}" aria-label="升级进度">
+              <div class="identity-xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${snap.progress}" aria-label="成长进度">
                 <span style="width:${snap.progress}%"></span>
               </div>
-              <span class="identity-xp-num">${snap.xp} XP</span>
             </div>
-            <p class="identity-xp-hint">${hint}</p>
+            <p class="identity-xp-hint">继续玩，收集更多印章和贴纸吧！</p>
           </div>
         </div>
         <div class="identity-card-actions">
@@ -636,10 +629,10 @@
     if (countEl) countEl.textContent = `${snap.stampCount} / ${snap.stampTotal}`;
     const levelEl = el.querySelector('[data-identity-passport-level]');
     if (levelEl) {
+      // P-09：护照里也只留徽章 + 进度条，不显示 Lv 数字 / 等级名称 / XP。
       levelEl.innerHTML = `
         <span class="identity-passport-badge" aria-hidden="true">${snap.level.emoji}</span>
-        <span class="identity-passport-leveltext">Lv.${snap.levelNumber} ${esc(snap.level.zh)} · ${esc(snap.level.en)}</span>
-        <span class="identity-passport-xp">${snap.xp} XP</span>
+        <span class="identity-passport-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${snap.progress}" aria-label="成长进度"><span style="width:${snap.progress}%"></span></span>
       `;
     }
 
