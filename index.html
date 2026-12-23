@@ -82,13 +82,6 @@
     </div>
 
     <div class="controls">
-      <!-- AGE-SWITCH-TOPBAR START -->
-      <div class="age-toggle" role="group" aria-label="年龄难度切换">
-        <button class="age-btn" data-age="seed" type="button"><span class="age-emoji" aria-hidden="true">🧸</span><span class="age-label">3–4岁亲子</span></button>
-        <button class="age-btn active" data-age="starter" type="button"><span class="age-emoji" aria-hidden="true">🌱</span><span class="age-label">4–5岁启蒙</span></button>
-        <button class="age-btn" data-age="explorer" type="button"><span class="age-emoji" aria-hidden="true">🚀</span><span class="age-label">5–6岁进阶</span></button>
-      </div>
-      <!-- AGE-SWITCH-TOPBAR END -->
       <button id="profileBtn" class="pill-btn profile-pill" type="button" title="切换宝宝档案 / 家庭同步码">
         <span id="profileAvatar">🌞</span>
         <span id="profileName">小太阳宝贝</span>
@@ -121,6 +114,16 @@
         </span>
       </button>
       <!-- IDENTITY END -->
+      <!-- AGE-SWITCH-TOPBAR START -->
+      <div class="age-switch-wrap">
+        <div class="age-toggle" role="group" aria-label="年龄难度切换（家长长按 2 秒解锁）" title="家长：长按 2 秒后可切换年龄档">
+          <button class="age-btn" data-age="seed" type="button"><span class="age-emoji" aria-hidden="true">🧸</span><span class="age-label">3–4岁亲子</span></button>
+          <button class="age-btn active" data-age="starter" type="button"><span class="age-emoji" aria-hidden="true">🌱</span><span class="age-label">4–5岁启蒙</span></button>
+          <button class="age-btn" data-age="explorer" type="button"><span class="age-emoji" aria-hidden="true">🚀</span><span class="age-label">5–6岁进阶</span></button>
+        </div>
+        <span id="ageGateHint" class="age-gate-hint" role="status" aria-live="polite"></span>
+      </div>
+      <!-- AGE-SWITCH-TOPBAR END -->
     </div>
   </header>
 

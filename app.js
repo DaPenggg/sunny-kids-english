@@ -3569,10 +3569,41 @@ function recordDailyQuiz(type, amount = 1) {
 }
 
 function initPlan() {
+  /* AGE-GATE START */
+  // 年龄档属于宝宝档案设置，不是孩子能随手点的开关：家长需长按 2 秒解锁。
+  let ageUnlockUntil = 0;
+  const ageHint = document.getElementById('ageGateHint');
+  function showAgeHint(text) {
+    if (!ageHint) return;
+    ageHint.textContent = text;
+    ageHint.classList.add('show');
+    clearTimeout(showAgeHint._timer);
+    showAgeHint._timer = setTimeout(() => ageHint.classList.remove('show'), 2600);
+  }
+  /* AGE-GATE END */
   document.querySelectorAll('.age-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.age === getAgeTierKey());
+    /* AGE-GATE START */
+    let pressTimer = null;
+    const startPress = () => {
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        ageUnlockUntil = Date.now() + 10000;
+        showAgeHint('家长已解锁，10 秒内可选择');
+      }, 2000);
+    };
+    const cancelPress = () => clearTimeout(pressTimer);
+    btn.addEventListener('pointerdown', startPress);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, cancelPress));
+    /* AGE-GATE END */
     btn.addEventListener('click', () => {
       /* AGE-TIER-B0 START */
+      /* AGE-GATE START */
+      if (Date.now() > ageUnlockUntil) {
+        showAgeHint('请家长长按 2 秒再切换');
+        return;
+      }
+      /* AGE-GATE END */
       sfxPop();
       setAgeTier(btn.dataset.age);
       /* AGE-TIER-B0 END */

@@ -1442,19 +1442,40 @@ body.hide-zh .zh-hint {
 /* AGE-TIER-B0 END */
 
 /* AGE-SWITCH-TOPBAR START */
+.age-switch-wrap {
+  position: relative;
+  display: inline-flex;
+}
 .topbar .age-toggle {
-  order: -1;
+  opacity: 0.75;
+}
+.topbar .age-toggle:hover {
+  opacity: 1;
+}
+.age-gate-hint {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  white-space: nowrap;
+  background: rgba(23, 32, 48, 0.92);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 5;
+}
+.age-gate-hint.show {
+  opacity: 1;
+  transform: translateY(0);
 }
 @media (max-width: 640px) {
-  .topbar .age-toggle {
-    flex-wrap: nowrap;
-  }
-  .topbar .age-label {
+  .topbar .age-switch-wrap {
     display: none;
-  }
-  .topbar .age-btn {
-    padding: 7px 10px;
-    font-size: 1rem;
   }
 }
 /* AGE-SWITCH-TOPBAR END */
