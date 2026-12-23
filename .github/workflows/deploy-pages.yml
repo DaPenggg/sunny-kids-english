@@ -29,8 +29,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Prepare static web files
-        run: node scripts/copy-web.mjs && touch www/.nojekyll
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build && touch dist/.nojekyll
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -38,7 +41,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./www
+          path: ./dist
 
       - name: Deploy to GitHub Pages
         id: deployment

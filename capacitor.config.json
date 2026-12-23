@@ -1,7 +1,7 @@
 {
   "appId": "com.sunnykids.english",
   "appName": "Sunny Kids",
-  "webDir": "www",
+  "webDir": "dist",
   "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https"

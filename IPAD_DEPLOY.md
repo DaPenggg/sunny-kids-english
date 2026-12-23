@@ -22,7 +22,7 @@
 
 ## 方式二：Cloudflare Pages（更省事，不用敲 git 命令）
 1. 打开 [Cloudflare Pages](https://dash.cloudflare.com/) → **Workers & Pages → Create → Upload assets**。
-2. 直接把 `/root/kids-english/www` 文件夹里的文件（共 7 个：`index.html`、`styles.css`、`app.js`、`manifest.json`、`sw.js`、`icon-192.png`、`icon-512.png`）拖进去上传即可！
+2. 直接把 `dist/` 文件夹（先运行 `npm run build` 生成）拖进去上传即可！
 3. 上传完立刻得到 `https://xxx.pages.dev` 免费 HTTPS 网址。
 
 ## 在 iPad 上安装为桌面 App
@@ -32,4 +32,4 @@
 
 ## 以后改完网页怎么同步？
 - 用方式一：`git add . && git commit -m "update" && git push`，约 1 分钟自动更新！
-- 用方式二：运行 `npm run prepare:web`，重新上传 `www/` 文件夹即可。
+- 用方式二：运行 `npm run build`，重新上传 `dist/` 文件夹即可。
