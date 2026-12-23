@@ -4644,3 +4644,7 @@ window.addEventListener('DOMContentLoaded', init);
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => getEnglishVoice();
 }
+
+/* PHASE2-EYECARE START */
+if (window.SunnyEyeCare) window.SunnyEyeCare.init();
+/* PHASE2-EYECARE END */
