@@ -836,7 +836,9 @@ function safeJsonParse(raw, fallback) {
 }
 
 const state = {
-  showZh: true,
+  /* ZH-DEFAULT START */
+  showZh: false,
+  /* ZH-DEFAULT END */
   slowSpeech: true,
   stars: Number(localStorage.getItem('sunny_kids_stars') || 0),
   ageLevel: localStorage.getItem('sunny_kids_age_level') || 'starter',
@@ -1450,6 +1452,15 @@ function init() {
   /* AGE-TIER-B0 END */
   ensureTodayDaily();
   document.getElementById('starCount').textContent = state.stars;
+
+  /* ZH-DEFAULT START */
+  // 3–6 岁默认只显示英文，家长可点「中文提示」打开。
+  document.body.classList.toggle('hide-zh', !state.showZh);
+  const zhToggleBtn = document.getElementById('toggleZhBtn');
+  if (zhToggleBtn) zhToggleBtn.classList.toggle('active', state.showZh);
+  const zhStateEl = document.getElementById('zhState');
+  if (zhStateEl) zhStateEl.textContent = state.showZh ? '开' : '关';
+  /* ZH-DEFAULT END */
 
   // Top controls
   document.getElementById('toggleZhBtn').addEventListener('click', (e) => {
