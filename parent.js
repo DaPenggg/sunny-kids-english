@@ -281,7 +281,8 @@
       dailyLimitSet: raw.dailyLimitByUser === true || (hasLimit && Number(raw.dailyLimitMin) > 0),
       /* AGE-TIER-B0 END */
       slowSpeech: raw.slowSpeech !== false,
-      showZh: raw.showZh !== false,
+      // 主人已决定 3–6 岁内容默认只显示英文；只有家长明确设置过才保留中文显示。
+      showZh: raw.showZhByUser === true && raw.showZh === true,
       extraByDate,
       updatedAt: raw.updatedAt || ''
     };
@@ -299,6 +300,7 @@
       updatedAt: next.updatedAt
     };
     if (next.dailyLimitSet) stored.dailyLimitByUser = true;
+    if (patch && Object.prototype.hasOwnProperty.call(patch, 'showZh')) stored.showZhByUser = true;
     writeJson(SETTINGS_KEY, stored);
     return next;
     /* AGE-TIER-B0 END */
