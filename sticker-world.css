@@ -317,7 +317,7 @@
   border: 1px solid #ffd166;
   background: #fff3c4;
   color: #8a5a00;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 800;
   animation: sw-bounce 1.6s ease-in-out infinite;
 }
@@ -406,7 +406,7 @@
 
 .sw-ghost {
   position: fixed;
-  z-index: 9999;
+  z-index: var(--z-sheet, 100);
   transform: translate(-50%, -50%) rotate(-6deg);
   font-size: 2.4rem;
   line-height: 1;
@@ -419,7 +419,7 @@
   position: fixed;
   left: 50%;
   bottom: 24px;
-  z-index: 9999;
+  z-index: var(--z-sheet, 100);
   max-width: 86vw;
   padding: 10px 18px;
   border-radius: 999px;
@@ -499,3 +499,42 @@
     transition: none;
   }
 }
+
+/* UI-POLISH START */
+/* ===== iPad 竖屏 / 横屏：更大的画布与抽屉 ===== */
+@media (min-width: 768px) {
+  .sticker-world {
+    padding: 20px;
+  }
+
+  .sw-stage {
+    max-height: 460px;
+  }
+
+  .sw-drawer-item {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sticker-world {
+    padding: 22px;
+    border-radius: 28px;
+  }
+
+  .sw-stage {
+    aspect-ratio: 16 / 9;
+    max-height: 520px;
+  }
+
+  .sw-toolbar {
+    gap: 10px;
+  }
+
+  .sw-drawer {
+    gap: 10px;
+    min-height: 66px;
+  }
+}
+/* UI-POLISH END */

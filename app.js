@@ -1339,6 +1339,7 @@ async function speak(text, onEnd, options = {}) {
 
   if (buttonEl) {
     if (!buttonEl.dataset.origLabel) buttonEl.dataset.origLabel = buttonEl.textContent;
+    buttonEl.classList.remove('speak-failed');
     buttonEl.classList.add('speaking');
     buttonEl.textContent = '🔊 朗读中...';
   }
@@ -1379,6 +1380,18 @@ async function speak(text, onEnd, options = {}) {
         ? 'book-detect-box mid'
         : 'quiz-feedback try';
     }
+    /* UI-POLISH START：播放失败时按钮轻晃 + 静音图标，避免完全静默。 */
+    if (!played && buttonEl) {
+      buttonEl.classList.add('speak-failed');
+      buttonEl.textContent = '🔇 再试一次';
+      setTimeout(() => {
+        buttonEl.classList.remove('speak-failed');
+        if (buttonEl.dataset.origLabel && !buttonEl.classList.contains('speaking')) {
+          buttonEl.textContent = buttonEl.dataset.origLabel;
+        }
+      }, 1600);
+    }
+    /* UI-POLISH END */
     if (onEnd) onEnd();
   }
   return played;

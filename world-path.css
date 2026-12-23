@@ -26,7 +26,7 @@
   font-size: 2rem;
   opacity: 0.45;
   pointer-events: none;
-  animation: wp-drift 11s ease-in-out infinite;
+  /* UI-POLISH：装饰云保持静态，首页只保留少量柔和动画。 */
 }
 
 .wp-head {
@@ -56,7 +56,6 @@
 
 .wp-title-globe {
   font-size: 1.5rem;
-  animation: wp-globe-pop 4.2s ease-in-out infinite;
 }
 
 .wp-title-en {
@@ -64,7 +63,7 @@
   border-radius: 999px;
   background: #fff3d1;
   color: #8a6d3b;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
@@ -96,20 +95,21 @@
   box-shadow: 0 3px 0 #e3a81e;
 }
 
+/* 顶部辅助入口：保持轻量，不和「继续」抢主按钮。 */
 .wp-today-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: none;
-  border-radius: 16px;
-  padding: 10px 16px;
-  background: linear-gradient(135deg, #ff9f43, #ff7a59);
-  color: #fff;
+  border: 2px solid #ffe3b3;
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #8a6d3b;
   font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 900;
+  font-size: 0.85rem;
+  font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 0 #d95f3b;
+  box-shadow: 0 3px 0 rgba(201, 148, 52, 0.18);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
@@ -118,14 +118,14 @@
 }
 
 .wp-today-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #d95f3b;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(201, 148, 52, 0.18);
 }
 
 .wp-today-en {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  opacity: 0.85;
+  opacity: 0.8;
 }
 
 /* 最大的「继续」按钮：优先今日计划未完成任务，其次当前岛。 */
@@ -206,7 +206,6 @@
 .wp-continue-arrow {
   flex: none;
   font-size: 1.3rem;
-  animation: wp-arrow-nudge 1.6s ease-in-out infinite;
 }
 
 .wp-track-wrap {
@@ -321,6 +320,7 @@
 }
 
 .wp-island-icon {
+  position: relative;
   flex: none;
   display: grid;
   place-items: center;
@@ -331,6 +331,26 @@
   line-height: 1;
   background: radial-gradient(circle at 35% 30%, #ffffff, var(--wp-tint, #ffe8cc) 72%);
   box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.06), 0 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* UI-POLISH：用进度环代替重复文字，岛屿卡片只专注进度和星星。 */
+.wp-island-icon::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(var(--wp-ring, #48c78e) calc(var(--wp-progress, 0) * 1%), rgba(47, 62, 87, 0.1) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  pointer-events: none;
+}
+
+.wp-island--current .wp-island-icon::before {
+  --wp-ring: #ffb703;
+}
+
+.wp-island--locked .wp-island-icon::before {
+  --wp-ring: #c3ccd8;
 }
 
 .wp-island-text {
@@ -349,7 +369,7 @@
 }
 
 .wp-island-en {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--wp-ink-soft);
@@ -386,7 +406,7 @@
 
 .wp-island-meter-text {
   flex: none;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: var(--wp-ink-soft);
   font-variant-numeric: tabular-nums;
@@ -410,7 +430,7 @@
   border-radius: 999px;
   background: #fff1c9;
   color: #8a5a00;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -464,7 +484,8 @@
   border-radius: 50%;
   background: radial-gradient(circle at 34% 30%, #fff7c2, #ffd166 58%, #ffb703 100%);
   box-shadow: 0 0 0 8px rgba(255, 209, 102, 0.22), 0 8px 16px rgba(255, 150, 0, 0.28);
-  animation: wp-sun-bob 2.8s ease-in-out infinite;
+  /* UI-POLISH：与全局 .sunny-char 的面部呼吸统一节奏（6.5s）。 */
+  animation: wp-sun-bob 6.5s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -475,7 +496,7 @@
   z-index: -1;
   border-radius: 50%;
   background: repeating-conic-gradient(from 0deg, rgba(255, 183, 3, 0.85) 0deg 7deg, transparent 7deg 45deg);
-  animation: wp-sun-rays 26s linear infinite;
+  /* UI-POLISH：光芒静态，只保留与 .sunny-char 同节奏（6.5s）的轻柔浮动。 */
 }
 
 .wp-row--right .wp-sun {
@@ -489,14 +510,13 @@
   transform: translateY(1px);
 }
 
-/* 路径装饰 */
+/* 路径装饰（静态，避免首页同时运行过多循环动画） */
 .wp-deco {
   position: absolute;
   z-index: 0;
   font-size: 1.5rem;
   opacity: 0.65;
   pointer-events: none;
-  animation: wp-drift 8s ease-in-out infinite;
 }
 
 .wp-deco--left {
@@ -554,7 +574,7 @@
 }
 
 .wp-finish-text small {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: var(--wp-ink-soft);
 }
@@ -575,11 +595,45 @@
   transform: none;
 }
 
+/* UI-POLISH：空状态 = 小太阳 + 一句话 + 一个可点击的大按钮。 */
 .wp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   padding: 30px 16px;
   text-align: center;
   font-weight: 800;
   color: var(--wp-ink-soft);
+}
+
+.wp-empty-sun {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.wp-empty-text {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.wp-empty-btn {
+  min-height: 48px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffb703, #ff8a00);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #d95f00;
+}
+
+.wp-empty-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #d95f00;
 }
 
 /* 点「今日计划」时，短暂高亮原来的计划区域。 */
@@ -597,31 +651,11 @@
   50% { transform: translateY(-5px) scale(1.04); }
 }
 
-@keyframes wp-sun-rays {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes wp-globe-pop {
-  0%, 100% { transform: rotate(0deg); }
-  45% { transform: rotate(-8deg); }
-  55% { transform: rotate(8deg); }
-}
-
-@keyframes wp-drift {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(6px, -5px); }
-}
-
 @keyframes wp-nudge {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-5px); }
   50% { transform: translateX(5px); }
   75% { transform: translateX(-3px); }
-}
-
-@keyframes wp-arrow-nudge {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(4px); }
 }
 
 @keyframes wp-plan-flash {
@@ -666,11 +700,11 @@
   }
 
   .wp-continue-next {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   .wp-island-meter-text {
-    font-size: 0.58rem;
+    font-size: 0.75rem;
   }
 
   .wp-title {
@@ -679,7 +713,7 @@
   }
 
   .wp-title-en {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
 
   .wp-track {
@@ -717,7 +751,7 @@
 
   .wp-island-badge {
     padding: 4px 7px;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
 
   .wp-sun {
@@ -734,6 +768,134 @@
     font-size: 1.2rem;
   }
 }
+
+/* UI-POLISH START */
+/* ===== iPad 竖屏（768+）与横屏（1024+）：路径更舒展 ===== */
+@media (min-width: 768px) {
+  .world-path {
+    padding: 20px 22px;
+    border-radius: 30px;
+  }
+
+  .wp-title {
+    font-size: 1.42rem;
+  }
+
+  .wp-progress {
+    font-size: 1rem;
+  }
+
+  .wp-continue-btn {
+    padding: 16px 20px;
+  }
+
+  .wp-continue-main {
+    font-size: 1.3rem;
+  }
+
+  .wp-track {
+    max-height: min(64vh, 620px);
+    padding: 16px 16px 24px;
+  }
+
+  .wp-row {
+    min-height: 142px;
+  }
+
+  .wp-island-wrap {
+    width: min(64%, 330px);
+  }
+
+  .wp-island {
+    gap: 14px;
+    padding: 14px 18px;
+  }
+
+  .wp-island-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 2.1rem;
+  }
+
+  .wp-island-name {
+    font-size: 1.12rem;
+  }
+
+  .wp-sun {
+    width: 64px;
+    height: 64px;
+    top: -28px;
+  }
+
+  .wp-sun-face {
+    font-size: 1.8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .world-path {
+    padding: 24px 28px;
+    margin-bottom: 22px;
+  }
+
+  .wp-head {
+    margin-bottom: 16px;
+  }
+
+  .wp-track {
+    max-height: min(58vh, 660px);
+    padding: 18px 22px 28px;
+  }
+
+  .wp-row {
+    min-height: 156px;
+  }
+
+  .wp-island-wrap {
+    width: min(56%, 360px);
+  }
+
+  .wp-row--left .wp-island-wrap {
+    transform: translateX(-24%);
+  }
+
+  .wp-row--right .wp-island-wrap {
+    transform: translateX(24%);
+  }
+
+  .wp-island {
+    padding: 16px 20px;
+    border-radius: 26px;
+  }
+
+  .wp-island-icon {
+    width: 66px;
+    height: 66px;
+    font-size: 2.3rem;
+  }
+
+  .wp-island-name {
+    font-size: 1.18rem;
+  }
+
+  .wp-continue-main {
+    font-size: 1.4rem;
+  }
+
+  .wp-continue-next {
+    font-size: 0.85rem;
+  }
+
+  .wp-sun {
+    width: 70px;
+    height: 70px;
+  }
+
+  .wp-sun-face {
+    font-size: 2rem;
+  }
+}
+/* UI-POLISH END */
 
 @media (prefers-reduced-motion: reduce) {
   .world-path *,

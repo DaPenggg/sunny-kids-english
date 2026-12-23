@@ -119,7 +119,7 @@
 
 .su-theme-progress {
   margin-top: 2px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: var(--muted, #6b7280);
   background: rgba(255, 255, 255, 0.85);
@@ -135,7 +135,7 @@ body.su-open {
 .su-overlay {
   position: fixed;
   inset: 0;
-  z-index: 55;
+  z-index: var(--z-sheet, 100);
   display: flex;
   align-items: stretch;
   justify-content: center;
@@ -187,15 +187,15 @@ body.su-open {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  padding-right: 44px;
+  padding-right: 52px;
 }
 
 .su-close {
   position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 40px;
-  height: 40px;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
   border: none;
   border-radius: 50%;
   background: #fff;
@@ -255,7 +255,7 @@ body.su-open {
   display: inline-block;
   padding: 2px 10px;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -561,7 +561,7 @@ body.su-open {
 
 .su-book-meta {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: var(--muted, #6b7280);
 }
@@ -795,7 +795,7 @@ body.su-open {
   }
 
   .su-head {
-    padding-right: 40px;
+    padding-right: 52px;
   }
 
   .su-head-title {
@@ -823,6 +823,50 @@ body.su-open {
     width: 100%;
   }
 }
+
+/* UI-POLISH START */
+/* ===== iPad 竖屏 / 横屏：宽屏双列，减少滚动 ===== */
+@media (min-width: 768px) {
+  .su-overlay {
+    padding: 24px;
+  }
+
+  .su-sheet {
+    max-height: calc(100vh - 48px);
+  }
+
+  .su-sheet-inner {
+    padding: 24px 26px 34px;
+  }
+
+  .su-word-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .su-sheet {
+    max-width: 1040px;
+  }
+
+  .su-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .su-step {
+    padding: 16px 18px;
+  }
+
+  .su-word-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .su-celebrate {
+    padding: 28px 22px;
+  }
+}
+/* UI-POLISH END */
 
 @media (prefers-reduced-motion: reduce) {
   .su-sheet,
