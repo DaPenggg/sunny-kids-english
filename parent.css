@@ -849,3 +849,109 @@ body.sp-no-scroll {
     animation-duration: 0.2s;
   }
 }
+
+/* B2-PARENTCOACH START */
+/* ===== 家长共读小贴士（数据：coach-tips.js） ===== */
+.sp-coach {
+  background: linear-gradient(180deg, #fffdf6, #fff4e8);
+  border-color: #f7dfae;
+}
+
+.sp-coach-intro {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 2px dashed #f3d9a4;
+}
+
+.sp-coach-intro strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #b45309;
+}
+
+.sp-coach-intro p {
+  margin: 4px 0 2px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.sp-coach-intro small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.sp-coach-group {
+  margin-top: 12px;
+}
+
+.sp-coach-group h4 {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.sp-coach-card {
+  margin-bottom: 9px;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #f3e6c9;
+  box-shadow: 0 4px 10px rgba(43, 52, 69, 0.05);
+}
+
+.sp-coach-card:last-child {
+  margin-bottom: 0;
+}
+
+.sp-coach-card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.sp-coach-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.sp-coach-card-head strong {
+  font-size: 0.88rem;
+  color: #2b3445;
+}
+
+.sp-coach-meta {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.sp-coach-zh {
+  margin: 0 0 3px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #475569;
+}
+
+.sp-coach-en {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #94a3b8;
+  font-style: italic;
+}
+/* B2-PARENTCOACH END */

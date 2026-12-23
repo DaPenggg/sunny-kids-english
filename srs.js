@@ -17,6 +17,47 @@
   const SESSION_CAP = 8;
   const PRAISE = ['Great job!', 'Awesome!', 'Super star!', 'Well done!', 'You did it!'];
 
+  /* B2-SRSAGE START */
+  // ===== SRS 分龄策略（M8） =====
+  // seed:     3–4 岁不排队列、不显示复习入口与到期徽章（上限 0）。
+  // starter:  4–5 岁每日最多 8 条，卡片只给 2 个选项。
+  // explorer: 5–6 岁每日最多 15 条，卡片可给 4 个选项，间隔略微拉长。
+  const AGE_TIERS = {
+    seed:     { dailyCap: 0,  intervalScale: 0,   maxOptions: 2 },
+    starter:  { dailyCap: 8,  intervalScale: 1,   maxOptions: 2 },
+    explorer: { dailyCap: 15, intervalScale: 1.5, maxOptions: 4 }
+  };
+  const AGE_LEVEL_KEY = 'sunny_kids_age_level';
+
+  function getAgeTierKey() {
+    if (typeof window !== 'undefined' && window.SunnyAgeTier && typeof window.SunnyAgeTier.get === 'function') {
+      try {
+        const key = window.SunnyAgeTier.get();
+        if (key && AGE_TIERS[key]) return key;
+      } catch (_) {}
+    }
+    try {
+      const stored = window.localStorage ? window.localStorage.getItem(AGE_LEVEL_KEY) : null;
+      if (stored && AGE_TIERS[stored]) return stored;
+    } catch (_) {}
+    return 'starter';
+  }
+
+  function getAgePolicy() {
+    return AGE_TIERS[getAgeTierKey()] || AGE_TIERS.starter;
+  }
+
+  function srsDisabled() {
+    return getAgePolicy().dailyCap <= 0;
+  }
+
+  function capOptions(count) {
+    const max = getAgePolicy().maxOptions;
+    if (!max) return count;
+    return Math.max(2, Math.min(count, max));
+  }
+  /* B2-SRSAGE END */
+
   let store = null;
   let session = null;
   let advanceTimer = null;
@@ -78,7 +119,10 @@
   }
 
   function intervalMs(stage) {
-    return INTERVALS[clampStage(stage)] * DAY_MS;
+    /* B2-SRSAGE START */
+    const scale = getAgePolicy().intervalScale;
+    return Math.round(INTERVALS[clampStage(stage)] * DAY_MS * (scale > 0 ? scale : 1));
+    /* B2-SRSAGE END */
   }
 
   function normalizeId(raw) {
@@ -94,6 +138,9 @@
   // ---------------------------------------------------------
   function record(payload) {
     load();
+    /* B2-SRSAGE START */
+    if (srsDisabled()) return null; // seed 档不新增条目
+    /* B2-SRSAGE END */
     if (!payload) return null;
     const id = normalizeId(payload.id);
     if (!id) return null;
@@ -132,6 +179,9 @@
 
   function getDueItems() {
     load();
+    /* B2-SRSAGE START */
+    if (srsDisabled()) return []; // seed 档没有到期队列
+    /* B2-SRSAGE END */
     const now = Date.now();
     return Object.keys(store.items)
       .map((id) => store.items[id])
@@ -409,15 +459,19 @@
   function buildOptions(info) {
     const answer = String(info.en || '');
     const options = [answer];
+    /* B2-SRSAGE START */
+    // 低龄档最多 2 个选项，高龄档保留 3–4 个（见 AGE_TIERS.maxOptions）。
+    const optionCount = capOptions(info.optionCount || 2);
+    /* B2-SRSAGE END */
     const unique = shuffle(info.optionPool || []).filter((text) => {
       const value = String(text || '').trim();
       return value && options.every((o) => o.toLowerCase() !== value.toLowerCase());
     });
     unique.forEach((text) => {
-      if (options.length < info.optionCount) options.push(text);
+      if (options.length < optionCount) options.push(text);
     });
     ['apple', 'cat', 'sun', 'book'].forEach((text) => {
-      if (options.length < info.optionCount && options.every((o) => o.toLowerCase() !== text)) options.push(text);
+      if (options.length < optionCount && options.every((o) => o.toLowerCase() !== text)) options.push(text);
     });
     return shuffle(options);
   }
@@ -435,7 +489,11 @@
   // ---------------------------------------------------------
   function openReview() {
     load();
-    const due = getDueItems().slice(0, SESSION_CAP);
+    /* B2-SRSAGE START */
+    if (srsDisabled()) return; // seed 档不打开复习
+    const dailyCap = getAgePolicy().dailyCap;
+    const due = getDueItems().slice(0, dailyCap > 0 ? dailyCap : SESSION_CAP);
+    /* B2-SRSAGE END */
     session = {
       queue: due,
       index: 0,
@@ -631,6 +689,23 @@
   // Badge + init
   // ---------------------------------------------------------
   function refreshBadge() {
+    /* B2-SRSAGE START */
+    // seed 档：入口与到期徽章都不出现，徽章固定为 0。
+    if (srsDisabled()) {
+      const seedBadge = el('srsDueBadge');
+      if (seedBadge) {
+        seedBadge.textContent = '0';
+        seedBadge.classList.add('is-zero');
+      }
+      const seedBtn = el('srsReviewBtn');
+      if (seedBtn) {
+        seedBtn.classList.add('hidden');
+        seedBtn.classList.remove('has-due');
+        seedBtn.setAttribute('aria-label', '复习 · Review');
+      }
+      return;
+    }
+    /* B2-SRSAGE END */
     const badge = el('srsDueBadge');
     if (!badge) return;
     const due = getDueCount();
@@ -701,6 +776,11 @@
     openReview,
     closeReview
   };
+
+  /* B2-SRSAGE START */
+  // 供家长中心 / 调试读取当前年龄档的 SRS 策略。
+  window.SunnySRS.getAgePolicy = () => Object.assign({ tier: getAgeTierKey() }, getAgePolicy());
+  /* B2-SRSAGE END */
 
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
