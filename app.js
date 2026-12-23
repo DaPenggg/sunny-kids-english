@@ -4677,5 +4677,12 @@ if ('speechSynthesis' in window) {
 }
 
 /* PHASE2-EYECARE START */
-if (window.SunnyEyeCare) window.SunnyEyeCare.init();
+// eyecare.js 在 app.js 之后加载，因此等到 DOMContentLoaded 再初始化
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.SunnyEyeCare) window.SunnyEyeCare.init();
+  });
+} else if (window.SunnyEyeCare) {
+  window.SunnyEyeCare.init();
+}
 /* PHASE2-EYECARE END */
