@@ -42,7 +42,10 @@ const CATEGORIES = [
       { word: 'Lion', zh: '狮子', emoji: '🦁', level: 2 },
       { word: 'Duck', zh: '鸭子', emoji: '🦆', level: 1 },
       { word: 'Frog', zh: '青蛙', emoji: '🐸', level: 2 },
-      { word: 'Bird', zh: '小鸟', emoji: '🐦', level: 1 }
+      { word: 'Bird', zh: '小鸟', emoji: '🐦', level: 1 },
+      /* B1-L1WORDS START */
+      { word: 'Fish', zh: '小鱼', emoji: '🐟', level: 1 }
+      /* B1-L1WORDS END */
     ]
   },
   {
@@ -119,7 +122,13 @@ const CATEGORIES = [
       { word: 'Sing', zh: '唱歌', emoji: '🎤', level: 2 },
       { word: 'Dance', zh: '跳舞', emoji: '💃', level: 1 },
       { word: 'Swim', zh: '游泳', emoji: '🏊', level: 1 },
-      { word: 'Sleep', zh: '睡觉', emoji: '😴', level: 1 }
+      { word: 'Sleep', zh: '睡觉', emoji: '😴', level: 1 },
+      /* B1-L1WORDS START */
+      { word: 'Wake up', zh: '起床', emoji: '🌞', level: 1 },
+      { word: 'Wash', zh: '洗一洗', emoji: '🧼', level: 1 },
+      { word: 'Brush', zh: '刷牙', emoji: '🪥', level: 1 },
+      { word: 'Eat', zh: '吃饭', emoji: '🍽️', level: 1 }
+      /* B1-L1WORDS END */
     ]
   },
   {
@@ -175,6 +184,9 @@ const CATEGORIES = [
       { word: 'Mom', zh: '妈妈', emoji: '👩', level: 1 },
       { word: 'Dad', zh: '爸爸', emoji: '👨', level: 1 },
       { word: 'Baby', zh: '宝宝', emoji: '👶', level: 1 },
+      /* B1-L1WORDS START */
+      { word: 'Hug', zh: '抱抱', emoji: '🤗', level: 1 },
+      /* B1-L1WORDS END */
       { word: 'Sister', zh: '姐妹', emoji: '👧', level: 2 },
       { word: 'Brother', zh: '兄弟', emoji: '👦', level: 2 },
       { word: 'Grandma', zh: '奶奶/外婆', emoji: '👵', level: 2 },
