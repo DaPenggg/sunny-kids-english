@@ -221,6 +221,33 @@
     return Number.isFinite(n) && n > 0 ? n : 2;
   }
 
+  /* POLISH START */
+  // seed（3–4 岁亲子）4 步：问候 → 复习 2 词 → 新词 + 绘本（合并一屏）→ 奖励收尾。
+  // starter / explorer 保持 6 步：问候 → 复习 3 词 → 新词 → 绘本 → 说一句 → 收尾。
+  const SEED_STEPS = ['greet', 'review', 'wordbook', 'finish'];
+  const FULL_STEPS = ['greet', 'review', 'word', 'book', 'sentence', 'finish'];
+
+  function isSeedTier() {
+    return getTierKey() === 'seed';
+  }
+
+  function stepSequence() {
+    return isSeedTier() ? SEED_STEPS : FULL_STEPS;
+  }
+
+  function stepCount() {
+    return stepSequence().length;
+  }
+
+  function stepKind(step) {
+    return stepSequence()[step] || 'finish';
+  }
+
+  function reviewCount() {
+    return isSeedTier() ? 2 : 3;
+  }
+  /* POLISH END */
+
   // 与 app.js 的 contentAllowed 保持一致：未标注 level 的内容按 L2 处理。
   function allowed(level) {
     const value = Number(level);
@@ -419,16 +446,19 @@
     return isNightMode() ? '晚上好！我们一起玩吧！' : '早上好！我们一起玩吧！';
   }
 
-  function charLine(step) {
-    switch (step) {
-      case 1: return ["Let's review!", '复习时间到！'];
-      case 2: return ['A new word for you!', '认识一个新单词！'];
-      case 3: return ["Let's read together!", '一起读一页绘本！'];
-      case 4: return ['Say it with me!', '跟我大声说！'];
-      case 5: return ['See you tomorrow!', '明天见！'];
+  /* POLISH START */
+  function charLine(kind) {
+    switch (kind) {
+      case 'review': return ["Let's review!", '复习时间到！'];
+      case 'word': return ['A new word for you!', '认识一个新单词！'];
+      case 'book': return ["Let's read together!", '一起读一页绘本！'];
+      case 'sentence': return ['Say it with me!', '跟我大声说！'];
+      case 'wordbook': return ['A new word and a story!', '认识新词，再读一页绘本！'];
+      case 'finish': return ['See you tomorrow!', '明天见！'];
       default: return [greetingLine(), greetingZh()];
     }
   }
+  /* POLISH END */
 
   // ---------------------------------------------------------
   // 入口按钮（今日计划页顶部）
@@ -453,15 +483,20 @@
     const night = mode === 'evening';
     const done = night ? progress.eveningDone : progress.morningDone;
     const sameMode = progress.lastMode === mode;
-    const step = done ? TOTAL_STEPS : sameMode ? Math.min(TOTAL_STEPS, progress.lastStep) : 0;
+    /* POLISH START */
+    const steps = stepCount();
+    const step = done ? steps : sameMode ? Math.min(steps, progress.lastStep) : 0;
+    /* POLISH END */
     const isSeed = getTierKey() === 'seed';
     const profile = getTierProfile();
     const tierLabel = profile && profile.label ? profile.label : '';
 
     let dots = '';
-    for (let i = 0; i < TOTAL_STEPS; i++) {
+    /* POLISH START */
+    for (let i = 0; i < steps; i++) {
       dots += `<span class="sdr-entry-dot${i < step ? ' on' : ''}"></span>`;
     }
+    /* POLISH END */
 
     const mainLabel = done
       ? '✅ 今天完成啦 · Play again'
@@ -542,8 +577,11 @@
     const doneKey = mode === 'morning' ? 'morningDone' : 'eveningDone';
     const alreadyDone = Boolean(progress[doneKey]);
     let step = 0;
-    if (alreadyDone) step = TOTAL_STEPS - 1;
-    else if (progress.lastMode === mode && progress.lastStep > 0) step = Math.min(TOTAL_STEPS - 1, progress.lastStep);
+    /* POLISH START */
+    const steps = stepCount();
+    if (alreadyDone) step = steps - 1;
+    else if (progress.lastMode === mode && progress.lastStep > 0) step = Math.min(steps - 1, progress.lastStep);
+    /* POLISH END */
 
     session = {
       mode,
@@ -588,10 +626,12 @@
 
   function next() {
     if (!session) return;
-    if (session.step >= TOTAL_STEPS - 1) {
+    /* POLISH START */
+    if (session.step >= stepCount() - 1) {
       close();
       return;
     }
+    /* POLISH END */
     session.step += 1;
     if (!session.openedAtFinish) {
       patchProgress({ lastStep: session.step, lastMode: session.mode });
@@ -603,11 +643,14 @@
     const dots = overlay.querySelector('#sdrDots');
     if (!dots || !session) return;
     dots.innerHTML = '';
-    for (let i = 0; i < TOTAL_STEPS; i++) {
+    /* POLISH START */
+    const steps = stepCount();
+    for (let i = 0; i < steps; i++) {
       const dot = document.createElement('span');
       dot.className = `sdr-dot${i < session.step ? ' done' : ''}${i === session.step ? ' active' : ''}`;
       dots.appendChild(dot);
     }
+    /* POLISH END */
   }
 
   function renderStep() {
@@ -621,6 +664,13 @@
     if (title) title.textContent = night ? '晚安仪式 · Good night' : '早安仪式 · Good morning';
     if (headIcon) headIcon.textContent = night ? '🌙' : '🌞';
 
+    /* POLISH START */
+    const kind = stepKind(session.step);
+    const total = stepCount();
+    const sub = overlay.querySelector('.sdr-sub');
+    if (sub) sub.textContent = `每天 5 分钟 · ${total} 个小环节`;
+    /* POLISH END */
+
     renderDots();
 
     const stage = overlay.querySelector('#sdrStage');
@@ -628,16 +678,22 @@
       stage.innerHTML = buildStepHtml(session.step);
       stage.scrollTop = 0;
       bindStepEvents(stage);
-      if (session.step === 1) renderReviewBody(false);
+      /* POLISH START */
+      if (kind === 'review') renderReviewBody(false);
+      /* POLISH END */
     }
 
     const nextBtn = overlay.querySelector('#sdrNextBtn');
     if (nextBtn) {
-      nextBtn.textContent = session.step >= TOTAL_STEPS - 1 ? '完成 · Done 🎉' : '下一步 · Next ▶';
-      nextBtn.classList.toggle('is-finish', session.step >= TOTAL_STEPS - 1);
+      /* POLISH START */
+      nextBtn.textContent = session.step >= total - 1 ? '完成 · Done 🎉' : '下一步 · Next ▶';
+      nextBtn.classList.toggle('is-finish', session.step >= total - 1);
+      /* POLISH END */
     }
 
-    if (session.step === TOTAL_STEPS - 1) enterFinish();
+    /* POLISH START */
+    if (session.step === total - 1) enterFinish();
+    /* POLISH END */
     autoSpeakStep();
   }
 
@@ -645,15 +701,19 @@
     if (!session) return;
     if (autoSpeakTimer) clearTimeout(autoSpeakTimer);
     const step = session.step;
+    /* POLISH START */
+    const kind = stepKind(step);
+    /* POLISH END */
     autoSpeakTimer = setTimeout(() => {
       autoSpeakTimer = null;
       if (!isOpen() || !session || session.step !== step) return;
-      if (step === 0) {
+      /* POLISH START */
+      if (kind === 'greet') {
         speakText(greetingLine());
-      } else if (step === 1) {
+      } else if (kind === 'review') {
         const current = currentReviewWord();
         if (current) speakText(current.word);
-      } else if (step === 2) {
+      } else if (kind === 'word' || kind === 'wordbook') {
         if (session.newWord) {
           speakText(session.newWord.word);
           if (!session.newWordSeen) {
@@ -661,18 +721,20 @@
             recordSrs({ id: `word:${session.newWord.word}` });
           }
         }
-      } else if (step === 3) {
+      } else if (kind === 'book') {
         if (session.book) speakText(session.book.page.text);
-      } else if (step === 4) {
+      } else if (kind === 'sentence') {
         if (session.sentence) speakText(session.sentence.text);
-      } else if (step === 5) {
-        speakText(session.mode === 'evening' ? 'Good night! See you tomorrow!' : 'See you tomorrow!');
+      } else if (kind === 'finish') {
+        speakText(getRecap().en);
       }
+      /* POLISH END */
     }, 260);
   }
 
-  function charBubble(step) {
-    const line = charLine(step);
+  /* POLISH START */
+  function charBubble(kind) {
+    const line = charLine(kind);
     return `
       <div class="sdr-char-row">
         <div class="sdr-char" aria-hidden="true">${isNightMode() ? '🌙' : '🌞'}</div>
@@ -683,6 +745,7 @@
       </div>
     `;
   }
+  /* POLISH END */
 
   function skipHtml(message) {
     return `
@@ -694,10 +757,84 @@
     `;
   }
 
+  /* POLISH START */
+  function wordCardHtml(word, compact) {
+    return `
+      <div class="sdr-word-card${compact ? ' is-compact' : ''}">
+        <span class="sdr-word-emoji" aria-hidden="true">${esc(word.emoji)}</span>
+        <span class="sdr-word-en">${esc(word.word)}</span>
+        <span class="sdr-word-zh zh-hint">${esc(word.zh)}</span>
+        ${word.catName ? `<span class="sdr-word-cat">${esc(word.catIcon)} ${esc(word.catName)}</span>` : ''}
+      </div>
+      <button type="button" class="sdr-listen-btn" data-action="say-word">🔊 听一听 · Listen</button>
+    `;
+  }
+
+  function bookPageHtml(book) {
+    const bg = book.page.bg || 'linear-gradient(145deg,#fff4d6,#ffe3ec)';
+    return `
+      <div class="sdr-book-art" style="background:${escAttr(bg)}">
+        <span class="sdr-book-badge">${esc(book.set.icon || '📖')} ${esc(book.set.name || '')} · ${book.index + 1}/${book.total}</span>
+        <span class="sdr-book-scene" aria-hidden="true">${esc(book.page.scene || book.page.word || '📖')}</span>
+      </div>
+      <p class="sdr-book-text">${esc(book.page.text || '')}</p>
+      <p class="sdr-book-zh zh-hint">${esc(book.page.zh || '')}</p>
+      <button type="button" class="sdr-listen-btn" data-action="say-book">🔊 听它讲 · Listen</button>
+    `;
+  }
+
+  function joinWordsZh(words) {
+    return words.join('、');
+  }
+
+  function joinWordsEn(words) {
+    if (words.length <= 1) return words[0] || '';
+    return `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
+  }
+
+  // 本次仪式里实际学过的词：复习完成的词 + 新词（去重）。
+  function learnedWords() {
+    const out = [];
+    const push = (value) => {
+      const word = String(value || '').trim();
+      if (!word) return;
+      if (out.some((item) => item.toLowerCase() === word.toLowerCase())) return;
+      out.push(word);
+    };
+    if (session && session.review && Array.isArray(session.review.words)) {
+      const done = Math.max(0, Math.min(session.review.words.length, session.review.index || 0));
+      session.review.words.slice(0, done).forEach((item) => push(item && item.word));
+    }
+    if (session && session.newWord) push(session.newWord.word);
+    return out;
+  }
+
+  // 具体的收尾回顾：只用本次真正出现的内容拼句子，没有的项就省略。
+  function getRecap() {
+    const words = learnedWords();
+    const rawBook = session && session.book && session.book.page ? String(session.book.page.text || '').trim() : '';
+    const bookText = rawBook.replace(/[.!?。！？]+$/, '');
+    let zh = '';
+    let en = '';
+    if (words.length) {
+      zh += `今天你学会了 ${joinWordsZh(words)}`;
+      en += `Today you learned ${joinWordsEn(words)}`;
+    }
+    if (bookText) {
+      zh += `${zh ? '，还' : '今天你'}读了 ${bookText}`;
+      en += `${en ? ', and read' : 'Today you read'} ${bookText}`;
+    }
+    zh += zh ? '。明天见！' : '明天见！';
+    en += en ? '. See you tomorrow!' : 'See you tomorrow!';
+    return { zh, en };
+  }
+
   function buildStepHtml(step) {
-    if (step === 0) {
+    const kind = stepKind(step);
+
+    if (kind === 'greet') {
       return `
-        ${charBubble(0)}
+        ${charBubble('greet')}
         <div class="sdr-welcome-card">
           <div class="sdr-welcome-emoji" aria-hidden="true">${isNightMode() ? '🌙✨' : '🌞🌈'}</div>
           <p class="sdr-welcome-text">今天也来玩 5 分钟英语吧！</p>
@@ -706,59 +843,46 @@
       `;
     }
 
-    if (step === 1) {
+    if (kind === 'review') {
+      const count = reviewCount();
       if (!session.review) {
-        const words = getReviewWords(3);
-        session.review = { words, index: 0 };
+        session.review = { words: getReviewWords(count), index: 0 };
       }
       return `
-        ${charBubble(1)}
-        <h3 class="sdr-step-title">🔁 复习 3 个词 <span class="sdr-step-tag">Review</span></h3>
+        ${charBubble('review')}
+        <h3 class="sdr-step-title">🔁 复习 ${count} 个词 <span class="sdr-step-tag">Review</span></h3>
         <div id="sdrReviewBody" class="sdr-review-body"></div>
       `;
     }
 
-    if (step === 2) {
+    if (kind === 'word') {
       if (!session.newWord) session.newWord = getNewWord();
       const word = session.newWord;
-      if (!word) return `${charBubble(2)}<h3 class="sdr-step-title">✨ 学 1 个新词 <span class="sdr-step-tag">New word</span></h3>${skipHtml('今天没有新单词')}`;
+      if (!word) return `${charBubble('word')}<h3 class="sdr-step-title">✨ 学 1 个新词 <span class="sdr-step-tag">New word</span></h3>${skipHtml('今天没有新单词')}`;
       return `
-        ${charBubble(2)}
+        ${charBubble('word')}
         <h3 class="sdr-step-title">✨ 学 1 个新词 <span class="sdr-step-tag">New word</span></h3>
-        <div class="sdr-word-card">
-          <span class="sdr-word-emoji" aria-hidden="true">${esc(word.emoji)}</span>
-          <span class="sdr-word-en">${esc(word.word)}</span>
-          <span class="sdr-word-zh zh-hint">${esc(word.zh)}</span>
-          ${word.catName ? `<span class="sdr-word-cat">${esc(word.catIcon)} ${esc(word.catName)}</span>` : ''}
-        </div>
-        <button type="button" class="sdr-listen-btn" data-action="say-word">🔊 听一听 · Listen</button>
+        ${wordCardHtml(word, false)}
       `;
     }
 
-    if (step === 3) {
+    if (kind === 'book') {
       if (!session.book) session.book = getBookPage();
       const book = session.book;
-      if (!book) return `${charBubble(3)}<h3 class="sdr-step-title">📖 读 1 页绘本 <span class="sdr-step-tag">Read</span></h3>${skipHtml('今天没有可读的绘本')}`;
-      const bg = book.page.bg || 'linear-gradient(145deg,#fff4d6,#ffe3ec)';
+      if (!book) return `${charBubble('book')}<h3 class="sdr-step-title">📖 读 1 页绘本 <span class="sdr-step-tag">Read</span></h3>${skipHtml('今天没有可读的绘本')}`;
       return `
-        ${charBubble(3)}
+        ${charBubble('book')}
         <h3 class="sdr-step-title">📖 读 1 页绘本 <span class="sdr-step-tag">Read</span></h3>
-        <div class="sdr-book-art" style="background:${escAttr(bg)}">
-          <span class="sdr-book-badge">${esc(book.set.icon || '📖')} ${esc(book.set.name || '')} · ${book.index + 1}/${book.total}</span>
-          <span class="sdr-book-scene" aria-hidden="true">${esc(book.page.scene || book.page.word || '📖')}</span>
-        </div>
-        <p class="sdr-book-text">${esc(book.page.text || '')}</p>
-        <p class="sdr-book-zh zh-hint">${esc(book.page.zh || '')}</p>
-        <button type="button" class="sdr-listen-btn" data-action="say-book">🔊 听它讲 · Listen</button>
+        ${bookPageHtml(book)}
       `;
     }
 
-    if (step === 4) {
+    if (kind === 'sentence') {
       if (!session.sentence) session.sentence = getRitualSentence();
       const sentence = session.sentence;
-      if (!sentence) return `${charBubble(4)}<h3 class="sdr-step-title">💬 说 1 句 <span class="sdr-step-tag">Say it</span></h3>${skipHtml('今天没有可跟读的句子')}`;
+      if (!sentence) return `${charBubble('sentence')}<h3 class="sdr-step-title">💬 说 1 句 <span class="sdr-step-tag">Say it</span></h3>${skipHtml('今天没有可跟读的句子')}`;
       return `
-        ${charBubble(4)}
+        ${charBubble('sentence')}
         <h3 class="sdr-step-title">💬 说 1 句 <span class="sdr-step-tag">Say it</span></h3>
         <div class="sdr-sent-card">
           <span class="sdr-sent-emoji" aria-hidden="true">${esc(sentence.emoji || '💬')}</span>
@@ -770,13 +894,33 @@
       `;
     }
 
+    if (kind === 'wordbook') {
+      if (!session.newWord) session.newWord = getNewWord();
+      if (!session.book) session.book = getBookPage();
+      const word = session.newWord;
+      const book = session.book;
+      return `
+        ${charBubble('wordbook')}
+        <h3 class="sdr-step-title">✨ 新词 + 绘本 <span class="sdr-step-tag">New word & book</span></h3>
+        <div class="sdr-combo">
+          <div class="sdr-combo-block">
+            ${word ? wordCardHtml(word, true) : skipHtml('今天没有新单词')}
+          </div>
+          <div class="sdr-combo-block">
+            ${book ? bookPageHtml(book) : skipHtml('今天没有可读的绘本')}
+          </div>
+        </div>
+      `;
+    }
+
     // 收尾
     const progress = loadProgress();
     const doneKey = session.mode === 'morning' ? 'morningDone' : 'eveningDone';
     const alreadyDone = session.openedAtFinish || Boolean(progress[doneKey]);
     const sticker = STICKER_POOL[dateSeed() % STICKER_POOL.length];
+    const recap = getRecap();
     return `
-      ${charBubble(5)}
+      ${charBubble('finish')}
       <div class="sdr-finish">
         <div class="sdr-finish-stars" aria-hidden="true">
           <span>⭐</span><span>✨</span><span>🌟</span><span>💫</span>
@@ -784,7 +928,10 @@
         <div class="sdr-finish-sticker" aria-hidden="true">${sticker}</div>
         <h3 class="sdr-finish-title">${alreadyDone ? '✅ 今天已经完成啦！' : '🎉 完成啦！Great job!'}</h3>
         <p class="sdr-finish-sub">${alreadyDone ? '今天的 5 分钟英语仪式已经打卡成功。' : '今天的 5 分钟英语打卡成功！'}</p>
-        <p class="sdr-finish-bye">明天见！See you tomorrow!</p>
+        <div class="sdr-finish-recap" aria-live="polite">
+          <p class="sdr-finish-recap-zh">${esc(recap.zh)}</p>
+          <p class="sdr-finish-recap-en">${esc(recap.en)}</p>
+        </div>
         <div class="sdr-finish-reward">${alreadyDone ? `已获得 ⭐ 奖励` : `+${STAR_REWARD} ⭐ 星星奖励`}</div>
         <div class="sdr-finish-extra">
           <button type="button" class="sdr-mini-btn" data-action="replay">🔁 再玩一次</button>
@@ -793,6 +940,7 @@
       </div>
     `;
   }
+  /* POLISH END */
 
   function enterFinish() {
     if (!session) return;
@@ -800,7 +948,9 @@
     const doneKey = session.mode === 'morning' ? 'morningDone' : 'eveningDone';
     const alreadyDone = Boolean(progress[doneKey]);
     if (!alreadyDone) {
-      const patch = { lastStep: TOTAL_STEPS, lastMode: session.mode };
+      /* POLISH START */
+      const patch = { lastStep: stepCount(), lastMode: session.mode };
+      /* POLISH END */
       patch[doneKey] = true;
       patchProgress(patch);
       if (typeof window.addStars === 'function') {
@@ -866,7 +1016,7 @@
       body.innerHTML = `
         <div class="sdr-review-done">
           <span class="sdr-review-done-emoji" aria-hidden="true">✅</span>
-          <span>3 个词都复习完啦！</span>
+          <span>${words.length} 个词都复习完啦！</span>
           <span class="zh-hint">点「下一步」继续吧～</span>
         </div>
       `;
@@ -999,6 +1149,9 @@
   window.SunnyDailyRitual = {
     STORAGE_KEY,
     TOTAL_STEPS,
+    /* POLISH START */
+    getStepCount: stepCount,
+    /* POLISH END */
     init,
     renderEntry,
     open,

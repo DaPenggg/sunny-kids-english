@@ -57,6 +57,18 @@
   transition: width 0.4s ease;
 }
 
+/* POLISH START */
+/* 顶栏只保留徽章 + 进度条时的比例 */
+.identity-level-pill .identity-pill-stack {
+  gap: 0;
+}
+
+.identity-level-pill .identity-pill-bar {
+  width: 58px;
+  height: 8px;
+}
+/* POLISH END */
+
 /* ===== 贴纸收集屋上方的成长卡片 ===== */
 .identity-home-mount {
   margin-bottom: 18px;
