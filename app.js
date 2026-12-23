@@ -1978,6 +1978,10 @@ function getAllWordItems() {
 }
 
 function generateQuestion() {
+  /* B2-LISTEN2 START */
+  // seed 档的「听音选图」由 listen2.js 接管：2 选 1、一次 5 题、结束有小结。
+  if (window.SunnyListen2 && window.SunnyListen2.syncQuiz()) return;
+  /* B2-LISTEN2 END */
   state.quizLocked = false;
   document.getElementById('nextQuestionBtn').textContent = '下一题 ➡️';
   const feedback = document.getElementById('quizFeedback');
@@ -3496,6 +3500,18 @@ function initPlan() {
 }
 
 function renderPlanPanel() {
+  /* B2-SEEDPLAN START */
+  const seedPlanGrid = document.getElementById('dailyTasksGrid');
+  const seedPlanHeading = document.getElementById('plan-heading');
+  if (isSeedTier() && window.SunnySeedPlan && window.SunnySeedPlan.render()) {
+    if (seedPlanHeading) seedPlanHeading.textContent = '今日 4 个亲子小任务，轻轻松松玩英语 🌟';
+    renderStreakCalendar();
+    renderStickerHouse();
+    return;
+  }
+  if (seedPlanGrid) seedPlanGrid.classList.remove('seed-plan-grid');
+  if (seedPlanHeading) seedPlanHeading.textContent = '今日 3 个小任务，轻松学英语 🌟';
+  /* B2-SEEDPLAN END */
   const { cfg, wordCount, storyCount, gameCount, t1Done, t2Done, t3Done, doneTotal } = getDailyTaskProgress();
   const now = new Date();
   const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];

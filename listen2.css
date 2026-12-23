@@ -1,0 +1,286 @@
+/* B2-LISTEN2 START */
+/* 2 选项听音选图（M4）· 3–4 岁 seed 档大图大按钮 */
+.listen2-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 2px 8px;
+}
+
+/* 接管听音选图时，隐藏 B0 原有的题目区元素（不改 app.js 的 DOM 结构） */
+.quiz-card.listen2-active > *:not(.listen2-inline) {
+  display: none !important;
+}
+
+.listen2-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.listen2-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #eef8ff;
+  color: #145b8f;
+  font-weight: 900;
+  font-size: 0.92rem;
+}
+
+.listen2-stars {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff4d6;
+  color: #8a4b1f;
+  font-weight: 900;
+  font-size: 0.92rem;
+}
+
+.listen2-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+  min-width: 100px;
+}
+
+.listen2-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 900;
+  border: 2px solid #e2e8f0;
+}
+
+.listen2-dot.current {
+  background: #dff5ff;
+  border-color: #7dd3fc;
+  color: #0369a1;
+  transform: scale(1.08);
+}
+
+.listen2-dot.done {
+  background: #fff4d6;
+  border-color: #fcd34d;
+  color: #b45309;
+}
+
+.listen2-dot.star {
+  background: #fef9c3;
+  border-color: #facc15;
+}
+
+.listen2-prompt {
+  margin: 0;
+  text-align: center;
+  font-weight: 800;
+  color: #546072;
+  font-size: 0.95rem;
+}
+
+.listen2-speak-btn {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  border-radius: 999px;
+  padding: 16px 34px;
+  min-height: 64px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  box-shadow: 0 6px 0 #0284c7;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.listen2-speak-btn span {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.listen2-speak-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #0284c7;
+}
+
+.listen2-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.listen2-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 170px;
+  padding: 18px 12px;
+  border: 4px solid #e0f2fe;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #ffffff, #f0f9ff);
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(43, 52, 69, 0.07);
+  transition: transform 0.12s ease, border-color 0.18s ease;
+}
+
+.listen2-option:active {
+  transform: scale(0.98);
+}
+
+.listen2-option-emoji {
+  font-size: 4.2rem;
+  line-height: 1;
+}
+
+.listen2-option-word {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.listen2-option.correct {
+  border-color: #22c55e;
+  background: linear-gradient(160deg, #f0fdf4, #dcfce7);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18), 0 6px 0 rgba(34, 197, 94, 0.25);
+  animation: listen2-pop 0.35s ease;
+}
+
+.listen2-option.wrong {
+  border-color: #fbbf24;
+  background: linear-gradient(160deg, #fffbeb, #fef3c7);
+  animation: listen2-shake 0.4s ease;
+}
+
+.listen2-option:disabled {
+  cursor: default;
+}
+
+.listen2-feedback {
+  min-height: 32px;
+  text-align: center;
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: #64748b;
+}
+
+.listen2-feedback.good {
+  color: #15803d;
+}
+
+.listen2-feedback.try {
+  color: #b45309;
+}
+
+.listen2-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 16px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #fff4d6, #ffe3ec 55%, #dff5ff);
+  border: 3px solid #fff;
+  text-align: center;
+}
+
+.listen2-summary-emoji {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.listen2-summary-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.listen2-summary-stars {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #b45309;
+}
+
+.listen2-summary-tip {
+  margin: 0;
+  font-weight: 700;
+  color: #546072;
+}
+
+.listen2-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.listen2-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 22px;
+  min-height: 54px;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.listen2-btn.again {
+  background: #ff7a59;
+  color: #fff;
+  box-shadow: 0 4px 0 #d95f40;
+}
+
+.listen2-btn.plan {
+  background: #e6fbf1;
+  color: #157347;
+  box-shadow: 0 4px 0 #b7ebd2;
+}
+
+@keyframes listen2-pop {
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes listen2-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@media (max-width: 520px) {
+  .listen2-option {
+    min-height: 140px;
+    padding: 14px 8px;
+  }
+
+  .listen2-option-emoji {
+    font-size: 3.3rem;
+  }
+
+  .listen2-option-word {
+    font-size: 1.05rem;
+  }
+
+  .listen2-speak-btn {
+    padding: 14px 26px;
+    font-size: 1.05rem;
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* B2-LISTEN2 END */

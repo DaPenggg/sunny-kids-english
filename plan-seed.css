@@ -1,0 +1,147 @@
+/* B2-SEEDPLAN START */
+/* seed（3–4 岁亲子档）今日计划：4 个大卡片任务 */
+.daily-tasks-grid.seed-plan-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.seed-task-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  text-align: left;
+  padding: 18px 16px;
+  border: 3px solid #ffe8cc;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #ffffff, #fffaf2);
+  box-shadow: 0 6px 0 rgba(43, 52, 69, 0.06);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.14s ease, border-color 0.2s ease;
+}
+
+.seed-task-card:hover {
+  transform: translateY(-2px);
+}
+
+.seed-task-card:active {
+  transform: translateY(1px);
+}
+
+.seed-task-card.done {
+  border-color: #86efac;
+  background: linear-gradient(160deg, #f2fdf8, #e6fbf1);
+}
+
+.seed-task-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.seed-task-icon {
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.seed-task-badge {
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef8ff;
+  color: #145b8f;
+  white-space: nowrap;
+}
+
+.seed-task-card.done .seed-task-badge {
+  background: #22c55e;
+  color: #fff;
+}
+
+.seed-task-title {
+  font-size: 1.06rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.seed-task-desc {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.seed-task-bar {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.seed-task-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9f43, #ff7a59);
+  transition: width 0.3s ease;
+}
+
+.seed-task-card.done .seed-task-bar-fill {
+  background: linear-gradient(90deg, #48c78e, #22c55e);
+}
+
+.seed-task-go {
+  margin-top: 2px;
+  text-align: center;
+  border-radius: 14px;
+  padding: 9px 12px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  background: #ff7a59;
+  color: #fff;
+  box-shadow: 0 4px 0 #d95f40;
+}
+
+.seed-task-card.done .seed-task-go {
+  background: #e6fbf1;
+  color: #157347;
+  box-shadow: 0 3px 0 #b7ebd2;
+}
+
+.seed-plan-celebrate {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  border: 2px dashed #f4b183;
+  background: linear-gradient(135deg, #fff4d6, #ffe3ec);
+  color: #8a4b1f;
+  font-weight: 900;
+}
+
+.seed-plan-celebrate-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.seed-plan-celebrate strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.seed-plan-celebrate .zh-hint {
+  font-size: 0.86rem;
+}
+
+@media (max-width: 640px) {
+  .daily-tasks-grid.seed-plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* B2-SEEDPLAN END */
