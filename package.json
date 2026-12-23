@@ -13,6 +13,7 @@
     "cap:open": "npx cap open android",
     "check:syntax": "node scripts/check-syntax.mjs",
     "check:content": "node scripts/content-check.mjs",
+    "check:html": "node scripts/html-check.mjs",
     "test:smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",
+    "parse5": "^8.1.1",
     "playwright": "^1.66.1",
     "vite": "^8.4.5"
   }

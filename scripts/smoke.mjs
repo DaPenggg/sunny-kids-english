@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 三档 smoke 回归（打开 / 切 tab / 完成一个任务 / 家长中心 / 周报）
+// 外加三档 × 三视口的页面级可见性探针。
 // 仅测试使用：Playwright + 本地静态服务器，不进入应用运行依赖。
 import http from 'node:http';
 import fs from 'node:fs';
@@ -63,6 +64,14 @@ const TIERS = [
   { key: 'explorer', label: '5–6 岁进阶', tabs: 9 }
 ];
 
+// 页面级可见性探针：手机 / iPad 竖屏 / 桌面三种视口。
+// 背景：4a1c2e7 事故中 tab 面板被嵌套进隐藏容器，DOM 存在但页面不可见。
+const VIEWPORTS = [
+  { key: '390x844', width: 390, height: 844 },
+  { key: '768x1024', width: 768, height: 1024 },
+  { key: '1024x768', width: 1024, height: 768 }
+];
+
 const results = [];
 function check(name, ok, detail = '') {
   results.push({ name, ok: Boolean(ok), detail });
@@ -93,9 +102,9 @@ function attachCollectors(page) {
   return errors;
 }
 
-async function newTierPage(browser, base, tier) {
+async function newTierPage(browser, base, tier, viewport = VIEWPORTS[2]) {
   const context = await browser.newContext({
-    viewport: { width: 1024, height: 768 },
+    viewport: { width: viewport.width, height: viewport.height },
     serviceWorkers: 'block'
   });
   await context.addInitScript((tierKey) => {
@@ -118,7 +127,7 @@ async function newTierPage(browser, base, tier) {
 }
 
 async function runTier(browser, base, tier) {
-  const { context, page, errors } = await newTierPage(browser, base, tier.key);
+  const { context, page, errors } = await newTierPage(browser, base, tier.key, VIEWPORTS[2]);
   try {
     check(`${tier.key}: 打开首页`, (await page.title()).length > 0);
 
@@ -213,6 +222,30 @@ async function runTier(browser, base, tier) {
   }
 }
 
+// 页面级可见性探针：三档 × 三视口，逐个点击所有可见 tab，断言内容区真实可见（高度 > 50）。
+async function runVisibilityProbe(browser, base, tier, viewport) {
+  const tag = `${tier.key}@${viewport.key}`;
+  const { context, page, errors } = await newTierPage(browser, base, tier.key, viewport);
+  try {
+    const tabKeys = await page.locator('.tab-btn:not(.hidden)').evaluateAll((els) => els.map((el) => el.dataset.tab));
+    for (const key of tabKeys) {
+      await page.click(`.tab-btn[data-tab="${key}"]`);
+      const box = await page.evaluate((k) => {
+        const panel = document.getElementById(`tab-${k}`);
+        if (!panel || !panel.classList.contains('active')) return null;
+        const rect = panel.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+      }, key);
+      check(`${tag}: ${key} 内容区可见 (height>50)`,
+        box && box.width > 0 && box.height > 50,
+        box ? `${Math.round(box.width)}x${Math.round(box.height)}` : 'missing');
+    }
+    check(`${tag}: 0 JS 错误`, errors.length === 0, errors.slice(0, 2).join(' | '));
+  } finally {
+    await context.close();
+  }
+}
+
 // 错误监控：模拟 JS 异常与未处理 Promise，确认上报通道收到 error / crash 事件
 async function runErrorReporting(browser, base) {
   const context = await browser.newContext({ viewport: { width: 800, height: 600 }, serviceWorkers: 'block' });
@@ -247,6 +280,9 @@ const { server, base } = await startServer();
 const browser = await chromium.launch({ headless: true });
 try {
   for (const tier of TIERS) await runTier(browser, base, tier);
+  for (const tier of TIERS) {
+    for (const viewport of VIEWPORTS) await runVisibilityProbe(browser, base, tier, viewport);
+  }
   await runErrorReporting(browser, base);
 } finally {
   await browser.close();
