@@ -17,8 +17,27 @@
     mapStars: 'sunny_kids_map_stars',
     stickers: 'sunny_kids_stickers',
     streakDays: 'sunny_kids_streak_days',
-    daily: 'sunny_kids_daily'
+    daily: 'sunny_kids_daily',
+    /* B3-FAMILYSYNC START */
+    // 分层学习进度（儿歌 / TPR / 听音 / seed 计划 / SRS）也纳入家庭同步。
+    songs: 'sunny_songs_v1',
+    tpr: 'sunny_tpr_v1',
+    listen2: 'sunny_listen2_v1',
+    seedPlan: 'sunny_seed_plan_v1',
+    srs: 'sunny_srs_v1'
+    /* B3-FAMILYSYNC END */
   };
+
+  /* B3-FAMILYSYNC START */
+  // 所有新增进度 key 都是 JSON 对象；缺失时统一按空对象处理。
+  const EXTRA_SNAPSHOT_FIELDS = ['songs', 'tpr', 'listen2', 'seedPlan', 'srs'];
+
+  function emptyExtraSnapshot() {
+    const out = {};
+    EXTRA_SNAPSHOT_FIELDS.forEach((field) => { out[field] = {}; });
+    return out;
+  }
+  /* B3-FAMILYSYNC END */
 
   const AVATARS = ['🌞', '🐻', '🐰', '🐱', '🐼', '🦊', '🦁', '🦄', '🐸', '🐧'];
 
@@ -36,11 +55,18 @@
       stickers: safeParse(localStorage.getItem(STATE_KEYS.stickers), []),
       streakDays: safeParse(localStorage.getItem(STATE_KEYS.streakDays), []),
       daily: safeParse(localStorage.getItem(STATE_KEYS.daily), null),
+      /* B3-FAMILYSYNC START */
+      songs: safeParse(localStorage.getItem(STATE_KEYS.songs), {}),
+      tpr: safeParse(localStorage.getItem(STATE_KEYS.tpr), {}),
+      listen2: safeParse(localStorage.getItem(STATE_KEYS.listen2), {}),
+      seedPlan: safeParse(localStorage.getItem(STATE_KEYS.seedPlan), {}),
+      srs: safeParse(localStorage.getItem(STATE_KEYS.srs), {}),
+      /* B3-FAMILYSYNC END */
       updatedAt: Date.now()
     };
   }
 
-  function writeSnapshotToStorage(snap) {
+  function writeSnapshotToStorage(snap, options) {
     const s = snap || {};
     localStorage.setItem(STATE_KEYS.stars, String(Number(s.stars || 0)));
     /* AGE-TIER-B0 START */
@@ -53,6 +79,20 @@
     localStorage.setItem(STATE_KEYS.streakDays, JSON.stringify(Array.isArray(s.streakDays) ? s.streakDays : []));
     if (s.daily) localStorage.setItem(STATE_KEYS.daily, JSON.stringify(s.daily));
     else localStorage.removeItem(STATE_KEYS.daily);
+    /* B3-FAMILYSYNC START */
+    // 旧快照没有这些字段时：普通场景按空进度处理；
+    // 云端导入旧快照（preserveMissing）则保留本机已有进度，避免老快照覆盖新数据。
+    const preserveMissing = Boolean(options && options.preserveMissing);
+    EXTRA_SNAPSHOT_FIELDS.forEach((field) => {
+      const key = STATE_KEYS[field];
+      const value = s[field];
+      if (value === undefined || value === null) {
+        if (!preserveMissing) localStorage.setItem(key, '{}');
+        return;
+      }
+      localStorage.setItem(key, JSON.stringify(value));
+    });
+    /* B3-FAMILYSYNC END */
   }
 
   function ensureInit() {
@@ -108,7 +148,10 @@
   function getProfileStats(profileId) {
     if (profileId === getActiveId()) return snapshotActiveFromStorage();
     return safeParse(localStorage.getItem(`${DATA_PREFIX}${profileId}`), {
-      stars: 0, ageLevel: 'starter', bookPassed: {}, shadowDone: {}, mapStars: {}, stickers: [], streakDays: [], daily: null
+      stars: 0, ageLevel: 'starter', bookPassed: {}, shadowDone: {}, mapStars: {}, stickers: [], streakDays: [], daily: null,
+      /* B3-FAMILYSYNC START */
+      ...emptyExtraSnapshot()
+      /* B3-FAMILYSYNC END */
     });
   }
 
@@ -134,7 +177,10 @@
       mapStars: {},
       stickers: [],
       streakDays: [],
-      daily: null
+      daily: null,
+      /* B3-FAMILYSYNC START */
+      ...emptyExtraSnapshot()
+      /* B3-FAMILYSYNC END */
     });
     writeSnapshotToStorage(snap);
     return getActiveProfile();
@@ -159,7 +205,10 @@
     profiles.push(profile);
     localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
     localStorage.setItem(`${DATA_PREFIX}${id}`, JSON.stringify({
-      stars: 0, ageLevel: level, bookPassed: {}, shadowDone: {}, mapStars: {}, stickers: [], streakDays: [], daily: null, updatedAt: Date.now()
+      stars: 0, ageLevel: level, bookPassed: {}, shadowDone: {}, mapStars: {}, stickers: [], streakDays: [], daily: null, updatedAt: Date.now(),
+      /* B3-FAMILYSYNC START */
+      ...emptyExtraSnapshot()
+      /* B3-FAMILYSYNC END */
     }));
     scheduleAutoPush();
     return profile;
@@ -261,7 +310,10 @@
     const currentId = getActiveId();
     const targetId = profiles.some((p) => p.id === currentId) ? currentId : profiles[0].id;
     localStorage.setItem(ACTIVE_ID_KEY, targetId);
-    writeSnapshotToStorage(progress[targetId] || safeParse(localStorage.getItem(`${DATA_PREFIX}${targetId}`), {}));
+    /* B3-FAMILYSYNC START */
+    // 旧云端快照没有新进度字段：保留本机已有数据，不让老快照把它清空。
+    writeSnapshotToStorage(progress[targetId] || safeParse(localStorage.getItem(`${DATA_PREFIX}${targetId}`), {}), { preserveMissing: true });
+    /* B3-FAMILYSYNC END */
 
     localStorage.setItem(SYNC_CODE_KEY, code);
     localStorage.setItem(SYNC_AT_KEY, res.updated_at || new Date().toISOString());
