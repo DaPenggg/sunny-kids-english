@@ -490,7 +490,7 @@
 
   /* B2-REPORTSEED START */
   // ===== 3–4 岁（seed）周报模板：只写鼓励，不出现分数 / 排名 / 正确率 =====
-  // 数据来源：sunny_tpr_v1 / sunny_kids_book_passed / sunny_listen2_v1 / 学习天数
+  // 数据来源：sunny_kids_book_passed / sunny_listen2_v1 / 学习天数与连续天数
   // 缺失或格式未知时优雅降级为 0，并显示友好提示。
   const SEED_WEEK_KEY = 'sunny_seed_weekly_v1';
 
@@ -506,22 +506,6 @@
 
   function isSeedTier() {
     return getAgeTierKey() === 'seed';
-  }
-
-  function readTprTotals() {
-    const raw = safeParse(safeGet('sunny_tpr_v1'), null);
-    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { done: 0, commands: 0 };
-    let done = 0;
-    let commands = 0;
-    Object.keys(raw).forEach((id) => {
-      const entry = raw[id];
-      const n = typeof entry === 'number' ? entry : toNumber(entry && entry.count, 0);
-      if (n > 0) {
-        done += n;
-        commands += 1;
-      }
-    });
-    return { done, commands };
   }
 
   function readBookTotals() {
@@ -584,12 +568,9 @@
   }
 
   function readSeedTotals() {
-    const tpr = readTprTotals();
     const books = readBookTotals();
     const listen = readListen2Totals();
     return {
-      tprDone: tpr.done,
-      tprCommands: tpr.commands,
       bookPages: books.pages,
       bookSets: books.sets,
       listenCorrect: listen.correct,
@@ -604,7 +585,7 @@
     const totals = readSeedTotals();
     const week = base.week;
     const numeric = {};
-    ['tprDone', 'bookPages', 'listenCorrect'].forEach((key) => {
+    ['bookPages', 'listenCorrect'].forEach((key) => {
       numeric[key] = totals[key];
     });
 
@@ -626,12 +607,11 @@
       profile: base.profile,
       week,
       learningDays: base.learningDays,
-      tprDone: weekValue('tprDone'),
-      tprCommands: totals.tprCommands,
       bookPages: weekValue('bookPages'),
       bookSets: totals.bookSets,
       listenCorrect: weekValue('listenCorrect'),
-      listenAnswered: totals.listenAnswered
+      listenAnswered: totals.listenAnswered,
+      streak: base.streak
     };
   }
 
@@ -765,7 +745,7 @@
     const statY = 462;
     const cards = [
       { emoji: '📅', label: '学习天数', value: d.learningDays, unit: '天', line: d.learningDays > 0 ? `你坚持学了 ${d.learningDays} 天！` : '今天开始打卡吧！', bg: '#FFF4CC', accent: '#B45309' },
-      { emoji: '🕺', label: '做了动作', value: d.tprDone, unit: '个', line: d.tprDone > 0 ? `你做了 ${d.tprDone} 个动作！` : '一起动一动吧！', bg: '#DCFCE7', accent: '#15803D' },
+      { emoji: '🔥', label: '连续学习', value: d.streak, unit: '天', line: d.streak > 0 ? `你连续学了 ${d.streak} 天！` : '每天来玩一小会儿吧！', bg: '#DCFCE7', accent: '#15803D' },
       { emoji: '📖', label: '读了绘本', value: d.bookPages, unit: '页', line: d.bookPages > 0 ? `你读了 ${d.bookPages} 页绘本！` : '今晚读一本吧！', bg: '#E0F2FE', accent: '#0369A1' },
       { emoji: '🎧', label: '听音答题', value: d.listenCorrect, unit: '道', line: d.listenCorrect > 0 ? `你答对 ${d.listenCorrect} 道听音题！` : '听一听，指一指！', bg: '#FFE4E6', accent: '#BE123C' }
     ];

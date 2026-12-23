@@ -1,14 +1,13 @@
 // Sunny Kids 英语乐园 - seed（3–4 岁亲子档）今日计划模板
-// 3 个短任务：TPR 3 个动作、亲子绘本 1 页、听音选图 5 题。
+// 2 个短任务：亲子绘本 1 页、听音选图 5 题。
 // 完成状态从各模块自己的 localStorage 读取：
-//   sunny_tpr_v1 / sunny_kids_book_passed / sunny_listen2_v1
+//   sunny_kids_book_passed / sunny_listen2_v1
 // 今日基线保存在 sunny_seed_plan_v1（跨刷新恢复，第二天自动重置）。
 // 独立模块：对外暴露 window.SunnySeedPlan；starter / explorer 不走这里。
 (function () {
   'use strict';
 
   const STORAGE_KEY = 'sunny_seed_plan_v1';
-  const TPR_KEY = 'sunny_tpr_v1';
   const BOOK_KEY = 'sunny_kids_book_passed';
   const LISTEN2_KEY = 'sunny_listen2_v1';
 
@@ -64,17 +63,6 @@
   }
 
   // ---------- 各模块进度读取 ----------
-  function tprTotal() {
-    const data = readJson(TPR_KEY, null);
-    if (!data || typeof data !== 'object') return 0;
-    return Object.keys(data).reduce((sum, key) => {
-      const value = data[key];
-      if (typeof value === 'number') return sum + Math.max(0, Number(value) || 0);
-      if (value && typeof value === 'object') return sum + Math.max(0, Number(value.count) || 0);
-      return sum;
-    }, 0);
-  }
-
   function bookTotal() {
     const data = readJson(BOOK_KEY, null);
     if (!data || typeof data !== 'object') return 0;
@@ -99,7 +87,6 @@
       baselineState = {
         dateKey: today,
         baseline: {
-          tpr: Math.max(0, Number(raw.baseline.tpr) || 0),
           book: Math.max(0, Number(raw.baseline.book) || 0)
         },
         bonusClaimed: Boolean(raw.bonusClaimed)
@@ -108,7 +95,7 @@
     }
     baselineState = {
       dateKey: today,
-      baseline: { tpr: tprTotal(), book: bookTotal() },
+      baseline: { book: bookTotal() },
       bonusClaimed: false
     };
     writeJson(STORAGE_KEY, baselineState);
@@ -119,26 +106,14 @@
     if (baselineState) writeJson(STORAGE_KEY, baselineState);
   }
 
-  // ---------- 3 个任务 ----------
+  // ---------- 2 个任务 ----------
   function getTasks() {
     loadBaseline();
     const base = baselineState.baseline;
-    const tprDelta = Math.max(0, tprTotal() - base.tpr);
     const bookDelta = Math.max(0, bookTotal() - base.book);
     const l2 = listen2Stats();
 
     return [
-      {
-        id: 'tpr',
-        icon: '🕺',
-        title: '动作时间 · Move with me',
-        desc: '跟着英语指令做 3 个动作',
-        cur: Math.min(tprDelta, 3),
-        target: 3,
-        unit: ' 个',
-        done: tprDelta >= 3,
-        action: openTpr
-      },
       {
         id: 'book',
         icon: '📖',
@@ -165,15 +140,6 @@
   }
 
   // ---------- 入口动作 ----------
-  function openTpr() {
-    if (window.SunnyTPR && typeof window.SunnyTPR.open === 'function') {
-      window.SunnyTPR.open();
-      return;
-    }
-    const btn = document.getElementById('tprEntryBtn');
-    if (btn) btn.click();
-  }
-
   function openBook() {
     let sets = [];
     if (typeof window.getVisibleBookSets === 'function') sets = window.getVisibleBookSets() || [];
@@ -273,7 +239,7 @@
         ? '🎉 今天的亲子小任务全部完成！'
         : doneCount > 0
           ? `真棒！已经完成 ${doneCount} 个亲子小任务`
-          : '今天和宝宝一起玩 3 个小任务吧！';
+          : '今天和宝宝一起玩 2 个小任务吧！';
     }
     if (subEl) {
       subEl.textContent = allDone
@@ -310,7 +276,7 @@
     return true;
   }
 
-  // ---------- 从 TPR 浮层返回时自动刷新 ----------
+  // ---------- 从听音浮层返回时自动刷新 ----------
   function refreshIfVisible() {
     if (!isSeed()) return;
     const panel = document.getElementById('tab-plan');
@@ -321,14 +287,6 @@
   function bindObservers() {
     if (observersBound || typeof MutationObserver === 'undefined') return;
     observersBound = true;
-    ['tprOverlay'].forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new MutationObserver(() => {
-        if (el.classList.contains('hidden')) refreshIfVisible();
-      });
-      observer.observe(el, { attributes: true, attributeFilter: ['class'] });
-    });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) refreshIfVisible();
     });
@@ -339,7 +297,6 @@
     STORAGE_KEY,
     render,
     getTasks,
-    tprTotal,
     bookTotal,
     listen2Stats
   };

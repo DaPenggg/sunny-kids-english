@@ -13,7 +13,7 @@
   const TIERS = {
     seed: {
       label: '3–4岁亲子',
-      style: '共读 · 动作 · 绘本',
+      style: '共读 · 绘本 · 听音',
       title: '陪着看，慢慢说',
       zh: '孩子只要听懂和指认：你指图、说英文、做动作；孩子愿意指一指、动一动就很棒。',
       en: 'Listen, point and move together. No repeating needed.'
