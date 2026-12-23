@@ -1441,6 +1441,24 @@ body.hide-zh .zh-hint {
 }
 /* AGE-TIER-B0 END */
 
+/* AGE-SWITCH-TOPBAR START */
+.topbar .age-toggle {
+  order: -1;
+}
+@media (max-width: 640px) {
+  .topbar .age-toggle {
+    flex-wrap: nowrap;
+  }
+  .topbar .age-label {
+    display: none;
+  }
+  .topbar .age-btn {
+    padding: 7px 10px;
+    font-size: 1rem;
+  }
+}
+/* AGE-SWITCH-TOPBAR END */
+
 /* Plan Hero */
 .plan-hero {
   background: linear-gradient(135deg, #fff4d6 0%, #ffe3ec 55%, #dff5ff 100%);
