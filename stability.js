@@ -22,6 +22,15 @@
     return clean.length > MAX_DETAIL ? `${clean.slice(0, MAX_DETAIL)}…` : clean;
   }
 
+  // 错误上报：走现有 analytics 通道（失败时静默，不影响兜底提示）。
+  function report(kind, message, context) {
+    try {
+      if (window.SunnyAnalytics && typeof window.SunnyAnalytics.reportError === 'function') {
+        window.SunnyAnalytics.reportError(kind, message, context);
+      }
+    } catch (_) {}
+  }
+
   // ---------- 全局错误兜底 ----------
   function showError(message) {
     const detail = shorten(message);
@@ -43,6 +52,7 @@
         if (/ResizeObserver loop/i.test(event.message)) return;
         const where = event.lineno ? `（第 ${event.lineno} 行）` : '';
         showError(`${event.message}${where}`);
+        report('error', event.message, { source: event.filename, line: event.lineno });
       } catch (_) {}
     });
     window.addEventListener('unhandledrejection', (event) => {
@@ -50,6 +60,7 @@
         const reason = event ? event.reason : null;
         const message = reason && reason.message ? reason.message : String(reason || 'Promise 错误');
         showError(message);
+        report('crash', message);
       } catch (_) {}
     });
   }
@@ -68,6 +79,7 @@
     el.addEventListener('error', () => {
       lastFailedAudio = el;
       scheduleAudioToast();
+      report('error', 'audio_load_failed');
     });
     el.addEventListener('playing', () => {
       if (audioTimer) {
@@ -99,6 +111,7 @@
       if (!target || target.tagName !== 'AUDIO') return;
       lastFailedAudio = target;
       scheduleAudioToast();
+      report('error', 'audio_load_failed');
     }, true);
     document.addEventListener('playing', (event) => {
       const target = event.target;
