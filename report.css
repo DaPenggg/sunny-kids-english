@@ -1,0 +1,219 @@
+/* =========================================================
+   Phase 2 · Weekly Report Poster (SunnyReport)
+   All styles for report.js live here.
+   ========================================================= */
+
+/* Entry pill (topbar) */
+.sunny-report-entry {
+  background: linear-gradient(135deg, #ffe8a3, #ffd166);
+  border-color: #ffc93c;
+  color: #7a4e00;
+  box-shadow: 0 3px 0 #e0a800;
+}
+
+.sunny-report-entry:active {
+  box-shadow: 0 1px 0 #e0a800;
+}
+
+/* Lock page scroll while the preview is open */
+body.sunny-report-lock {
+  overflow: hidden;
+}
+
+.sunny-report-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.sunny-report-overlay.hidden {
+  display: none;
+}
+
+.sunny-report-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 38, 56, 0.55);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.sunny-report-modal {
+  position: relative;
+  z-index: 1;
+  width: min(96vw, 560px);
+  max-height: 94vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fffdf7;
+  border: 3px solid #ffe0a3;
+  border-radius: 28px;
+  padding: 18px 16px 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  animation: sunnyReportPop 0.22s ease;
+}
+
+@keyframes sunnyReportPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sunny-report-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sunny-report-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 2px 44px 10px 4px;
+}
+
+.sunny-report-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #203047;
+}
+
+.sunny-report-head span {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff9f1c;
+}
+
+.sunny-report-canvas-wrap {
+  background: linear-gradient(180deg, #fff7da, #dff4ff);
+  border-radius: 20px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+#sunnyReportCanvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 62vh;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: #fffdf8;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sunny-report-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.sunny-report-btn {
+  flex: 1 1 150px;
+  min-height: 52px;
+  border: none;
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease;
+}
+
+.sunny-report-btn:active {
+  transform: translateY(3px);
+}
+
+.sunny-report-btn.primary {
+  background: #ff7a59;
+  color: #fff;
+  box-shadow: 0 4px 0 #e55f3f;
+}
+
+.sunny-report-btn.secondary {
+  background: #4ea8de;
+  color: #fff;
+  box-shadow: 0 4px 0 #2c88c4;
+}
+
+.sunny-report-btn.hidden {
+  display: none;
+}
+
+.sunny-report-msg {
+  min-height: 1.2em;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  color: #64748b;
+}
+
+.sunny-report-msg.ok {
+  color: #15803d;
+}
+
+.sunny-report-msg.err {
+  color: #be123c;
+}
+
+.sunny-report-tip {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .sunny-report-overlay {
+    padding: 8px;
+    align-items: flex-end;
+  }
+
+  .sunny-report-modal {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 24px;
+    padding: 14px 12px 12px;
+  }
+
+  #sunnyReportCanvas {
+    max-height: 56vh;
+  }
+
+  .sunny-report-btn {
+    min-height: 56px;
+    font-size: 1.02rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunny-report-modal,
+  .sunny-report-btn {
+    animation: none;
+    transition: none;
+  }
+}

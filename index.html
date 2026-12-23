@@ -14,6 +14,9 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Sunny Kids 英语乐园 (4-6岁)</title>
   <link rel="stylesheet" href="styles.css?v=13" />
+  <!-- PHASE2-REPORT START -->
+  <link rel="stylesheet" href="report.css?v=1" />
+  <!-- PHASE2-REPORT END -->
 </head>
 <body>
   <div class="bg-clouds" aria-hidden="true">
@@ -39,6 +42,9 @@
         <span class="profile-tag">切换/同步</span>
       </button>
       <button id="parentBtn" class="pill-btn parent-pill" type="button" title="家长中心">👨‍👩‍👧 家长中心</button>
+      <!-- PHASE2-REPORT START -->
+      <button id="weeklyReportBtn" class="pill-btn sunny-report-entry" type="button" title="生成本周学习报告海报">📊 周报 · Report</button>
+      <!-- PHASE2-REPORT END -->
       <button id="toggleZhBtn" class="pill-btn active" type="button" title="显示或隐藏中文提示">
         中文提示: <span id="zhState">开</span>
       </button>
@@ -637,5 +643,8 @@
   <script src="analytics.js?v=13"></script>
   <script src="family-sync.js?v=13"></script>
   <script src="app.js?v=13"></script>
+  <!-- PHASE2-REPORT START -->
+  <script src="report.js?v=1"></script>
+  <!-- PHASE2-REPORT END -->
 </body>
 </html>
