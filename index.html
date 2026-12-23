@@ -38,6 +38,9 @@
   <!-- B2-SEEDPLAN START -->
   <link rel="stylesheet" href="plan-seed.css?v=1" />
   <!-- B2-SEEDPLAN END -->
+  <!-- P0-STICKERWORLD START -->
+  <link rel="stylesheet" href="sticker-world.css?v=1" />
+  <!-- P0-STICKERWORLD END -->
 </head>
 <body>
   <div class="bg-clouds" aria-hidden="true">
@@ -442,6 +445,43 @@
         </div>
 
         <div id="stickerBoard" class="sticker-board" aria-label="我的贴纸墙"></div>
+        <!-- P0-STICKERWORLD START -->
+        <div id="stickerWorld" class="sticker-world" aria-label="我的小世界贴纸沙箱">
+          <div class="sw-head">
+            <h4 class="sw-title">🌍 我的小世界</h4>
+            <p class="sw-sub zh-hint">把贴纸拖进小世界，随便摆、随便玩！</p>
+          </div>
+          <div id="swStage" class="sw-stage">
+            <div class="sw-scene" aria-hidden="true">
+              <div class="sw-sky"></div>
+              <div class="sw-sun"></div>
+              <div class="sw-cloud sw-cloud-a"></div>
+              <div class="sw-cloud sw-cloud-b"></div>
+              <div class="sw-grass"></div>
+            </div>
+            <div id="swCanvas" class="sw-canvas" role="application" aria-label="贴纸画布：拖动贴纸摆放位置"></div>
+            <div id="swEmpty" class="sw-empty hidden">先去闯关收集贴纸吧</div>
+          </div>
+          <div class="sw-toolbar">
+            <button id="swUndoBtn" class="sw-btn" type="button" disabled>↩️ 撤销</button>
+            <button id="swClearBtn" class="sw-btn" type="button" disabled>🧹 清空</button>
+            <div id="swScaleTools" class="sw-scale-tools hidden">
+              <button id="swScaleDown" class="sw-scale-btn" type="button" aria-label="缩小贴纸">➖</button>
+              <span id="swScaleValue" class="sw-scale-value">100%</span>
+              <button id="swScaleUp" class="sw-scale-btn" type="button" aria-label="放大贴纸">➕</button>
+            </div>
+            <span id="swSaveState" class="sw-save-state">自动保存</span>
+          </div>
+          <div class="sw-drawer-wrap">
+            <div class="sw-drawer-title">
+              <span>🎒 贴纸抽屉</span>
+              <span id="swNewBadge" class="sw-new-badge hidden">✨ 新贴纸</span>
+            </div>
+            <div id="swDrawer" class="sw-drawer" aria-label="已收集的贴纸"></div>
+          </div>
+          <div id="swHint" class="sw-hint" aria-live="polite"></div>
+        </div>
+        <!-- P0-STICKERWORLD END -->
         <div id="stickerFeedback" class="sticker-feedback" aria-live="polite"></div>
         <div id="stickerShopGrid" class="sticker-shop-grid"></div>
       </div>
@@ -604,5 +644,8 @@
   <!-- PHASE2-STABILITY START -->
   <script src="stability.js?v=13"></script>
   <!-- PHASE2-STABILITY END -->
+  <!-- P0-STICKERWORLD START -->
+  <script src="sticker-world.js?v=1"></script>
+  <!-- P0-STICKERWORLD END -->
 </body>
 </html>
