@@ -92,6 +92,8 @@ function attachCollectors(page) {
   page.on('requestfailed', (req) => {
     const url = req.url();
     if (!url.startsWith('http://127.0.0.1')) return; // 外部 TTS 请求在测试里被拦截，不算回归
+    // 切标签 / 暂停播放会让进行中的音频请求以 ERR_ABORTED 结束，这是正常的取消，不是加载失败。
+    if (req.failure()?.errorText === 'net::ERR_ABORTED') return;
     errors.push(`requestfailed: ${url} ${req.failure()?.errorText || ''}`);
   });
   page.on('response', (res) => {
