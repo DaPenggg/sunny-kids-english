@@ -114,7 +114,30 @@
   }
 
   // ---------- 错误 / 崩溃上报 ----------
-  // 只上报脱敏后的错误摘要：去掉 URL、邮箱、长数字、文件路径，不采集用户名或输入内容。
+  // 只上报脱敏后的错误摘要：去掉 URL、邮箱、长数字、文件路径和宝宝/家庭档案名，
+  // 不采集用户名或输入内容。
+  function getProfileNames() {
+    try {
+      const family = window.SunnyFamily;
+      if (!family) return [];
+      const names = [];
+      const push = (profile) => {
+        if (!profile || !profile.name) return;
+        const name = String(profile.name).trim();
+        if (name.length >= 2) names.push(name);
+      };
+      if (typeof family.getActiveProfile === 'function') push(family.getActiveProfile());
+      if (typeof family.getProfiles === 'function') {
+        const list = family.getProfiles();
+        if (Array.isArray(list)) list.forEach(push);
+      }
+      // 长的先替换，避免短名字先命中把长名字拆碎。
+      return Array.from(new Set(names)).sort((a, b) => b.length - a.length);
+    } catch (_) {
+      return [];
+    }
+  }
+
   function sanitizeErrorText(value) {
     let text = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
     if (!text) return '';
@@ -124,6 +147,10 @@
       .replace(/\b(?:\d[ -]?){6,}\b/g, '[number]')
       .replace(/[A-Za-z]:\\[^\s]+/g, '[path]')
       .replace(/\/[\w./-]{12,}/g, '[path]');
+    // 宝宝 / 家庭档案名：从 SunnyFamily 动态读取，取不到就跳过。
+    getProfileNames().forEach((name) => {
+      text = text.split(name).join('[name]');
+    });
     return text.slice(0, 96);
   }
 

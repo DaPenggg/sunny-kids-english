@@ -39,7 +39,8 @@ html, body {
   font-family: "Fredoka", "Nunito", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   background: linear-gradient(180deg, #dff5ff 0%, #fff9ec 38%, #fff3d6 100%);
   color: var(--ink);
-  overflow-x: hidden;
+  /* UI-FIX：clip 横向裁切但不建立滚动容器（hidden 会让 body 变成滚动容器，破坏 sticky）。 */
+  overflow-x: clip;
 }
 
 .bg-clouds {
@@ -158,6 +159,8 @@ html, body {
 .tab-btn {
   flex: 1 1 0;
   min-width: 112px;
+  /* TOUCH-FIX：触控目标 ≥ 44×44。 */
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1443,6 +1446,9 @@ body.hide-zh .zh-hint {
   color: #475569;
   font-weight: 800;
   font-size: 0.9rem;
+  /* TOUCH-FIX：触控目标 ≥ 44×44（ iPad 上原来约 35px 高）。 */
+  min-height: 44px;
+  min-width: 44px;
   padding: 8px 14px;
   border-radius: 999px;
   cursor: pointer;
