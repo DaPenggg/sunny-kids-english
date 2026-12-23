@@ -1,0 +1,421 @@
+/* Sunny Kids 英语乐园 - 生活场景（Life scenes）
+   与 life-scenes.js 配套；命名空间 .life-scenes-* / .life-scene-*。
+   纯 CSS + emoji，无图片、无网络请求。 */
+
+/* ---------- 主题单词页顶部的横向卡片区 ---------- */
+.life-scenes-mount {
+  margin-bottom: 20px;
+}
+
+.life-scenes-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.life-scenes-title {
+  margin: 0;
+  font-size: 1.16rem;
+  color: #203047;
+}
+
+.life-scenes-sub {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted, #6b7280);
+}
+
+.life-scenes-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 6px 4px 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.life-scenes-row::-webkit-scrollbar {
+  height: 8px;
+}
+
+.life-scenes-row::-webkit-scrollbar-thumb {
+  background: rgba(43, 52, 69, 0.16);
+  border-radius: 999px;
+}
+
+.life-scene-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 148px;
+  min-height: 142px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  background: var(--scene-bg, linear-gradient(160deg, #ffe6a7, #ffb347));
+  color: #1f2d42;
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  scroll-snap-align: start;
+  box-shadow: 0 7px 0 rgba(43, 52, 69, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.life-scene-card::after {
+  content: '';
+  position: absolute;
+  right: -18px;
+  bottom: -22px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.life-scene-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 11px 0 rgba(43, 52, 69, 0.1);
+}
+
+.life-scene-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 4px 0 rgba(43, 52, 69, 0.1);
+}
+
+.life-scene-card-emoji {
+  font-size: 2.1rem;
+  line-height: 1.1;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.12));
+}
+
+.life-scene-card-name {
+  font-size: 1.06rem;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+.life-scene-card-zh {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: rgba(31, 45, 66, 0.72) !important;
+}
+
+.life-scene-card-progress {
+  margin-top: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #2b3445;
+  font-size: 0.76rem;
+  font-weight: 900;
+  box-shadow: 0 2px 0 rgba(43, 52, 69, 0.08);
+}
+
+/* ---------- 场景页（覆盖在应用上方） ---------- */
+body.life-scene-open {
+  overflow: hidden;
+}
+
+.life-scene-page {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 14px 40px;
+  background: rgba(255, 249, 236, 0.96);
+  backdrop-filter: blur(4px);
+}
+
+.life-scene-page.hidden {
+  display: none;
+}
+
+.life-scene-page-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  animation: lifeSceneIn 0.25s ease;
+}
+
+@keyframes lifeSceneIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.life-scene-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: 18px 20px 22px;
+  background: linear-gradient(160deg, #fff4c2, #ffb347);
+  color: #1f2d42;
+  box-shadow: 0 12px 0 rgba(43, 52, 69, 0.08);
+}
+
+.life-scene-hero-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.life-scene-back,
+.life-scene-say-btn {
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f2d42;
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 10px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(43, 52, 69, 0.12);
+  transition: transform 0.12s ease;
+}
+
+.life-scene-say-btn {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  font-size: 1.25rem;
+  border-radius: 50%;
+}
+
+.life-scene-back:active,
+.life-scene-say-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(43, 52, 69, 0.12);
+}
+
+.life-scene-hero-main {
+  position: relative;
+  z-index: 2;
+  font-size: 4.4rem;
+  line-height: 1.1;
+  margin-top: 6px;
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.14));
+}
+
+.life-scene-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 4px;
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+.life-scene-title-zh {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: rgba(31, 45, 66, 0.72) !important;
+}
+
+.life-scene-desc {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(31, 45, 66, 0.8);
+}
+
+.life-scene-line {
+  position: relative;
+  z-index: 2;
+  margin: 12px 0 14px;
+  width: 100%;
+  border: 2px dashed rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #1f2d42;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.life-scene-line:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.life-scene-line:active {
+  transform: translateY(2px);
+}
+
+.life-scene-line-en {
+  font-size: 1.18rem;
+  font-weight: 900;
+}
+
+.life-scene-line-zh {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(31, 45, 66, 0.72) !important;
+}
+
+.life-scene-line-tag {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1f73b7;
+}
+
+.life-scene-progress {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.life-scene-progress-text {
+  font-size: 0.85rem;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.life-scene-progress-track {
+  flex: 1 1 140px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+}
+
+.life-scene-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #48c78e, #2ea86f);
+  transition: width 0.3s ease;
+}
+
+/* hero 里的浮动 emoji 装饰 */
+.life-scene-hero-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.life-scene-deco {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.45;
+  animation: lifeSceneFloat 6s ease-in-out infinite;
+}
+
+.life-scene-deco-1 { top: 16%; right: 8%; animation-delay: 0s; }
+.life-scene-deco-2 { top: 42%; right: 20%; font-size: 1.6rem; animation-delay: 1.2s; }
+.life-scene-deco-3 { bottom: 30%; right: 5%; font-size: 2.4rem; animation-delay: 2.1s; }
+.life-scene-deco-4 { top: 12%; right: 34%; font-size: 1.5rem; animation-delay: 0.6s; }
+.life-scene-deco-5 { bottom: 12%; right: 28%; font-size: 1.8rem; animation-delay: 1.7s; }
+
+@keyframes lifeSceneFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* ---------- 场景页里的词卡网格 ---------- */
+.life-scene-words {
+  margin-top: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.life-scene-word {
+  position: relative;
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  transition: transform 0.15s ease, outline-color 0.2s ease;
+}
+
+.life-scene-word.seen {
+  outline-color: #48c78e;
+}
+
+.life-scene-word-check {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #48c78e;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 rgba(43, 52, 69, 0.14);
+}
+
+.life-scene-word.seen .life-scene-word-check {
+  display: flex;
+  animation: lifeSceneCheck 0.3s ease;
+}
+
+@keyframes lifeSceneCheck {
+  0% { transform: scale(0.4); }
+  70% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 小屏适配 ---------- */
+@media (max-width: 560px) {
+  .life-scene-card {
+    width: 132px;
+    min-height: 132px;
+  }
+
+  .life-scene-hero {
+    padding: 14px 14px 18px;
+    border-radius: 24px;
+  }
+
+  .life-scene-hero-main {
+    font-size: 3.5rem;
+  }
+
+  .life-scene-title {
+    font-size: 1.55rem;
+  }
+
+  .life-scene-line-en {
+    font-size: 1.02rem;
+  }
+
+  .life-scene-words {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-scene-page-inner,
+  .life-scene-deco,
+  .life-scene-word.seen .life-scene-word-check {
+    animation: none;
+  }
+
+  .life-scene-progress-fill {
+    transition: none;
+  }
+}
