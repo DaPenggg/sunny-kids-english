@@ -44,7 +44,9 @@ const CATEGORIES = [
       { word: 'Frog', zh: '青蛙', emoji: '🐸', level: 2 },
       { word: 'Bird', zh: '小鸟', emoji: '🐦', level: 1 },
       /* B1-L1WORDS START */
-      { word: 'Fish', zh: '小鱼', emoji: '🐟', level: 1 }
+      { word: 'Fish', zh: '小鱼', emoji: '🐟', level: 1 },
+      { word: 'Pig', zh: '小猪', emoji: '🐷', level: 1 },
+      { word: 'Cow', zh: '奶牛', emoji: '🐮', level: 1 }
       /* B1-L1WORDS END */
     ]
   },
@@ -308,8 +310,8 @@ const SENTENCES = [
   { tag: '能力表达', emoji: '🏊', zh: '我会游泳。', text: 'I can swim fast.', level: 2 },
   { tag: '校园生活', emoji: '📘', zh: '打开你的书本。', text: 'Open your book please.', level: 2 },
   { tag: '颜色描述', emoji: '☀️', zh: '太阳是黄色的。', text: 'The sun is yellow.', level: 2 },
-  { tag: '日常动作', emoji: '📖', zh: '我们每天都阅读。', text: 'We read every day.', level: 3 },
-  { tag: '动物特征', emoji: '🐘', zh: '大象非常大。', text: 'The elephant is very big.', level: 3 },
+  { tag: '日常动作', emoji: '📖', zh: '我们每天都阅读。', text: 'We read every day.', level: 2 },
+  { tag: '动物特征', emoji: '🐘', zh: '大象非常大。', text: 'The elephant is very big.', level: 2 },
   { tag: '礼貌用语', emoji: '🙏', zh: '非常感谢你。', text: 'Thank you very much.', level: 1 },
   { tag: '起床问候', emoji: '🌞', zh: '早上好，妈妈！', text: 'Good morning mom.', level: 1 },
   { tag: '睡前道别', emoji: '🌙', zh: '晚安，做个好梦。', text: 'Good night sweet dreams.', level: 1 },
@@ -320,7 +322,16 @@ const SENTENCES = [
   { tag: '分享友好', emoji: '🧸', zh: '我们一起玩吧！', text: 'Let us play together.', level: 2 },
   { tag: '家庭表达', emoji: '❤️', zh: '我爱我的家人。', text: 'I love my family.', level: 1 },
   { tag: '卫生习惯', emoji: '🫧', zh: '先去洗洗手。', text: 'Wash your hands first.', level: 2 },
-  { tag: '生日祝福', emoji: '🎂', zh: '祝你生日快乐！', text: 'Happy birthday to you.', level: 1 }
+  { tag: '生日祝福', emoji: '🎂', zh: '祝你生日快乐！', text: 'Happy birthday to you.', level: 1 },
+  /* CALIB-L3 START */
+  { tag: '观察问答', emoji: '🐦', zh: '你能看到树上的小鸟吗？', text: 'Can you see the bird up in the tree?', level: 3 },
+  { tag: '对比描述', emoji: '🐱', zh: '猫很小，但狗很大。', text: 'The cat is small, but the dog is big.', level: 3 },
+  { tag: '顺序表达', emoji: '🧼', zh: '先洗手，再吃蛋糕。', text: 'First wash your hands, then eat your cake.', level: 3 },
+  { tag: '位置问答', emoji: '🧢', zh: '我的帽子在哪里？它在床上。', text: 'Where is my hat? It is on the bed.', level: 3 },
+  { tag: '原因表达', emoji: '🍎', zh: '我喜欢苹果，因为它们很甜。', text: 'I like apples because they are sweet.', level: 3 },
+  { tag: '颜色问答', emoji: '☀️', zh: '太阳是什么颜色？它是黄色的。', text: 'What color is the sun? It is yellow.', level: 3 },
+  { tag: '时间顺序', emoji: '🌳', zh: '午饭后，我们去外面玩。', text: 'After lunch, we go outside to play.', level: 3 }
+  /* CALIB-L3 END */
 ];
 
 // Picture Book Sets (10 themes x 10 words = 100 simple pages!)
@@ -473,7 +484,7 @@ const BOOK_SETS = [
     id: 'body',
     name: '身体部位',
     icon: '😊',
-    level: 1,
+    level: 2,
     pages: [
       { word: 'eye', scene: '👀 ✨ 😊', bg: 'linear-gradient(145deg,#e0f2fe,#bae6fd)', text: 'Touch your eyes.', zh: '摸摸你的眼睛。' },
       { word: 'ear', scene: '👂 🎵 😊', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'Touch your ears.', zh: '摸摸你的耳朵。' },
@@ -623,16 +634,66 @@ const BOOK_SETS = [
     icon: '🎂',
     level: 3,
     pages: [
-      { word: 'party', scene: '🎉 🎈 🎶', bg: 'linear-gradient(145deg,#fce7f3,#fde68a)', text: 'It is a party.', zh: '今天有一场派对。' },
-      { word: 'cake', scene: '🎂 🍓 🕯️', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'A big birthday cake.', zh: '一个大大的生日蛋糕。' },
-      { word: 'balloon', scene: '🎈 🔴 🔵', bg: 'linear-gradient(145deg,#dbeafe,#fecaca)', text: 'I like the balloon.', zh: '我喜欢这个气球。' },
-      { word: 'gift', scene: '🎁 🎀 ✨', bg: 'linear-gradient(145deg,#f3e8ff,#ddd6fe)', text: 'Open the nice gift.', zh: '打开漂亮的礼物。' },
-      { word: 'sing', scene: '🎤 🎵 😄', bg: 'linear-gradient(145deg,#fef9c3,#fde047)', text: 'Sing the birthday song.', zh: '唱生日快乐歌。' },
-      { word: 'wish', scene: '🙏 🕯️ ⭐', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'Make a sweet wish.', zh: '许一个甜甜的愿望。' },
-      { word: 'juice', scene: '🧃 🍊 😋', bg: 'linear-gradient(145deg,#ffedd5,#fdba74)', text: 'Drink sweet orange juice.', zh: '喝甜甜的橙汁。' },
-      { word: 'thank', scene: '🙏 ❤️ 😊', bg: 'linear-gradient(145deg,#dcfce7,#bbf7d0)', text: 'Thank you my friends.', zh: '谢谢我的朋友们！' }
+      { word: 'party', scene: '🎉 🎈 🎶', bg: 'linear-gradient(145deg,#fce7f3,#fde68a)', text: 'Today is my birthday, and we have a party.', zh: '今天是我的生日，我们办了一场派对。' },
+      { word: 'cake', scene: '🎂 🍓 🕯️', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'Look at the big cake on the table.', zh: '看桌上那个大大的蛋糕。' },
+      { word: 'balloon', scene: '🎈 🔴 🔵', bg: 'linear-gradient(145deg,#dbeafe,#fecaca)', text: 'Can you help me blow up the balloons?', zh: '你能帮我吹气球吗？' },
+      { word: 'gift', scene: '🎁 🎀 ✨', bg: 'linear-gradient(145deg,#f3e8ff,#ddd6fe)', text: 'I open the gift and say thank you.', zh: '我打开礼物，说一声谢谢。' },
+      { word: 'sing', scene: '🎤 🎵 😄', bg: 'linear-gradient(145deg,#fef9c3,#fde047)', text: 'All my friends sing the birthday song.', zh: '我的好朋友们一起唱生日歌。' },
+      { word: 'wish', scene: '🙏 🕯️ ⭐', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'I close my eyes and make a wish.', zh: '我闭上眼睛，许一个愿望。' },
+      { word: 'juice', scene: '🧃 🍊 😋', bg: 'linear-gradient(145deg,#ffedd5,#fdba74)', text: 'Would you like some orange juice?', zh: '你想喝一点橙汁吗？' },
+      { word: 'thank', scene: '🙏 ❤️ 😊', bg: 'linear-gradient(145deg,#dcfce7,#bbf7d0)', text: 'Thank you, friends, for this happy day!', zh: '谢谢你们，朋友们，今天真开心！' }
+    ]
+  },
+  /* CALIB-L3 START */
+  {
+    id: 'market',
+    name: '去市场',
+    icon: '🛒',
+    level: 3,
+    pages: [
+      { word: 'apple', scene: '🍎 🛒 😋', bg: 'linear-gradient(145deg,#ffd6d6,#ffe8cc)', text: 'How much is the red apple?', zh: '这个红苹果多少钱？' },
+      { word: 'banana', scene: '🍌 🧺 ☀️', bg: 'linear-gradient(145deg,#fff3b0,#fefae0)', text: 'I want to buy two bananas, please.', zh: '请给我两根香蕉。' },
+      { word: 'milk', scene: '🥛 🛒 ❄️', bg: 'linear-gradient(145deg,#e0f2fe,#f8fafc)', text: 'We need some milk for breakfast.', zh: '我们早餐需要一些牛奶。' },
+      { word: 'egg', scene: '🥚 🧺 ✨', bg: 'linear-gradient(145deg,#fff8db,#ffecb3)', text: 'These eggs are fresh and white.', zh: '这些鸡蛋又新鲜又白净。' },
+      { word: 'cake', scene: '🎂 🛍️ 🎉', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'Can I have a small cake?', zh: '我可以要一个小蛋糕吗？' },
+      { word: 'fish', scene: '🐟 🧊 🌊', bg: 'linear-gradient(145deg,#cffafe,#a5f3fc)', text: 'The fish is very fresh today.', zh: '今天的鱼很新鲜。' },
+      { word: 'money', scene: '💰 👛 🙏', bg: 'linear-gradient(145deg,#fef3c7,#fde68a)', text: 'Here is the money for you.', zh: '这是给你的钱。' },
+      { word: 'home', scene: '🏡 🛍️ 😊', bg: 'linear-gradient(145deg,#dcfce7,#bbf7d0)', text: 'We go home with a big bag.', zh: '我们提着大袋子回家。' }
+    ]
+  },
+  {
+    id: 'my-day',
+    name: '我的一天',
+    icon: '🌞',
+    level: 3,
+    pages: [
+      { word: 'morning', scene: '🌞 🛏️ 😊', bg: 'linear-gradient(145deg,#fff3b0,#ffd166)', text: 'In the morning, I wake up and stretch.', zh: '早上，我醒来伸个懒腰。' },
+      { word: 'wash', scene: '🫧 🪥 😊', bg: 'linear-gradient(145deg,#caf0f8,#dff5ff)', text: 'First I wash, then I brush my teeth.', zh: '我先洗脸，再刷牙。' },
+      { word: 'shoe', scene: '👟 🍞 😋', bg: 'linear-gradient(145deg,#fef9c3,#fde047)', text: 'After breakfast, I put on my shoes.', zh: '吃完早饭，我穿上鞋子。' },
+      { word: 'run', scene: '🏃 🌳 😄', bg: 'linear-gradient(145deg,#dcfce7,#bbf7d0)', text: 'I run to the park with my dad.', zh: '我和爸爸跑到公园。' },
+      { word: 'rice', scene: '🍚 🥕 🥢', bg: 'linear-gradient(145deg,#f8fafc,#e2e8f0)', text: 'At lunch, I eat rice and vegetables.', zh: '午饭时，我吃米饭和蔬菜。' },
+      { word: 'nap', scene: '🛏️ 💤 🌙', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'I take a nap when I am tired.', zh: '累了，我就睡个午觉。' },
+      { word: 'bath', scene: '🛁 🫧 🦆', bg: 'linear-gradient(145deg,#caf0f8,#bae6fd)', text: 'In the evening, I take a warm bath.', zh: '晚上，我洗个热水澡。' },
+      { word: 'sleep', scene: '📖 🌙 😴', bg: 'linear-gradient(145deg,#e0e7ff,#ddd6fe)', text: 'Finally, I read a book and go to sleep.', zh: '最后，我看一本书，然后睡觉。' }
+    ]
+  },
+  {
+    id: 'rainy-day',
+    name: '雨天出门',
+    icon: '🌧️',
+    level: 3,
+    pages: [
+      { word: 'rain', scene: '🌧️ ☂️ 👧', bg: 'linear-gradient(145deg,#bae6fd,#7dd3fc)', text: 'It is raining, so I take my umbrella.', zh: '下雨了，所以我带上雨伞。' },
+      { word: 'boots', scene: '🥾 💧 😄', bg: 'linear-gradient(145deg,#cffafe,#a5f3fc)', text: 'I put on my boots and jump in puddles.', zh: '我穿上雨靴，在水坑里跳。' },
+      { word: 'duck', scene: '🦆 💧 🌿', bg: 'linear-gradient(145deg,#fefae0,#e9edc9)', text: 'The little duck likes the wet weather.', zh: '小鸭子喜欢湿湿的天气。' },
+      { word: 'thunder', scene: '⛈️ ⚡ 😮', bg: 'linear-gradient(145deg,#cbd5e1,#94a3b8)', text: 'Can you hear the loud thunder?', zh: '你能听见响响的雷声吗？' },
+      { word: 'scared', scene: '😨 🤗 💛', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'I feel scared, but my mom hugs me.', zh: '我有点害怕，但妈妈抱抱我。' },
+      { word: 'stop', scene: '🌦️ ☁️ 🙂', bg: 'linear-gradient(145deg,#e0f2fe,#bae6fd)', text: 'After a while, the rain stops.', zh: '过了一会儿，雨停了。' },
+      { word: 'rainbow', scene: '🌈 ☁️ ✨', bg: 'linear-gradient(145deg,#fce7f3,#bae6fd)', text: 'Look! There is a rainbow in the sky.', zh: '看！天上有一道彩虹。' },
+      { word: 'sun', scene: '🌞 🛝 😄', bg: 'linear-gradient(145deg,#fef08a,#fde047)', text: 'The sun is out, and we can play again.', zh: '太阳出来了，我们又可以玩啦。' }
     ]
   }
+  /* CALIB-L3 END */
 ];
 
 // Daily Conversation Shadowing Scenes (6 packs x 7 sentences = 42 sentences)
@@ -658,7 +719,7 @@ const SHADOW_SCENES = [
     name: '餐桌小礼仪',
     icon: '🍽️',
     desc: '吃饭喝水用得上，开心享用每一餐',
-    level: 2,
+    level: 1,
     items: [
       { emoji: '🫧', text: 'Wash your hands first.', zh: '先去洗洗手。', tip: '饭前好习惯' },
       { emoji: '😋', text: 'I am hungry.', zh: '我饿了。', tip: '摸摸小肚子说一遍' },
