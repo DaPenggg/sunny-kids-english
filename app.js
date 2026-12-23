@@ -3561,6 +3561,12 @@ function initPlan() {
 }
 
 function renderPlanPanel() {
+  /* DAILY-RITUAL START */
+  // 每日仪式入口按钮（独立模块 daily-ritual.js，缺失时静默跳过）。
+  if (window.SunnyDailyRitual && typeof window.SunnyDailyRitual.renderEntry === 'function') {
+    window.SunnyDailyRitual.renderEntry();
+  }
+  /* DAILY-RITUAL END */
   /* B2-SEEDPLAN START */
   const seedPlanGrid = document.getElementById('dailyTasksGrid');
   const seedPlanHeading = document.getElementById('plan-heading');
