@@ -108,6 +108,7 @@ html, body {
 }
 
 .pill-btn {
+  min-height: 44px;
   border: 2px solid #e2e8f0;
   background: #fff;
   color: var(--ink);

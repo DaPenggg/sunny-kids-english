@@ -3,6 +3,7 @@
 
 /* ===== 顶栏等级徽章 ===== */
 .identity-level-pill {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 8px;

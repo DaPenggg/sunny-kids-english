@@ -37,6 +37,7 @@
 /* UI-POLISH START：家长入口移入顶栏后不再悬浮遮挡内容。 */
 .topbar .sunny-parent-entry {
   position: static;
+  min-height: 44px;
   right: auto;
   bottom: auto;
   z-index: auto;
