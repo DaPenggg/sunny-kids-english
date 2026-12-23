@@ -490,15 +490,17 @@
   function renderPill(snap) {
     const btn = document.getElementById('identityLevelPill');
     if (!btn) return;
+    /* POLISH START */
+    // 孩子端只显示徽章 emoji + 细进度条；等级文字与 XP 只在家长中心「成长」小节。
     btn.innerHTML = `
       <span class="identity-pill-emoji" aria-hidden="true">${snap.level.emoji}</span>
       <span class="identity-pill-stack">
-        <span class="identity-pill-text">Lv.${snap.levelNumber} · ${esc(snap.level.zh)}</span>
-        <span class="identity-pill-bar" aria-hidden="true"><span style="width:${snap.progress}%"></span></span>
+        <span class="identity-pill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${snap.progress}" aria-label="成长进度"><span style="width:${snap.progress}%"></span></span>
       </span>
     `;
-    btn.title = `${snap.level.zh} ${snap.level.en} · ${snap.xp} XP · 我的护照 Passport`;
-    btn.setAttribute('aria-label', `我的成长护照，当前等级 ${snap.levelNumber} ${snap.level.zh} ${snap.level.en}，${snap.xp} 成长值`);
+    btn.title = '我的护照 · My passport';
+    btn.setAttribute('aria-label', '打开我的成长护照 · Open my passport');
+    /* POLISH END */
   }
 
   function renderLevelUp(snap) {

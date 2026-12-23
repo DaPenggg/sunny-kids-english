@@ -106,13 +106,14 @@
         <span id="starCount">0</span>
       </div>
       <!-- IDENTITY START -->
-      <button id="identityLevelPill" class="identity-level-pill" type="button" title="我的成长护照 · My passport">
+      <!-- POLISH START -->
+      <button id="identityLevelPill" class="identity-level-pill" type="button" title="我的护照 · My passport" aria-label="打开我的成长护照 · Open my passport">
         <span class="identity-pill-emoji" aria-hidden="true">🌱</span>
         <span class="identity-pill-stack">
-          <span class="identity-pill-text">Lv.1 · 小芽</span>
-          <span class="identity-pill-bar" aria-hidden="true"><span style="width:0%"></span></span>
+          <span class="identity-pill-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="成长进度"><span style="width:0%"></span></span>
         </span>
       </button>
+      <!-- POLISH END -->
       <!-- IDENTITY END -->
       <!-- AGE-SWITCH-TOPBAR START -->
       <div class="age-switch-wrap">
@@ -221,7 +222,9 @@
             <h3>🔥 7 天打卡日历</h3>
             <p class="streak-sub zh-hint">坚持每天完成小计划，养成快乐好习惯</p>
           </div>
-          <span id="streakCountPill" class="progress-pill warm">已连续打卡 0 天</span>
+          <!-- POLISH START -->
+          <span id="streakCountPill" class="progress-pill warm">本周来了 0 天 · 0 days this week</span>
+          <!-- POLISH END -->
         </div>
         <div id="streakCalendar" class="streak-calendar"></div>
       </div>

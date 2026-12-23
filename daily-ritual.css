@@ -941,3 +941,81 @@ body.sdr-lock {
     animation: none !important;
   }
 }
+
+/* =========================================================
+   POLISH：seed 合并步骤 + 具体回顾（4 步仪式）
+   ========================================================= */
+/* POLISH START */
+.sdr-combo {
+  display: flex;
+  flex-direction: column;
+}
+
+.sdr-combo-block + .sdr-combo-block {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px dashed #ffe3c2;
+}
+
+.sdr-overlay.is-night .sdr-combo-block + .sdr-combo-block {
+  border-top-color: #d8d4fe;
+}
+
+.sdr-combo .sdr-book-art {
+  min-height: 110px;
+}
+
+.sdr-combo .sdr-book-scene {
+  font-size: 2.2rem;
+}
+
+.sdr-word-card.is-compact {
+  margin: 6px 0 10px;
+  padding: 12px;
+  gap: 2px;
+}
+
+.sdr-word-card.is-compact .sdr-word-emoji {
+  font-size: 3rem;
+}
+
+.sdr-word-card.is-compact .sdr-word-en {
+  font-size: 1.5rem;
+}
+
+.sdr-finish-recap {
+  margin: 12px auto 0;
+  max-width: 560px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: #fff7e6;
+  border: 2px dashed #ffd9a8;
+}
+
+.sdr-finish-recap-zh {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #e55f3f;
+}
+
+.sdr-finish-recap-en {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #8a6a4a;
+}
+
+.sdr-overlay.is-night .sdr-finish-recap {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.sdr-overlay.is-night .sdr-finish-recap-zh {
+  color: #6366f1;
+}
+
+.sdr-overlay.is-night .sdr-finish-recap-en {
+  color: #4c1d95;
+}
+/* POLISH END */

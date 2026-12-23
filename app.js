@@ -3769,21 +3769,18 @@ function renderStreakCalendar() {
     cal.appendChild(cell);
   }
 
-  // Compute current consecutive streak ending today (or yesterday)
-  let streak = 0;
-  for (let i = 0; i < 365; i++) {
+  /* POLISH START */
+  // 正向累积：最近 7 天来了几天，不显示断签 / 清零。
+  let weekDays = 0;
+  for (let i = 0; i < 7; i++) {
     const d = new Date(today);
     d.setDate(today.getDate() - i);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    if (state.streakDays.includes(key)) {
-      streak += 1;
-    } else if (i === 0) {
-      continue;
-    } else {
-      break;
-    }
+    if (state.streakDays.includes(key)) weekDays += 1;
   }
-  document.getElementById('streakCountPill').textContent = `已连续打卡 ${streak} 天`;
+  const streakPill = document.getElementById('streakCountPill');
+  if (streakPill) streakPill.textContent = `本周来了 ${weekDays} 天 · ${weekDays} days this week`;
+  /* POLISH END */
 }
 
 function renderStickerHouse() {
