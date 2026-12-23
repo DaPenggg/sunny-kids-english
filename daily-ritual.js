@@ -468,15 +468,24 @@
     const panel = document.getElementById('tab-plan');
     if (!panel) return;
 
+    /* UI-POLISH START
+       入口放到世界路径顶部，并降级为轻量小按钮，让「继续」成为唯一主 CTA。 */
+    const pathHost = document.querySelector('#worldPathRoot .wp-heading');
     let wrap = document.getElementById('dailyRitualEntry');
     if (!wrap) {
       wrap = document.createElement('div');
       wrap.id = 'dailyRitualEntry';
       wrap.className = 'sdr-entry-wrap';
-      const header = panel.querySelector('.panel-header');
-      if (header && header.parentNode === panel) panel.insertBefore(wrap, header);
-      else panel.insertBefore(wrap, panel.firstChild);
+      if (pathHost) pathHost.appendChild(wrap);
+      else {
+        const header = panel.querySelector('.panel-header');
+        if (header && header.parentNode === panel) panel.insertBefore(wrap, header);
+        else panel.insertBefore(wrap, panel.firstChild);
+      }
     }
+    if (pathHost && wrap.parentNode !== pathHost) pathHost.appendChild(wrap);
+    wrap.classList.toggle('sdr-entry-wrap--compact', Boolean(pathHost));
+    const compact = Boolean(pathHost);
 
     const progress = loadProgress();
     const mode = modeKey();
@@ -498,14 +507,25 @@
     }
     /* POLISH END */
 
-    const mainLabel = done
+    const fullLabel = done
       ? '✅ 今天完成啦 · Play again'
       : step > 0
         ? '▶️ 继续今天的 5 分钟 · Continue'
         : "▶️ 开始今天的 5 分钟 · Start today's 5 minutes";
+    const compactLabel = done
+      ? '✅ 仪式完成'
+      : step > 0
+        ? '⏱ 继续仪式'
+        : '⏱ 5 分钟仪式';
+    const mainLabel = compact ? compactLabel : fullLabel;
+    const ariaLabel = done
+      ? '每日仪式今天已完成，再玩一次'
+      : step > 0
+        ? '继续今天的 5 分钟每日仪式'
+        : '开始今天的 5 分钟每日仪式';
 
     wrap.innerHTML = `
-      <button id="dailyRitualStartBtn" class="sdr-entry-btn${isSeed ? ' is-seed' : ''}${done ? ' is-done' : ''}" type="button">
+      <button id="dailyRitualStartBtn" class="sdr-entry-btn${isSeed ? ' is-seed' : ''}${done ? ' is-done' : ''}" type="button" aria-label="${ariaLabel}">
         <span class="sdr-entry-icon" aria-hidden="true">${done ? '✅' : night ? '🌙' : '🌞'}</span>
         <span class="sdr-entry-copy">
           <span class="sdr-entry-main">${mainLabel}</span>
@@ -525,6 +545,7 @@
         open();
       });
     }
+    /* UI-POLISH END */
   }
 
   // ---------------------------------------------------------

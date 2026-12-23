@@ -145,3 +145,17 @@
   }
 }
 /* B2-SEEDPLAN END */
+
+/* UI-POLISH START */
+@media (prefers-reduced-motion: reduce) {
+  .seed-task-card,
+  .seed-task-bar-fill {
+    transition: none;
+  }
+
+  .seed-task-card:hover,
+  .seed-task-card:active {
+    transform: none;
+  }
+}
+/* UI-POLISH END */

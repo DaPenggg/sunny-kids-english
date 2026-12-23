@@ -734,6 +734,13 @@
     if (!els.certMsg) return;
     els.certMsg.textContent = text || '';
     els.certMsg.className = `identity-cert-msg${kind ? ` ${kind}` : ''}`;
+    /* UI-POLISH START：导出失败时高亮证书区域，提示长按保存。 */
+    if (els.certStage) {
+      els.certStage.querySelectorAll('.identity-cert-card').forEach((card) => {
+        card.classList.toggle('is-export-error', kind === 'err');
+      });
+    }
+    /* UI-POLISH END */
   }
 
   function findCert(id) {

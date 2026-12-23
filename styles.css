@@ -15,6 +15,18 @@
   --radius: 24px;
 }
 
+/* UI-POLISH START */
+/* 统一 z-index 阶梯：所有浮层都从这里取值，避免互相压盖。
+   nav(底部导航/顶栏) < sheet(弹层) < passport(护照/证书) < bubble(气泡提示) < break(护眼休息，最高) */
+:root {
+  --z-nav: 30;
+  --z-sheet: 100;
+  --z-passport: 200;
+  --z-bubble: 250;
+  --z-break: 9999;
+}
+/* UI-POLISH END */
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -42,17 +54,12 @@ html, body {
   position: absolute;
   font-size: 46px;
   opacity: 0.45;
-  animation: floatSlow 9s ease-in-out infinite;
+  /* UI-POLISH：背景云保持静态，首页同时运行的循环动画收敛到 2 个。 */
 }
 .c1 { top: 24px; left: 4%; }
-.c2 { top: 90px; right: 6%; animation-delay: 2s; font-size: 56px; }
-.c3 { bottom: 60px; left: 6%; animation-delay: 4s; font-size: 36px; }
-.c4 { bottom: 40px; right: 5%; animation-delay: 1s; font-size: 52px; }
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
+.c2 { top: 90px; right: 6%; font-size: 56px; }
+.c3 { bottom: 60px; left: 6%; font-size: 36px; }
+.c4 { bottom: 40px; right: 5%; font-size: 52px; }
 
 .topbar {
   position: relative;
@@ -1078,7 +1085,7 @@ html, body {
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: var(--z-sheet, 100);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1108,8 +1115,8 @@ html, body {
   position: absolute;
   top: 14px;
   right: 14px;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   background: #f1f5f9;
@@ -1118,6 +1125,63 @@ html, body {
   font-weight: 900;
   cursor: pointer;
 }
+
+/* UI-POLISH START */
+/* 共享关闭按钮：所有儿童可见弹层统一 ≥44×44 触控区、圆形白底、右上角一致。 */
+.kid-close-btn,
+.close-btn,
+.su-close,
+.identity-close,
+.sdr-exit,
+.sp-close,
+.seed-parent-tip-close {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(43, 52, 69, 0.12);
+}
+
+.kid-close-btn:active,
+.close-btn:active,
+.su-close:active,
+.identity-close:active,
+.sdr-exit:active,
+.sp-close:active,
+.seed-parent-tip-close:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 4px rgba(43, 52, 69, 0.12);
+}
+
+/* 语音播放失败：按钮轻晃 + 静音图标（由 app.js 添加 .speak-failed）。 */
+.speak-failed {
+  animation: speakFailShake 0.42s ease;
+}
+
+@keyframes speakFailShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px) rotate(-2deg); }
+  40% { transform: translateX(4px) rotate(2deg); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speak-failed { animation: none; }
+}
+/* UI-POLISH END */
 
 .modal-layout {
   display: grid;
@@ -1262,7 +1326,7 @@ body.hide-zh .zh-hint {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 60;
+  z-index: var(--z-bubble, 250);
   overflow: hidden;
 }
 
@@ -1352,7 +1416,7 @@ body.hide-zh .zh-hint {
 .cat-btn .chip-badge {
   display: inline-block;
   margin-left: 4px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   padding: 1px 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.35);
@@ -1392,22 +1456,24 @@ body.hide-zh .zh-hint {
 }
 
 /* AGE-TIER-B0 START */
-/* 3–4 岁亲子档：家长陪同提示条 */
+/* 3–4 岁亲子档：家长陪同提示条（保留但更轻，不抢首屏 CTA） */
 .seed-parent-tip {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-  padding: 10px 14px;
-  border: 2px dashed #f4b183;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #fff4d6, #ffe3ec);
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 6px 6px 6px 12px;
+  border: 1.5px dashed rgba(244, 177, 131, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 244, 214, 0.55);
   color: #8a4b1f;
-  font-weight: 800;
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.2;
 }
 
 .seed-parent-tip-icon {
-  font-size: 1.4rem;
+  font-size: 1.05rem;
   line-height: 1;
 }
 
@@ -1418,14 +1484,15 @@ body.hide-zh .zh-hint {
 
 .seed-parent-tip-close {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
+  background: transparent;
   color: #8a4b1f;
   font-weight: 900;
   cursor: pointer;
+  box-shadow: none;
 }
 
 @media (max-width: 640px) {
@@ -1727,7 +1794,7 @@ body.hide-zh .zh-hint {
 }
 
 .streak-day-date {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #94a3b8;
 }
@@ -2184,7 +2251,7 @@ body.hide-zh .zh-hint {
 }
 
 .bubble-btn .bub-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: #1e293b;
 }
@@ -2304,7 +2371,7 @@ body.hide-zh .zh-hint {
 }
 
 .profile-tag {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   background: #ff9f43;
   color: #fff;
@@ -2629,3 +2696,25 @@ body.hide-zh .zh-hint {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.04); }
 }
+
+/* UI-POLISH START */
+/* 减少动效：系统开启「减弱动态效果」时，关闭装饰性循环动画，保留必要反馈。 */
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .panel.active,
+  .modal-content,
+  .bubble-btn,
+  .big-sound-btn.speaking,
+  .round-sound-btn.speaking,
+  .mini-btn.recording,
+  .confetti {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+/* UI-POLISH END */

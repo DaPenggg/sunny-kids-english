@@ -206,11 +206,11 @@
     if (!nextEl) return;
     const planTask = getPlanNextTask();
     if (planTask) {
-      nextEl.textContent = `下一个：${planTask.label}`;
+      nextEl.textContent = `当前一步：${planTask.label}`;
       return;
     }
     const island = currentIsland();
-    nextEl.textContent = island ? `下一个：「${island.name}」岛 · ${island.en}` : '下一个：今日计划 · Today Plan';
+    nextEl.textContent = island ? `当前一步：「${island.name}」岛 · ${island.en}` : '当前一步：今日计划 · Today Plan';
   }
 
   function handleContinueClick() {
@@ -253,11 +253,10 @@
   }
 
   // ---------- 渲染 ----------
+  // UI-POLISH：卡片只展示星星与进度（进度环在 .wp-island-icon 上）。
   function badgeText(island) {
     if (island.status === 'locked') return '🔒';
-    if (island.stars > 0) return '⭐'.repeat(island.stars);
-    if (island.status === 'current') return '▶ 出发';
-    return '✓ 走过';
+    return `⭐ ${island.stars}/3`;
   }
 
   function ariaFor(island) {
@@ -312,6 +311,7 @@
     const icon = document.createElement('span');
     icon.className = 'wp-island-icon';
     icon.style.setProperty('--wp-tint', ISLAND_TINTS[island.idx % ISLAND_TINTS.length]);
+    icon.style.setProperty('--wp-progress', String(island.progressPercent));
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = island.icon;
 
@@ -393,9 +393,14 @@
     track.innerHTML = '';
 
     if (!state.islands.length) {
+      /* UI-POLISH：空状态 = 小太阳 + 一句话 + 一个可点击的大按钮。 */
       const empty = document.createElement('div');
       empty.className = 'wp-empty';
-      empty.textContent = '今天还没有小岛，先去今日计划看看吧 🌱';
+      empty.innerHTML = `
+        <span class="wp-empty-sun" aria-hidden="true">🌞</span>
+        <p class="wp-empty-text">今天还没有小岛，先去今日计划看看吧。</p>
+        <button type="button" class="wp-empty-btn">📅 去今日计划</button>
+      `;
       track.appendChild(empty);
       return;
     }
@@ -444,6 +449,11 @@
 
   function handleTrackClick(event) {
     const target = event.target;
+    /* UI-POLISH：空状态按钮直接去今日计划。 */
+    if (target && target.closest && target.closest('.wp-empty-btn')) {
+      handleTodayClick();
+      return;
+    }
     const btn = target && target.closest ? target.closest('.wp-island') : null;
     if (!btn) return;
     const id = btn.dataset.islandId;

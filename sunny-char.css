@@ -275,7 +275,7 @@
   position: fixed;
   left: 14px;
   bottom: max(14px, env(safe-area-inset-bottom));
-  z-index: 75;
+  z-index: var(--z-bubble, 250);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -352,3 +352,13 @@
     transition: none !important;
   }
 }
+
+/* UI-POLISH START
+   今日计划首屏只保留 2 个柔和动画：世界路径当前岛呼吸 + 小太阳浮动。
+   角色在计划页保持安静，避免多个循环动画同时抢注意力。 */
+#tab-plan .sunny-char-rays,
+#tab-plan .sunny-char-face,
+#tab-plan .sc-zzz {
+  animation: none;
+}
+/* UI-POLISH END */
