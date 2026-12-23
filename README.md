@@ -36,11 +36,10 @@
 
 分层新增的主要模块：
 
-- **儿歌**（`data-songs.js` / `songs.js` / `songs.css`）：公版儿歌磨耳朵，按 L1/L2/L3 分级。
 - **TPR 动作卡**（`data-tpr.js` / `tpr.js` / `tpr.css`）：听英语指令做动作，seed 档只出 L1 指令。
 - **L1 亲子绘本**（`books-l1.js`）：10 本短句重复的亲子小绘本，并入绘本跟读。
 - **2 选项听音**（`listen2.js` / `listen2.css`）：seed 档专用大图卡听音，一次 5 题。
-- **seed 今日计划**（`plan-seed.js` / `plan-seed.css`）：4 个亲子小任务（儿歌 / TPR / 绘本 / 听音），完成进度跨刷新保留。
+- **seed 今日计划**（`plan-seed.js` / `plan-seed.css`）：3 个亲子小任务（TPR / 绘本 / 听音），完成进度跨刷新保留。
 - **家长共读卡**（`coach-tips.js`）：家长中心按当前年龄档给出共读建议。
 - **分龄 SRS / 护眼 / 周报**：seed 不排队复习、周报用不含正确率的 seed 模板，护眼默认值按时段调整。
 

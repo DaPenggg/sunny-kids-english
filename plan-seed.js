@@ -1,14 +1,13 @@
 // Sunny Kids 英语乐园 - seed（3–4 岁亲子档）今日计划模板
-// 4 个短任务：儿歌 1 首、TPR 3 个动作、亲子绘本 1 页、听音选图 5 题。
+// 3 个短任务：TPR 3 个动作、亲子绘本 1 页、听音选图 5 题。
 // 完成状态从各模块自己的 localStorage 读取：
-//   sunny_songs_v1 / sunny_tpr_v1 / sunny_kids_book_passed / sunny_listen2_v1
+//   sunny_tpr_v1 / sunny_kids_book_passed / sunny_listen2_v1
 // 今日基线保存在 sunny_seed_plan_v1（跨刷新恢复，第二天自动重置）。
 // 独立模块：对外暴露 window.SunnySeedPlan；starter / explorer 不走这里。
 (function () {
   'use strict';
 
   const STORAGE_KEY = 'sunny_seed_plan_v1';
-  const SONGS_KEY = 'sunny_songs_v1';
   const TPR_KEY = 'sunny_tpr_v1';
   const BOOK_KEY = 'sunny_kids_book_passed';
   const LISTEN2_KEY = 'sunny_listen2_v1';
@@ -65,18 +64,6 @@
   }
 
   // ---------- 各模块进度读取 ----------
-  function songsTotal() {
-    const data = readJson(SONGS_KEY, null);
-    if (!data || typeof data !== 'object') return 0;
-    const plays = data.plays && typeof data.plays === 'object' ? data.plays : data;
-    return Object.keys(plays).reduce((sum, key) => {
-      const value = plays[key];
-      if (typeof value === 'number') return sum + Math.max(0, Number(value) || 0);
-      if (value && typeof value === 'object') return sum + Math.max(0, Number(value.count) || 0);
-      return sum;
-    }, 0);
-  }
-
   function tprTotal() {
     const data = readJson(TPR_KEY, null);
     if (!data || typeof data !== 'object') return 0;
@@ -112,7 +99,6 @@
       baselineState = {
         dateKey: today,
         baseline: {
-          songs: Math.max(0, Number(raw.baseline.songs) || 0),
           tpr: Math.max(0, Number(raw.baseline.tpr) || 0),
           book: Math.max(0, Number(raw.baseline.book) || 0)
         },
@@ -122,7 +108,7 @@
     }
     baselineState = {
       dateKey: today,
-      baseline: { songs: songsTotal(), tpr: tprTotal(), book: bookTotal() },
+      baseline: { tpr: tprTotal(), book: bookTotal() },
       bonusClaimed: false
     };
     writeJson(STORAGE_KEY, baselineState);
@@ -133,27 +119,15 @@
     if (baselineState) writeJson(STORAGE_KEY, baselineState);
   }
 
-  // ---------- 4 个任务 ----------
+  // ---------- 3 个任务 ----------
   function getTasks() {
     loadBaseline();
     const base = baselineState.baseline;
-    const songsDelta = Math.max(0, songsTotal() - base.songs);
     const tprDelta = Math.max(0, tprTotal() - base.tpr);
     const bookDelta = Math.max(0, bookTotal() - base.book);
     const l2 = listen2Stats();
 
     return [
-      {
-        id: 'songs',
-        icon: '🎵',
-        title: '儿歌时间 · Sing along',
-        desc: '和宝宝一起听 1 首 L1 儿歌',
-        cur: Math.min(songsDelta, 1),
-        target: 1,
-        unit: ' 首',
-        done: songsDelta >= 1,
-        action: openSongs
-      },
       {
         id: 'tpr',
         icon: '🕺',
@@ -191,15 +165,6 @@
   }
 
   // ---------- 入口动作 ----------
-  function openSongs() {
-    if (window.SunnySongs && typeof window.SunnySongs.open === 'function') {
-      window.SunnySongs.open();
-      return;
-    }
-    const btn = document.getElementById('songsEntryBtn');
-    if (btn) btn.click();
-  }
-
   function openTpr() {
     if (window.SunnyTPR && typeof window.SunnyTPR.open === 'function') {
       window.SunnyTPR.open();
@@ -308,7 +273,7 @@
         ? '🎉 今天的亲子小任务全部完成！'
         : doneCount > 0
           ? `真棒！已经完成 ${doneCount} 个亲子小任务`
-          : '今天和宝宝一起玩 4 个小任务吧！';
+          : '今天和宝宝一起玩 3 个小任务吧！';
     }
     if (subEl) {
       subEl.textContent = allDone
@@ -345,7 +310,7 @@
     return true;
   }
 
-  // ---------- 从儿歌 / TPR 浮层返回时自动刷新 ----------
+  // ---------- 从 TPR 浮层返回时自动刷新 ----------
   function refreshIfVisible() {
     if (!isSeed()) return;
     const panel = document.getElementById('tab-plan');
@@ -356,7 +321,7 @@
   function bindObservers() {
     if (observersBound || typeof MutationObserver === 'undefined') return;
     observersBound = true;
-    ['songsView', 'tprOverlay'].forEach((id) => {
+    ['tprOverlay'].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       const observer = new MutationObserver(() => {
@@ -374,7 +339,6 @@
     STORAGE_KEY,
     render,
     getTasks,
-    songsTotal,
     tprTotal,
     bookTotal,
     listen2Stats

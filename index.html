@@ -29,9 +29,6 @@
   <!-- PHASE2-STABILITY START -->
   <link rel="stylesheet" href="stability.css?v=13" />
   <!-- PHASE2-STABILITY END -->
-  <!-- B1-SONGS START -->
-  <link rel="stylesheet" href="songs.css?v=1" />
-  <!-- B1-SONGS END -->
   <!-- B1-TPR START -->
   <link rel="stylesheet" href="tpr.css?v=1" />
   <!-- B1-TPR END -->
@@ -161,18 +158,6 @@
 
       <div id="dailyTasksGrid" class="daily-tasks-grid"></div>
 
-      <!-- B1-SONGS START -->
-      <div class="songs-entry-card">
-        <div class="songs-entry-info">
-          <span class="songs-entry-emoji" aria-hidden="true">🎵</span>
-          <div>
-            <strong>儿歌时间 · Sing along</strong>
-            <p class="zh-hint">跟着儿歌磨耳朵，边唱边做动作～</p>
-          </div>
-        </div>
-        <button id="songsEntryBtn" class="action-btn primary" type="button">去唱儿歌 →</button>
-      </div>
-      <!-- B1-SONGS END -->
 
       <!-- B1-TPR START -->
       <button id="tprEntryBtn" class="tpr-entry-card" type="button">
@@ -590,48 +575,6 @@
   </div>
   <!-- PHASE2-SRS END -->
 
-  <!-- B1-SONGS START -->
-  <div id="songsView" class="songs-view hidden" role="dialog" aria-modal="true" aria-labelledby="songsViewTitle">
-    <div class="songs-sheet">
-      <header class="songs-head">
-        <button id="songsBackBtn" class="songs-back-btn" type="button" aria-label="返回儿歌列表">⬅ 返回</button>
-        <div class="songs-head-title">
-          <h3 id="songsViewTitle">🎵 儿歌时间 · Sing along</h3>
-          <p id="songsTierTip" class="songs-tier-tip">磨磨小耳朵，边唱边做动作～</p>
-        </div>
-        <span id="songsStickerPill" class="songs-sticker-pill">🎵 听过 0 首</span>
-      </header>
-
-      <div id="songsListView" class="songs-list-view">
-        <div id="songsGrid" class="songs-grid"></div>
-      </div>
-
-      <div id="songsPlayerView" class="songs-player-view hidden">
-        <div class="songs-player-head">
-          <span id="songsPlayerCover" class="songs-player-cover" aria-hidden="true">✨</span>
-          <div>
-            <h4 id="songsPlayerTitle">Twinkle, Twinkle, Little Star</h4>
-            <p id="songsPlayerTitleZh" class="songs-player-title-zh">一闪一闪小星星</p>
-          </div>
-          <span id="songsLevelPill" class="songs-level-pill level-1">L1</span>
-        </div>
-
-        <div class="songs-player-toolbar">
-          <button id="songsSpeedBtn" class="songs-mini-btn active" type="button">🐢 慢速</button>
-          <button id="songsPlayAllBtn" class="action-btn primary small" type="button">▶️ 逐句唱</button>
-        </div>
-
-        <div id="songsLyrics" class="songs-lyrics" aria-live="polite"></div>
-        <div id="songsFeedback" class="songs-feedback" aria-live="polite"></div>
-
-        <div class="songs-player-actions">
-          <button id="songsAgainBtn" class="action-btn secondary" type="button">🔁 再来一遍</button>
-          <button id="songsNextBtn" class="action-btn primary" type="button">下一首 ➡️</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- B1-SONGS END -->
 
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
 
@@ -648,10 +591,6 @@
   <!-- B1-L1BOOKS START -->
   <script src="books-l1.js?v=1"></script>
   <!-- B1-L1BOOKS END -->
-  <!-- B1-SONGS START -->
-  <script src="data-songs.js?v=2"></script>
-  <script src="songs.js?v=2"></script>
-  <!-- B1-SONGS END -->
   <!-- B1-TPR START -->
   <script src="data-tpr.js?v=1"></script>
   <script src="tpr.js?v=1"></script>

@@ -19,8 +19,7 @@
     streakDays: 'sunny_kids_streak_days',
     daily: 'sunny_kids_daily',
     /* B3-FAMILYSYNC START */
-    // 分层学习进度（儿歌 / TPR / 听音 / seed 计划 / SRS）也纳入家庭同步。
-    songs: 'sunny_songs_v1',
+    // 分层学习进度（TPR / 听音 / seed 计划 / SRS）也纳入家庭同步。
     tpr: 'sunny_tpr_v1',
     listen2: 'sunny_listen2_v1',
     seedPlan: 'sunny_seed_plan_v1',
@@ -30,7 +29,7 @@
 
   /* B3-FAMILYSYNC START */
   // 所有新增进度 key 都是 JSON 对象；缺失时统一按空对象处理。
-  const EXTRA_SNAPSHOT_FIELDS = ['songs', 'tpr', 'listen2', 'seedPlan', 'srs'];
+  const EXTRA_SNAPSHOT_FIELDS = ['tpr', 'listen2', 'seedPlan', 'srs'];
 
   function emptyExtraSnapshot() {
     const out = {};
@@ -56,7 +55,6 @@
       streakDays: safeParse(localStorage.getItem(STATE_KEYS.streakDays), []),
       daily: safeParse(localStorage.getItem(STATE_KEYS.daily), null),
       /* B3-FAMILYSYNC START */
-      songs: safeParse(localStorage.getItem(STATE_KEYS.songs), {}),
       tpr: safeParse(localStorage.getItem(STATE_KEYS.tpr), {}),
       listen2: safeParse(localStorage.getItem(STATE_KEYS.listen2), {}),
       seedPlan: safeParse(localStorage.getItem(STATE_KEYS.seedPlan), {}),

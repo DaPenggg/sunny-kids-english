@@ -490,7 +490,7 @@
 
   /* B2-REPORTSEED START */
   // ===== 3–4 岁（seed）周报模板：只写鼓励，不出现分数 / 排名 / 正确率 =====
-  // 数据来源：sunny_songs_v1 / sunny_tpr_v1 / sunny_kids_book_passed / sunny_listen2_v1
+  // 数据来源：sunny_tpr_v1 / sunny_kids_book_passed / sunny_listen2_v1 / 学习天数
   // 缺失或格式未知时优雅降级为 0，并显示友好提示。
   const SEED_WEEK_KEY = 'sunny_seed_weekly_v1';
 
@@ -506,20 +506,6 @@
 
   function isSeedTier() {
     return getAgeTierKey() === 'seed';
-  }
-
-  function readSongsTotals() {
-    const raw = safeParse(safeGet('sunny_songs_v1'), null);
-    if (!raw || typeof raw !== 'object') return { heard: 0, plays: 0 };
-    const plays = raw.plays && typeof raw.plays === 'object' ? raw.plays : {};
-    let heard = 0;
-    let total = 0;
-    Object.keys(plays).forEach((id) => {
-      const n = Math.max(0, toNumber(plays[id], 0));
-      if (n > 0) heard += 1;
-      total += n;
-    });
-    return { heard, plays: total };
   }
 
   function readTprTotals() {
@@ -598,13 +584,10 @@
   }
 
   function readSeedTotals() {
-    const songs = readSongsTotals();
     const tpr = readTprTotals();
     const books = readBookTotals();
     const listen = readListen2Totals();
     return {
-      songsHeard: songs.heard,
-      songsPlays: songs.plays,
       tprDone: tpr.done,
       tprCommands: tpr.commands,
       bookPages: books.pages,
@@ -621,7 +604,7 @@
     const totals = readSeedTotals();
     const week = base.week;
     const numeric = {};
-    ['songsHeard', 'songsPlays', 'tprDone', 'bookPages', 'listenCorrect'].forEach((key) => {
+    ['tprDone', 'bookPages', 'listenCorrect'].forEach((key) => {
       numeric[key] = totals[key];
     });
 
@@ -643,8 +626,6 @@
       profile: base.profile,
       week,
       learningDays: base.learningDays,
-      songsHeard: weekValue('songsHeard'),
-      songsPlays: weekValue('songsPlays'),
       tprDone: weekValue('tprDone'),
       tprCommands: totals.tprCommands,
       bookPages: weekValue('bookPages'),
@@ -783,7 +764,7 @@
     const statH = 218;
     const statY = 462;
     const cards = [
-      { emoji: '🎵', label: '听了儿歌', value: d.songsHeard, unit: '首', line: d.songsHeard > 0 ? `你听了 ${d.songsHeard} 首儿歌！` : '今天想听哪一首？', bg: '#FFF4CC', accent: '#B45309' },
+      { emoji: '📅', label: '学习天数', value: d.learningDays, unit: '天', line: d.learningDays > 0 ? `你坚持学了 ${d.learningDays} 天！` : '今天开始打卡吧！', bg: '#FFF4CC', accent: '#B45309' },
       { emoji: '🕺', label: '做了动作', value: d.tprDone, unit: '个', line: d.tprDone > 0 ? `你做了 ${d.tprDone} 个动作！` : '一起动一动吧！', bg: '#DCFCE7', accent: '#15803D' },
       { emoji: '📖', label: '读了绘本', value: d.bookPages, unit: '页', line: d.bookPages > 0 ? `你读了 ${d.bookPages} 页绘本！` : '今晚读一本吧！', bg: '#E0F2FE', accent: '#0369A1' },
       { emoji: '🎧', label: '听音答题', value: d.listenCorrect, unit: '道', line: d.listenCorrect > 0 ? `你答对 ${d.listenCorrect} 道听音题！` : '听一听，指一指！', bg: '#FFE4E6', accent: '#BE123C' }
