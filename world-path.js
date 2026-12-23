@@ -45,6 +45,7 @@
     saved: loadSaved(),
     scrollTimer: null,
     hintTimer: null,
+    continueTimer: null,
     els: {}
   };
 
@@ -135,15 +136,18 @@
 
       const stars = Math.max(0, Math.min(3, Number(mapStars[cat.id]) || 0));
       const practicedCount = practiced.size;
+      const wordCount = (cat.words || []).length;
+      const progressPercent = wordCount > 0 ? Math.min(100, Math.round((practicedCount / wordCount) * 100)) : 0;
       return {
         id: cat.id,
         idx,
         name: cat.name,
         en: englishName(cat.id),
         icon: cat.icon,
-        wordCount: (cat.words || []).length,
+        wordCount,
         stars,
         practicedCount,
+        progressPercent,
         // 「有星」或「有内容完成」都算走过；不用另一套进度。
         cleared: stars > 0 || practicedCount > 0
       };
@@ -161,23 +165,111 @@
     return { islands, currentIndex, allCleared };
   }
 
+  // ---------- 「继续」：优先今日计划里未完成的任务，其次当前岛 ----------
+  function getPlanNextTask() {
+    const b = bridge();
+    const tier = b && typeof b.ageTier === 'function' ? b.ageTier() : '';
+    if (tier === 'seed' && window.SunnySeedPlan && typeof window.SunnySeedPlan.getTasks === 'function') {
+      let tasks = [];
+      try {
+        tasks = window.SunnySeedPlan.getTasks() || [];
+      } catch (_) {
+        tasks = [];
+      }
+      const task = tasks.find((item) => item && !item.done && typeof item.action === 'function');
+      return task ? { label: task.title || '亲子小任务', run: () => task.action() } : null;
+    }
+
+    const cards = document.querySelectorAll('#dailyTasksGrid .task-card');
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      if (card.classList.contains('done')) continue;
+      const btn = card.querySelector('.task-go-btn');
+      if (!btn) continue;
+      const title = card.querySelector('.task-title');
+      return {
+        label: title ? title.textContent.trim() : '今日计划',
+        run: () => btn.click()
+      };
+    }
+    return null;
+  }
+
+  function currentIsland() {
+    if (!state.islands.length) return null;
+    if (state.currentIndex >= 0) return state.islands[state.currentIndex];
+    return state.islands[state.islands.length - 1];
+  }
+
+  function updateContinue() {
+    const nextEl = state.els.continueNext;
+    if (!nextEl) return;
+    const planTask = getPlanNextTask();
+    if (planTask) {
+      nextEl.textContent = `下一个：${planTask.label}`;
+      return;
+    }
+    const island = currentIsland();
+    nextEl.textContent = island ? `下一个：「${island.name}」岛 · ${island.en}` : '下一个：今日计划 · Today Plan';
+  }
+
+  function handleContinueClick() {
+    const b = bridge();
+    if (b && typeof b.sfxPop === 'function') b.sfxPop();
+    const planTask = getPlanNextTask();
+    if (planTask) {
+      planTask.run();
+      return;
+    }
+    const island = currentIsland();
+    if (island && b) {
+      saveSaved({ lastStationId: island.id, scrollTop: state.els.track ? state.els.track.scrollTop : 0 });
+      if (typeof b.openCategory === 'function') b.openCategory(island.id);
+      if (typeof b.speak === 'function') b.speak(island.en);
+      return;
+    }
+    if (b && typeof b.showTab === 'function') b.showTab('plan');
+  }
+
+  function watchPlanChanges() {
+    if (typeof MutationObserver === 'undefined') return;
+    const targets = [document.getElementById('planOverallText'), document.getElementById('dailyTasksGrid')];
+    const observer = new MutationObserver(() => {
+      if (state.continueTimer) clearTimeout(state.continueTimer);
+      state.continueTimer = setTimeout(updateContinue, 160);
+    });
+    targets.forEach((el) => {
+      if (el) {
+        observer.observe(el, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+          attributes: true,
+          attributeFilter: ['class']
+        });
+      }
+    });
+    state.planObserver = observer;
+  }
+
   // ---------- 渲染 ----------
   function badgeText(island) {
     if (island.status === 'locked') return '🔒';
     if (island.stars > 0) return '⭐'.repeat(island.stars);
     if (island.status === 'current') return '▶ 出发';
-    return '✓ 已走过';
+    return '✓ 走过';
   }
 
   function ariaFor(island) {
+    const learned = `已学习 ${island.practicedCount}/${island.wordCount} 个单词`;
     if (island.status === 'locked') {
-      return `${island.name}岛 ${island.en}，还没有解锁`;
+      return `${island.name}岛 ${island.en}，还没有解锁，${learned}`;
     }
     const suffix = island.stars > 0 ? `，闯关获得 ${island.stars} 颗星` : '，已经走过';
     if (island.status === 'current') {
-      return `${island.name}岛 ${island.en}，现在在这里，点击出发`;
+      return `${island.name}岛 ${island.en}，现在在这里，${learned}，点击出发`;
     }
-    return `${island.name}岛 ${island.en}${suffix}，点击重玩`;
+    return `${island.name}岛 ${island.en}${suffix}，${learned}，点击重玩`;
   }
 
   function buildSun() {
@@ -231,8 +323,25 @@
     const en = document.createElement('span');
     en.className = 'wp-island-en';
     en.textContent = island.en;
+
+    // 学习完成度：来自已接触单词（SRS / 已通过绘本页），与闯关星星并列展示。
+    const meter = document.createElement('span');
+    meter.className = 'wp-island-meter';
+    const meterBar = document.createElement('span');
+    meterBar.className = 'wp-island-meter-bar';
+    const meterFill = document.createElement('span');
+    meterFill.className = 'wp-island-meter-fill';
+    meterFill.style.width = `${island.progressPercent}%`;
+    meterBar.appendChild(meterFill);
+    const meterText = document.createElement('span');
+    meterText.className = 'wp-island-meter-text';
+    meterText.textContent = `${island.practicedCount}/${island.wordCount}`;
+    meter.appendChild(meterBar);
+    meter.appendChild(meterText);
+
     text.appendChild(name);
     text.appendChild(en);
+    text.appendChild(meter);
 
     const badge = document.createElement('span');
     badge.className = 'wp-island-badge';
@@ -317,6 +426,7 @@
     state.currentIndex = result.currentIndex;
     state.allCleared = result.allCleared;
     updateHeader();
+    updateContinue();
     renderTrack(options);
   }
 
@@ -399,6 +509,14 @@
           <button class="wp-today-btn" id="wpTodayBtn" type="button">📅 今日计划<span class="wp-today-en">Today Plan</span></button>
         </div>
       </div>
+      <button class="wp-continue-btn" id="wpContinueBtn" type="button">
+        <span class="wp-continue-icon" aria-hidden="true">▶</span>
+        <span class="wp-continue-copy">
+          <span class="wp-continue-main">继续 <span class="wp-continue-en">Continue</span></span>
+          <span class="wp-continue-next" id="wpContinueNext">下一个：今日计划 · Today Plan</span>
+        </span>
+        <span class="wp-continue-arrow" aria-hidden="true">➜</span>
+      </button>
       <div class="wp-track-wrap">
         <div class="wp-track" id="wpTrack" role="list" aria-label="世界路径地图 · World Path map" tabindex="0"></div>
       </div>
@@ -413,7 +531,9 @@
       stars: section.querySelector('#wpStarCount'),
       track: section.querySelector('#wpTrack'),
       hint: section.querySelector('#wpHint'),
-      todayBtn: section.querySelector('#wpTodayBtn')
+      todayBtn: section.querySelector('#wpTodayBtn'),
+      continueBtn: section.querySelector('#wpContinueBtn'),
+      continueNext: section.querySelector('#wpContinueNext')
     };
   }
 
@@ -425,8 +545,10 @@
     state.els.track.addEventListener('click', handleTrackClick);
     state.els.track.addEventListener('scroll', handleTrackScroll, { passive: true });
     state.els.todayBtn.addEventListener('click', handleTodayClick);
+    state.els.continueBtn.addEventListener('click', handleContinueClick);
     state.initialized = true;
     refresh({ restore: true });
+    watchPlanChanges();
   }
 
   window.SunnyWorldPath = {
@@ -441,6 +563,8 @@
       status: island.status,
       stars: island.stars,
       practiced: island.practicedCount,
+      wordCount: island.wordCount,
+      progress: island.progressPercent,
       cleared: island.cleared
     })),
     getSavedPosition: () => Object.assign({}, state.saved)
