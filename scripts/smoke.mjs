@@ -59,7 +59,7 @@ function startServer() {
 }
 
 const TIERS = [
-  { key: 'seed', label: '3–4 岁亲子', tabs: 5 },
+  { key: 'seed', label: '3–4 岁亲子', tabs: 4 },
   { key: 'starter', label: '4–5 岁启蒙', tabs: 9 },
   { key: 'explorer', label: '5–6 岁进阶', tabs: 9 }
 ];
