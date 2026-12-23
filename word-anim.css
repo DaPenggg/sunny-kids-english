@@ -1,0 +1,309 @@
+/* Sunny Kids 英语乐园 - P1 词义动画化（Word meaning animations）
+   独立样式：只作用于 word-anim.js 添加的 .swa-* 类，不覆盖现有词卡样式。
+   每个动画都短小（≤ 1.2s）、可重复、柔和，适合低龄儿童。 */
+
+.swa-anim {
+  display: inline-block;
+  position: relative;
+  transform-origin: center center;
+}
+
+/* ---------- 动物 / 动作 ---------- */
+.swa-hop { animation: swaHop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes swaHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-16px) scale(1.04, 0.96); }
+  45% { transform: translateY(0) scale(0.95, 1.05); }
+  65% { transform: translateY(-9px) scale(1.02, 0.98); }
+  85% { transform: translateY(0) scale(0.98, 1.02); }
+}
+
+.swa-wiggle { animation: swaWiggle 0.8s ease-in-out; }
+@keyframes swaWiggle {
+  0%, 100% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(-10deg) scale(1.03); }
+  50% { transform: rotate(8deg) scale(0.98); }
+  75% { transform: rotate(-5deg) scale(1.02); }
+}
+
+.swa-run { animation: swaRun 0.9s ease-in-out; }
+@keyframes swaRun {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-10px) rotate(-9deg); }
+  45% { transform: translateX(2px) rotate(3deg); }
+  70% { transform: translateX(10px) rotate(9deg); }
+}
+
+.swa-swim { animation: swaSwim 1s ease-in-out; }
+@keyframes swaSwim {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-10px) rotate(-12deg); }
+  50% { transform: translateX(0) rotate(0); }
+  75% { transform: translateX(10px) rotate(12deg); }
+}
+
+.swa-fly { animation: swaFly 1.1s ease-in-out; }
+@keyframes swaFly {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  30% { transform: translate(6px, -12px) rotate(-10deg); }
+  60% { transform: translate(-4px, -6px) rotate(8deg); }
+  80% { transform: translate(2px, -2px) rotate(-3deg); }
+}
+
+.swa-dance { animation: swaDance 1s ease-in-out; }
+@keyframes swaDance {
+  0%, 100% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-12deg) scale(1.06); }
+  40% { transform: rotate(10deg) scale(0.97); }
+  60% { transform: rotate(-8deg) scale(1.05); }
+  80% { transform: rotate(6deg) scale(0.99); }
+}
+
+.swa-eat { animation: swaEat 0.9s ease-in-out; }
+@keyframes swaEat {
+  0% { transform: scale(1) rotate(0); }
+  20% { transform: scale(1.18) rotate(-7deg); }
+  40% { transform: scale(0.84) rotate(7deg); }
+  55% { transform: scale(1.1) rotate(-4deg); }
+  70% { transform: scale(0.92) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.swa-sleep { animation: swaSleep 1.2s ease-in-out; }
+@keyframes swaSleep {
+  0%, 100% { transform: rotate(0) scale(1); }
+  35% { transform: rotate(-8deg) scale(0.92); }
+  70% { transform: rotate(6deg) scale(0.88); }
+}
+.swa-sleep::after {
+  content: '💤';
+  position: absolute;
+  top: -0.15em;
+  left: 72%;
+  font-size: 0.5em;
+  pointer-events: none;
+  animation: swaZzz 1.2s ease-out;
+}
+@keyframes swaZzz {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -20px) scale(1.1); }
+}
+
+.swa-sing { animation: swaSing 1s ease-in-out; }
+@keyframes swaSing {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-8px) rotate(-8deg); }
+  50% { transform: translateY(0) rotate(0); }
+  75% { transform: translateY(-5px) rotate(8deg); }
+}
+.swa-sing::after {
+  content: '♪';
+  position: absolute;
+  top: -0.1em;
+  left: 76%;
+  font-size: 0.55em;
+  color: #7c5cff;
+  pointer-events: none;
+  animation: swaNote 1s ease-out;
+}
+@keyframes swaNote {
+  0% { opacity: 0; transform: translate(0, 4px) rotate(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(8px, -14px) rotate(18deg); }
+}
+
+.swa-wash { animation: swaWash 0.8s ease-in-out; }
+@keyframes swaWash {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-6px) rotate(-8deg); }
+  40% { transform: translateX(6px) rotate(8deg); }
+  60% { transform: translateX(-5px) rotate(-6deg); }
+  80% { transform: translateX(5px) rotate(6deg); }
+}
+
+.swa-hug { animation: swaHug 0.9s ease-in-out; }
+@keyframes swaHug {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(0.82); }
+  55% { transform: scale(1.12); }
+  75% { transform: scale(0.96); }
+}
+
+.swa-blink { animation: swaBlink 0.8s ease-in-out; }
+@keyframes swaBlink {
+  0%, 100% { transform: scaleY(1); }
+  40% { transform: scaleY(0.12); }
+  55% { transform: scaleY(1); }
+  70% { transform: scaleY(0.2); }
+  85% { transform: scaleY(1); }
+}
+
+/* ---------- 食物 / 家居 ---------- */
+.swa-drink { animation: swaDrink 0.9s ease-in-out; }
+@keyframes swaDrink {
+  0%, 100% { transform: rotate(0); }
+  35% { transform: rotate(-16deg) translateY(-2px); }
+  65% { transform: rotate(-10deg); }
+}
+
+.swa-stir { animation: swaStir 0.9s ease-in-out; }
+@keyframes swaStir {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(120deg); }
+  60% { transform: rotate(240deg); }
+  80% { transform: rotate(300deg); }
+}
+
+/* ---------- 颜色 / 水果 / 数字 ---------- */
+.swa-splash { animation: swaSplash 0.9s ease-in-out; }
+@keyframes swaSplash {
+  0% { transform: scale(1) rotate(0); filter: saturate(1); }
+  35% { transform: scale(1.28) rotate(-10deg); filter: saturate(1.8) brightness(1.1); }
+  65% { transform: scale(0.9) rotate(8deg); filter: saturate(1.4); }
+  100% { transform: scale(1) rotate(0); filter: saturate(1); }
+}
+
+.swa-grow { animation: swaGrow 0.9s ease-out; }
+@keyframes swaGrow {
+  0% { transform: scale(0.8); }
+  45% { transform: scale(1.18); }
+  70% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+.swa-count { animation: swaCount 1s ease-in-out; }
+@keyframes swaCount {
+  0% { transform: scale(1); }
+  18% { transform: scale(1.2); }
+  33% { transform: scale(0.94); }
+  48% { transform: scale(1.14); }
+  63% { transform: scale(0.96); }
+  78% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 交通工具 / 天气 ---------- */
+.swa-drive { animation: swaDrive 0.9s ease-in-out; }
+@keyframes swaDrive {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-8px) rotate(-2deg); }
+  50% { transform: translateX(0) rotate(0); }
+  75% { transform: translateX(8px) rotate(2deg); }
+}
+
+.swa-float { animation: swaFloat 1.2s ease-in-out; }
+@keyframes swaFloat {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  70% { transform: translateY(-4px); }
+}
+
+.swa-shine { animation: swaShine 1s ease-in-out; }
+@keyframes swaShine {
+  0%, 100% { transform: rotate(0) scale(1); filter: brightness(1); }
+  35% { transform: rotate(18deg) scale(1.15); filter: brightness(1.35); }
+  70% { transform: rotate(-10deg) scale(0.98); filter: brightness(1.1); }
+}
+
+.swa-rain { animation: swaRain 0.9s ease-in-out; }
+@keyframes swaRain {
+  0% { transform: translateY(-8px); opacity: 0.85; }
+  35% { transform: translateY(3px) scaleY(0.94); opacity: 1; }
+  70% { transform: translateY(-3px); opacity: 0.9; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.swa-snow { animation: swaSnow 1.1s ease-in-out; }
+@keyframes swaSnow {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  30% { transform: translate(4px, 6px) rotate(25deg); }
+  60% { transform: translate(-4px, 8px) rotate(-20deg); }
+  80% { transform: translate(2px, 3px) rotate(12deg); }
+}
+
+.swa-blow { animation: swaBlow 0.9s ease-in-out; }
+@keyframes swaBlow {
+  0%, 100% { transform: translateX(0) skewX(0); }
+  30% { transform: translateX(10px) skewX(-10deg); }
+  60% { transform: translateX(-6px) skewX(6deg); }
+  80% { transform: translateX(3px) skewX(-3deg); }
+}
+
+/* ---------- 学校 / 时间 ---------- */
+.swa-read { animation: swaRead 0.9s ease-in-out; }
+@keyframes swaRead {
+  0%, 100% { transform: rotate(0) scale(1); }
+  30% { transform: rotate(-8deg) scale(1.05); }
+  60% { transform: rotate(6deg) scale(1.02); }
+}
+
+.swa-tick { animation: swaTick 0.8s ease-in-out; }
+@keyframes swaTick {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-14deg); }
+  60% { transform: rotate(12deg); }
+}
+
+/* ---------- 情绪 ---------- */
+.swa-shake { animation: swaShake 0.7s ease-in-out; }
+@keyframes swaShake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-5px) rotate(-4deg); }
+  30% { transform: translateX(5px) rotate(4deg); }
+  45% { transform: translateX(-4px) rotate(-3deg); }
+  60% { transform: translateX(4px) rotate(3deg); }
+  75% { transform: translateX(-2px) rotate(-2deg); }
+}
+
+.swa-droop { animation: swaDroop 1s ease-in-out; }
+@keyframes swaDroop {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  45% { transform: translateY(6px) rotate(6deg) scale(0.9); }
+  75% { transform: translateY(3px) rotate(3deg) scale(0.95); }
+}
+
+.swa-peek { animation: swaPeek 0.9s ease-in-out; }
+@keyframes swaPeek {
+  0%, 100% { transform: scale(1) rotate(0); }
+  35% { transform: scale(0.86) rotate(-8deg); }
+  65% { transform: scale(1.06) rotate(4deg); }
+}
+
+/* ---------- 通用 ---------- */
+.swa-wave { animation: swaWave 0.9s ease-in-out; }
+@keyframes swaWave {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(14deg); }
+  40% { transform: rotate(-8deg); }
+  60% { transform: rotate(12deg); }
+  80% { transform: rotate(-6deg); }
+}
+
+.swa-bounce { animation: swaBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes swaBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-12px) scale(1.05, 0.95); }
+  60% { transform: translateY(0) scale(0.95, 1.05); }
+  80% { transform: translateY(-4px) scale(1.01, 0.99); }
+}
+
+.swa-pop { animation: swaPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes swaPop {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.12); }
+  65% { transform: scale(0.96); }
+}
+
+.swa-fade { animation: swaFade 0.24s ease-out; }
+@keyframes swaFade {
+  0% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+
+/* 减少动画：只保留一次淡入，装饰性的伪元素直接隐藏。 */
+@media (prefers-reduced-motion: reduce) {
+  .swa-anim:not(.swa-fade) { animation: none !important; }
+  .swa-anim::after { animation: none !important; content: none !important; }
+  .swa-fade { animation: swaFade 0.24s ease-out !important; }
+}

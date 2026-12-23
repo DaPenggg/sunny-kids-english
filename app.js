@@ -4113,3 +4113,14 @@ if (document.readyState === 'loading') {
   window.SunnyEyeCare.init();
 }
 /* PHASE2-EYECARE END */
+
+/* P1-WORDANIM START */
+// word-anim.js 在 app.js 之后加载，因此等到 DOMContentLoaded 再初始化。
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.SunnyWordAnim) window.SunnyWordAnim.init();
+  });
+} else if (window.SunnyWordAnim) {
+  window.SunnyWordAnim.init();
+}
+/* P1-WORDANIM END */
