@@ -113,12 +113,51 @@
     } catch (_) {}
   }
 
-  window.SunnyAnalytics = {
+  // ---------- 错误 / 崩溃上报 ----------
+  // 只上报脱敏后的错误摘要：去掉 URL、邮箱、长数字、文件路径，不采集用户名或输入内容。
+  function sanitizeErrorText(value) {
+    let text = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+    if (!text) return '';
+    text = text
+      .replace(/https?:\/\/\S+/gi, '[url]')
+      .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[email]')
+      .replace(/\b(?:\d[ -]?){6,}\b/g, '[number]')
+      .replace(/[A-Za-z]:\\[^\s]+/g, '[path]')
+      .replace(/\/[\w./-]{12,}/g, '[path]');
+    return text.slice(0, 96);
+  }
+
+  const reportedErrors = new Set();
+  const MAX_ERROR_REPORTS = 20;
+  let errorReportCount = 0;
+
+  function reportError(kind, message, context) {
+    try {
+      const type = kind === 'crash' ? 'crash' : 'error';
+      const text = sanitizeErrorText(message);
+      if (!text) return;
+      const source = context && context.source
+        ? String(context.source).split('/').pop().slice(0, 32)
+        : '';
+      const line = context && Number(context.line) > 0 ? `:${Number(context.line)}` : '';
+      const signature = `${type}|${text}|${source}${line}`;
+      if (reportedErrors.has(signature) || errorReportCount >= MAX_ERROR_REPORTS) return;
+      reportedErrors.add(signature);
+      errorReportCount += 1;
+      api.track(type, source ? `${text} @${source}${line}` : text);
+    } catch (_) {}
+  }
+
+  const api = {
     track,
+    reportError,
+    sanitizeErrorText,
     getDeviceId,
     getPlatform: () => platform,
     getDeviceLabel: () => deviceLabel
   };
+
+  window.SunnyAnalytics = api;
 
   // Auto log pageview once on load
   track('pageview', location.pathname || '/');

@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { loadAppData, collectSpeakableTexts, isValidMp3 } from './lib/app-data.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -10,62 +11,12 @@ const root = process.cwd();
 const outDir = path.join(root, 'audio');
 fs.mkdirSync(outDir, { recursive: true });
 
-const code = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
-const dataPart = code.split('// App State')[0];
-const fn = new Function(
-  dataPart + '; return { ALPHABET, CATEGORIES, SPELLING_WORDS, SENTENCES, BOOK_SETS, SHADOW_SCENES, PRAISE_WORDS };'
-);
-const d = fn();
-
-const mapByNorm = new Map();
-function add(text) {
-  const clean = String(text || '').trim();
-  if (!clean) return;
-  const norm = clean.toLowerCase();
-  if (!mapByNorm.has(norm)) mapByNorm.set(norm, clean);
-}
-
-d.ALPHABET.forEach((a) => {
-  add(a.letter);
-  add(a.word);
-  add(`${a.letter}. ${a.word}`);
-  add(`${a.letter} is for ${a.word}`);
-});
-d.CATEGORIES.forEach((c) => c.items.forEach((it) => add(it.word)));
-Object.values(d.SPELLING_WORDS).forEach((arr) => arr.forEach((it) => add(it.word)));
-d.SENTENCES.forEach((s) => add(s.text));
-d.BOOK_SETS.forEach((b) => b.pages.forEach((p) => {
-  add(p.word);
-  add(p.text);
-}));
-if (Array.isArray(d.SHADOW_SCENES)) {
-  d.SHADOW_SCENES.forEach((sc) => sc.items.forEach((it) => add(it.text)));
-}
-d.PRAISE_WORDS.forEach((p) => add(p));
-add('Try again');
-add('Slow speed');
-add('Normal speed');
-
-const entries = Array.from(mapByNorm.entries());
+const { data } = loadAppData(root);
+const entries = Array.from(collectSpeakableTexts(data), ([norm, item]) => [norm, item.text]);
 console.log(`Unique normalized phrases to generate: ${entries.length}`);
 
 function fileHash(norm) {
   return crypto.createHash('sha1').update(norm).digest('hex').slice(0, 12);
-}
-
-function isValidMp3(filePath) {
-  if (!fs.existsSync(filePath)) return false;
-  const st = fs.statSync(filePath);
-  if (st.size < 500) return false;
-  const fd = fs.openSync(filePath, 'r');
-  const buf = Buffer.alloc(4);
-  fs.readSync(fd, buf, 0, 4, 0);
-  fs.closeSync(fd);
-  const ascii = buf.toString('ascii');
-  if (ascii === 'RIFF') return false; // reject WAV disguised as .mp3
-  if (buf[0] === 0x49 && buf[1] === 0x44 && buf[2] === 0x33) return true; // ID3
-  if (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0) return true; // MPEG frame sync
-  return false;
 }
 
 async function fetchToFile(url, absPath) {
