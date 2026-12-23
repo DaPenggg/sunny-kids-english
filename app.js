@@ -3728,6 +3728,13 @@ function renderStickerHouse() {
     card.appendChild(btn);
     shop.appendChild(card);
   });
+
+  /* P0-STICKERWORLD START */
+  // 「我的小世界」沙箱同步贴纸抽屉与「新贴纸」提示（独立模块，见 sticker-world.js）。
+  if (window.SunnyStickerWorld && typeof window.SunnyStickerWorld.sync === 'function') {
+    window.SunnyStickerWorld.sync();
+  }
+  /* P0-STICKERWORLD END */
 }
 
 // Family Profiles & Sync Code UI (Phase 1)
