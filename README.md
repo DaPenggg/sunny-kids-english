@@ -65,27 +65,49 @@
 ├── audio/                     # 预生成的 MP3 音频资源
 ├── sw.js                      # Service Worker（应用壳 network-first，音频 cache-first）
 ├── manifest.json              # PWA 配置
+├── vite.config.js             # Vite 开发服务器 / 生产构建配置
+├── vercel.json                # Vercel 构建命令与输出目录
 ├── scripts/
-│   ├── copy-web.mjs           # 复制静态资源与 audio/ 到 www/
+│   ├── vite-entry.js          # Vite build 的空入口（构建后删除）
+│   ├── copy-web.mjs           # 旧流程：复制静态资源与 audio/ 到 www/
 │   └── generate-audio.mjs     # 增量生成并校验 MP3 音频与 audio-map.js
 ├── android/                   # Capacitor Android 工程
 └── .github/workflows/         # GitHub Pages 与 Android APK 自动构建部署
 ```
 
-## 本地开发与构建
+## 开发 / 构建 / 部署
+
+需要 Node.js 22+（与 GitHub Actions 一致）。
 
 ```bash
-# 检查 JS 语法
+npm install      # 安装依赖（包含 Vite）
+npm run dev      # 开发服务器，默认 http://localhost:5173
+npm run build    # 生产构建，输出到 dist/
+npm run preview  # 本地预览 dist/，默认 http://localhost:4173
+```
+
+构建说明：应用保持纯 HTML/CSS/JS（无框架、经典 `<script>` 标签）。`vite.config.js` 只提供开发服务器与构建编排，不把现有脚本转成 ES module，也不给文件加 hash；`dist/` 中的文件名（包括 `index.html` 里的 `?v=` 查询串）与源码一致，因此 `sw.js` 的预缓存列表始终和实际产物匹配，离线缓存继续可用。`audio/` 与 `audio-map.js` 原样复制。
+
+部署：
+
+- **GitHub Pages**：`.github/workflows/deploy-pages.yml` 在 `main` 推送后执行 `npm ci && npm run build`，发布 `dist/`。
+- **Vercel**：`vercel.json` 指定 `buildCommand: npm run build`、`outputDirectory: dist`（也可以在 Vercel 项目设置里配置）。
+- **Android（Capacitor）**：`capacitor.config.json` 的 `webDir` 已改为 `dist`，同步前会先构建：
+
+```bash
+npm run cap:sync      # = npm run build && npx cap sync android
+npx cap open android  # 可选：打开 Android Studio
+```
+
+旧的 `npm run prepare:web`（复制到 `www/`）保留用于兼容旧流程，不再用于 Capacitor。
+
+### 检查 JS 语法
+
+```bash
 node --check app.js
 node --check analytics.js
 node --check sw.js
 node --check scripts/generate-audio.mjs
-
-# 构建静态发布目录 www/
-npm run prepare:web
-
-# 同步到 Capacitor Android 工程
-npm run cap:sync
 ```
 
 ### 补齐新增词句的离线音频

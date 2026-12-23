@@ -3,8 +3,8 @@
 本工程已经完成 **Capacitor 7 + Android 原生工程** 初始化，并配置好了网络与麦克风权限（用于在线语音朗读与跟读检测）。
 
 ## 关键文件
-- `capacitor.config.json` — App 包名 `com.sunnykids.english`、名称 `Sunny Kids`
-- `scripts/copy-web.mjs` — 把根目录静态网页资源同步到 `www/`
+- `capacitor.config.json` — App 包名 `com.sunnykids.english`、名称 `Sunny Kids`，`webDir` 指向 `dist/`
+- `vite.config.js` — Vite 构建配置（经典脚本原样输出，不加 hash）
 - `android/` — 原生 Android Gradle 工程
 - `android/app/src/main/AndroidManifest.xml` — 已声明 `INTERNET`、`RECORD_AUDIO`、`MODIFY_AUDIO_SETTINGS`
 - `.github/workflows/build-android-apk.yml` — GitHub Actions 自动编译 Debug APK
