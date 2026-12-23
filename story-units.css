@@ -1,0 +1,842 @@
+/* STORY-UNITS START */
+/* Sunny Kids 英语乐园 - 故事化单元（Story Units）
+   与 story-units.js 配套；命名空间 .su-* / .story-units-*。
+   纯 CSS + emoji，无图片、无网络请求。 */
+
+/* ---------- 主题单词页的入口条 ---------- */
+.story-units-mount {
+  margin: 4px 0 18px;
+}
+
+.su-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.su-strip-title {
+  margin: 0;
+  font-size: 1.14rem;
+  color: #203047;
+}
+
+.su-strip-title-en {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--secondary-dark, #2c88c4);
+  letter-spacing: 0.02em;
+}
+
+.su-strip-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted, #6b7280);
+}
+
+.su-strip-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 6px 4px 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.su-strip-row::-webkit-scrollbar {
+  height: 8px;
+}
+
+.su-strip-row::-webkit-scrollbar-thumb {
+  background: rgba(78, 168, 222, 0.35);
+  border-radius: 999px;
+}
+
+.su-theme-card {
+  flex: 0 0 auto;
+  min-width: 148px;
+  max-width: 180px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 2px solid rgba(78, 168, 222, 0.22);
+  border-radius: 20px;
+  background: linear-gradient(160deg, #ffffff 0%, #eef8ff 100%);
+  box-shadow: 0 6px 14px rgba(43, 52, 69, 0.08);
+  font-family: inherit;
+  color: var(--ink, #2b3445);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.su-theme-card:nth-child(4n + 2) { background: linear-gradient(160deg, #ffffff 0%, #fff3e6 100%); border-color: rgba(255, 122, 89, 0.22); }
+.su-theme-card:nth-child(4n + 3) { background: linear-gradient(160deg, #ffffff 0%, #f0fff4 100%); border-color: rgba(72, 199, 142, 0.24); }
+.su-theme-card:nth-child(4n + 4) { background: linear-gradient(160deg, #ffffff 0%, #f7f1ff 100%); border-color: rgba(155, 135, 245, 0.24); }
+
+.su-theme-card:hover,
+.su-theme-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(43, 52, 69, 0.14);
+  border-color: var(--secondary, #4ea8de);
+  outline: none;
+}
+
+.su-theme-card:active {
+  transform: scale(0.97);
+}
+
+.su-theme-card.is-done {
+  border-color: var(--mint, #48c78e);
+  box-shadow: 0 6px 14px rgba(72, 199, 142, 0.2);
+}
+
+.su-theme-icon {
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.su-theme-name {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.su-theme-cta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--secondary-dark, #2c88c4);
+  white-space: nowrap;
+}
+
+.su-theme-card.is-done .su-theme-cta {
+  color: #2f9e6f;
+}
+
+.su-theme-progress {
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted, #6b7280);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+/* ---------- 故事单元弹层 ---------- */
+body.su-open {
+  overflow: hidden;
+}
+
+.su-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 18px;
+}
+
+.su-overlay.hidden {
+  display: none;
+}
+
+.su-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(32, 48, 71, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.su-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  max-height: calc(100vh - 36px);
+  margin: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 209, 102, 0.28), transparent 42%),
+    radial-gradient(circle at 92% 8%, rgba(155, 135, 245, 0.22), transparent 40%),
+    linear-gradient(180deg, #fffdf7 0%, #fff9ec 60%, #f2fbff 100%);
+  box-shadow: 0 24px 60px rgba(32, 48, 71, 0.28);
+  animation: suSheetIn 0.24s ease-out;
+}
+
+@keyframes suSheetIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.su-sheet-inner {
+  padding: 20px 22px 30px;
+}
+
+/* ---------- 弹层头部 ---------- */
+.su-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-right: 44px;
+}
+
+.su-close {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(43, 52, 69, 0.15);
+  color: #68758a;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.su-close:hover,
+.su-close:focus-visible {
+  background: #ffe9e3;
+  color: var(--primary-dark, #e55f3f);
+  outline: none;
+}
+
+.su-head-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 14px rgba(43, 52, 69, 0.1);
+  font-size: 1.7rem;
+}
+
+.su-head-text {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.su-head-title {
+  margin: 0;
+  font-size: 1.34rem;
+  line-height: 1.25;
+  color: #203047;
+}
+
+.su-head-title-zh {
+  font-size: 0.94rem;
+  color: var(--muted, #6b7280);
+  font-weight: 800;
+}
+
+.su-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.su-progress-pill,
+.su-tier-pill,
+.su-theme-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.su-progress-pill {
+  background: var(--yellow, #ffd166);
+  color: #7a5a00;
+}
+
+.su-tier-pill {
+  background: #e3f2ff;
+  color: var(--secondary-dark, #2c88c4);
+}
+
+.su-theme-pill {
+  background: #f0ecff;
+  color: #6f5bd6;
+}
+
+/* ---------- 通用按钮 ---------- */
+.su-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.su-btn:hover,
+.su-btn:focus-visible {
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.su-btn:active {
+  transform: scale(0.96);
+}
+
+.su-btn-primary {
+  background: linear-gradient(160deg, #ff9a76, var(--primary, #ff7a59));
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(255, 122, 89, 0.35);
+}
+
+.su-btn-soft {
+  background: #eaf6ff;
+  color: var(--secondary-dark, #2c88c4);
+  border-color: rgba(78, 168, 222, 0.3);
+}
+
+.su-btn-ghost {
+  background: #fff;
+  color: var(--muted, #6b7280);
+  border-color: #e2e8f0;
+}
+
+.su-intro-speak {
+  flex: 0 0 auto;
+}
+
+/* ---------- 故事开场 ---------- */
+.su-intro {
+  margin: 16px 0 18px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  border: 2px dashed rgba(255, 209, 102, 0.8);
+  background: linear-gradient(160deg, #fffdf5 0%, #fff7e0 100%);
+}
+
+.su-intro-en {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #34405a;
+}
+
+.su-intro-zh {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted, #6b7280);
+  font-weight: 600;
+}
+
+/* ---------- 四个步骤 ---------- */
+.su-steps {
+  display: grid;
+  gap: 14px;
+}
+
+.su-step {
+  border-radius: 22px;
+  background: #fff;
+  border: 2px solid #eef2f7;
+  box-shadow: 0 6px 16px rgba(43, 52, 69, 0.07);
+  padding: 14px 16px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.su-step.is-done {
+  border-color: rgba(72, 199, 142, 0.55);
+  background: linear-gradient(180deg, #ffffff 0%, #f4fff9 100%);
+}
+
+.su-step.is-skip {
+  border-style: dashed;
+  border-color: #dbe3ee;
+  background: #fbfcfe;
+}
+
+.su-step-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.su-step-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: #f3f8ff;
+  font-size: 1.3rem;
+}
+
+.su-step-sentences .su-step-icon { background: #fff4e8; }
+.su-step-say .su-step-icon { background: #fdf0ff; }
+.su-step-book .su-step-icon { background: #eefaf1; }
+
+.su-step-titles {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.su-step-title {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #203047;
+}
+
+.su-step-title-en {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--muted, #6b7280);
+}
+
+.su-step-hint {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted, #6b7280);
+  font-weight: 600;
+}
+
+.su-step-check {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f1f5fb;
+  color: #8a97ab;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.su-step.is-done .su-step-check {
+  background: var(--mint, #48c78e);
+  color: #fff;
+  animation: suPop 0.35s ease;
+}
+
+.su-step.is-skip .su-step-check {
+  background: #e8edf5;
+  color: #7d8aa0;
+}
+
+@keyframes suPop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.su-step-body {
+  margin-top: 12px;
+}
+
+.su-step-note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted, #6b7280);
+}
+
+/* ---------- 单词步骤 ---------- */
+.su-word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.su-word-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 104px;
+  padding: 10px 8px;
+  border: 2px solid #e8f1fb;
+  border-radius: 18px;
+  background: linear-gradient(170deg, #ffffff 0%, #f4faff 100%);
+  font-family: inherit;
+  color: var(--ink, #2b3445);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.su-word-chip:hover,
+.su-word-chip:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--secondary, #4ea8de);
+  box-shadow: 0 8px 16px rgba(78, 168, 222, 0.18);
+  outline: none;
+}
+
+.su-word-chip:active {
+  transform: scale(0.96);
+}
+
+.su-word-chip.is-heard {
+  border-color: rgba(72, 199, 142, 0.65);
+  background: linear-gradient(170deg, #ffffff 0%, #f0fff7 100%);
+}
+
+.su-word-emoji {
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+
+.su-word-swatch {
+  width: 34px;
+  height: 34px;
+  margin: 3px 0;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px rgba(43, 52, 69, 0.12), 0 4px 8px rgba(43, 52, 69, 0.12);
+}
+
+.su-word-en {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.su-word-zh {
+  font-size: 0.76rem;
+  color: var(--muted, #6b7280);
+  font-weight: 700;
+}
+
+/* ---------- 绘本步骤 ---------- */
+.su-book-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f4fff8 0%, #eef8ff 100%);
+  border: 2px solid #dff2e7;
+}
+
+.su-book-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 1.8rem;
+  box-shadow: 0 4px 10px rgba(43, 52, 69, 0.1);
+}
+
+.su-book-info {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.su-book-name {
+  display: block;
+  font-size: 1rem;
+  color: #203047;
+}
+
+.su-book-meta {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--muted, #6b7280);
+}
+
+.su-book-line {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #34405a;
+}
+
+.su-book-line-zh {
+  font-size: 0.8rem;
+  color: var(--muted, #6b7280);
+  font-weight: 600;
+}
+
+.su-book-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 句型步骤 ---------- */
+.su-sentence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.su-sentence {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fffaf2;
+  border: 2px solid #ffedd2;
+}
+
+.su-sentence.is-heard {
+  border-color: rgba(72, 199, 142, 0.55);
+  background: #f5fff9;
+}
+
+.su-sentence-text {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.su-sentence-en {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #34405a;
+}
+
+.su-sentence-zh {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted, #6b7280);
+  font-weight: 600;
+}
+
+/* ---------- 跟读步骤 ---------- */
+.su-say-card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fff5fb 0%, #f4f0ff 100%);
+  border: 2px solid #f1e4ff;
+  text-align: center;
+}
+
+.su-say-en {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #4a3d7a;
+}
+
+.su-say-zh {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted, #6b7280);
+  font-weight: 600;
+}
+
+.su-say-tip {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8a6d3b;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  padding: 6px 10px;
+  display: inline-block;
+}
+
+.su-say-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* ---------- 跳过 ---------- */
+.su-skip-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 2px;
+}
+
+.su-skip-icon {
+  font-size: 1.3rem;
+}
+
+.su-skip-text {
+  flex: 1 1 200px;
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted, #6b7280);
+}
+
+/* ---------- 完成庆祝 ---------- */
+.su-celebrate {
+  position: relative;
+  margin-top: 18px;
+  padding: 24px 18px;
+  border-radius: 26px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 209, 102, 0.5), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(255, 133, 179, 0.35), transparent 45%),
+    linear-gradient(160deg, #fffdf2 0%, #f3fff9 100%);
+  border: 3px solid rgba(255, 209, 102, 0.75);
+  box-shadow: 0 12px 28px rgba(255, 193, 7, 0.18);
+  animation: suCelebrateIn 0.45s ease-out;
+  overflow: hidden;
+}
+
+@keyframes suCelebrateIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.su-celebrate-stars {
+  font-size: 1.35rem;
+  letter-spacing: 0.25em;
+  animation: suStarGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes suStarGlow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255, 193, 7, 0)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.6)); }
+}
+
+.su-reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 18px 8px 10px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(43, 52, 69, 0.12);
+}
+
+.su-reward-emoji {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fff4c2, #ffd166);
+  font-size: 2rem;
+  animation: suRewardBob 1.8s ease-in-out infinite;
+}
+
+@keyframes suRewardBob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+
+.su-reward-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #7a5a00;
+}
+
+.su-celebrate-title {
+  margin: 14px 0 4px;
+  font-size: 1.4rem;
+  color: #2f7d5b;
+}
+
+.su-celebrate-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted, #6b7280);
+}
+
+.su-celebrate-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .su-overlay {
+    padding: 0;
+  }
+
+  .su-sheet {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .su-sheet-inner {
+    padding: 16px 14px 26px;
+  }
+
+  .su-head {
+    padding-right: 40px;
+  }
+
+  .su-head-title {
+    font-size: 1.14rem;
+  }
+
+  .su-head-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.4rem;
+  }
+
+  .su-word-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .su-btn {
+    min-height: 46px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+  }
+
+  .su-intro-speak {
+    order: 5;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-sheet,
+  .su-step.is-done .su-step-check,
+  .su-celebrate,
+  .su-celebrate-stars,
+  .su-reward-emoji {
+    animation: none !important;
+  }
+
+  .su-theme-card,
+  .su-btn,
+  .su-word-chip {
+    transition: none;
+  }
+}
+/* STORY-UNITS END */
