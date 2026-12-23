@@ -488,8 +488,364 @@
     return ['新的旅程开始啦，一起点亮第一颗星！', "Let's start a bright new week!"];
   }
 
+  /* B2-REPORTSEED START */
+  // ===== 3–4 岁（seed）周报模板：只写鼓励，不出现分数 / 排名 / 正确率 =====
+  // 数据来源：sunny_songs_v1 / sunny_tpr_v1 / sunny_kids_book_passed / sunny_listen2_v1
+  // 缺失或格式未知时优雅降级为 0，并显示友好提示。
+  const SEED_WEEK_KEY = 'sunny_seed_weekly_v1';
+
+  function getAgeTierKey() {
+    try {
+      if (window.SunnyAgeTier && typeof window.SunnyAgeTier.get === 'function') {
+        const key = window.SunnyAgeTier.get();
+        if (key) return key;
+      }
+    } catch (_) {}
+    return safeGet('sunny_kids_age_level') || 'starter';
+  }
+
+  function isSeedTier() {
+    return getAgeTierKey() === 'seed';
+  }
+
+  function readSongsTotals() {
+    const raw = safeParse(safeGet('sunny_songs_v1'), null);
+    if (!raw || typeof raw !== 'object') return { heard: 0, plays: 0 };
+    const plays = raw.plays && typeof raw.plays === 'object' ? raw.plays : {};
+    let heard = 0;
+    let total = 0;
+    Object.keys(plays).forEach((id) => {
+      const n = Math.max(0, toNumber(plays[id], 0));
+      if (n > 0) heard += 1;
+      total += n;
+    });
+    return { heard, plays: total };
+  }
+
+  function readTprTotals() {
+    const raw = safeParse(safeGet('sunny_tpr_v1'), null);
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { done: 0, commands: 0 };
+    let done = 0;
+    let commands = 0;
+    Object.keys(raw).forEach((id) => {
+      const entry = raw[id];
+      const n = typeof entry === 'number' ? entry : toNumber(entry && entry.count, 0);
+      if (n > 0) {
+        done += n;
+        commands += 1;
+      }
+    });
+    return { done, commands };
+  }
+
+  function readBookTotals() {
+    const map = readBookPassedMap();
+    const sets = [];
+    let pages = 0;
+    Object.keys(map).forEach((key) => {
+      if (!map[key]) return;
+      pages += 1;
+      const setId = String(key).split(':')[0];
+      if (setId && sets.indexOf(setId) < 0) sets.push(setId);
+    });
+    return { pages, sets };
+  }
+
+  function bookDisplayName(setId) {
+    if (typeof BOOK_SETS !== 'undefined' && Array.isArray(BOOK_SETS)) {
+      const found = BOOK_SETS.find((s) => s.id === setId);
+      if (found) return `${found.icon || '📖'} ${found.name || setId}`;
+    }
+    return `📖 ${setId}`;
+  }
+
+  // sunny_listen2_v1 由 2 选项听音模式写入；字段格式可能演进而本模块不必同步更新。
+  function readListen2Totals() {
+    const raw = safeParse(safeGet('sunny_listen2_v1'), null);
+    if (!raw || typeof raw !== 'object') return { correct: 0, answered: 0 };
+
+    const aggregate = ['correct', 'right', 'total', 'answered', 'attempts']
+      .some((k) => raw[k] != null && Number.isFinite(Number(raw[k])));
+    if (aggregate) {
+      const correct = Math.max(0, toNumber(raw.correct != null ? raw.correct : raw.right, 0));
+      const answered = Math.max(correct, toNumber(
+        raw.total != null ? raw.total : (raw.answered != null ? raw.answered : raw.attempts),
+        0
+      ));
+      return { correct, answered };
+    }
+
+    let correct = 0;
+    let answered = 0;
+    const addEntry = (entry) => {
+      if (entry == null) return;
+      if (typeof entry === 'number') {
+        correct += Math.max(0, entry);
+        answered += Math.max(0, entry);
+        return;
+      }
+      if (typeof entry !== 'object') return;
+      const c = Math.max(0, toNumber(entry.correct != null ? entry.correct : (entry.right != null ? entry.right : entry.ok), 0));
+      const w = Math.max(0, toNumber(entry.wrong != null ? entry.wrong : entry.miss, 0));
+      const t = Math.max(0, toNumber(entry.total != null ? entry.total : entry.answered, 0));
+      correct += c;
+      answered += (c + w) > 0 ? c + w : t;
+    };
+    const container = raw.answers || raw.items || raw.byDate || raw.history || raw.records || raw.words;
+    if (Array.isArray(container)) container.forEach(addEntry);
+    else if (container && typeof container === 'object') Object.keys(container).forEach((k) => addEntry(container[k]));
+    return { correct, answered: Math.max(correct, answered) };
+  }
+
+  function readSeedTotals() {
+    const songs = readSongsTotals();
+    const tpr = readTprTotals();
+    const books = readBookTotals();
+    const listen = readListen2Totals();
+    return {
+      songsHeard: songs.heard,
+      songsPlays: songs.plays,
+      tprDone: tpr.done,
+      tprCommands: tpr.commands,
+      bookPages: books.pages,
+      bookSets: books.sets,
+      listenCorrect: listen.correct,
+      listenAnswered: listen.answered
+    };
+  }
+
+  // 这些数据没有时间戳：用「本周首次打开周报时的总数」做基线，之后显示本周增量。
+  // 首次打开没有旧基线时直接显示当前总数（宁可多鼓励），之后每周自动重置。
+  function collectSeedStats() {
+    const base = collectStats();
+    const totals = readSeedTotals();
+    const week = base.week;
+    const numeric = {};
+    ['songsHeard', 'songsPlays', 'tprDone', 'bookPages', 'listenCorrect'].forEach((key) => {
+      numeric[key] = totals[key];
+    });
+
+    let saved = safeParse(safeGet(SEED_WEEK_KEY), null);
+    let fresh = false;
+    if (!saved || saved.v !== 1 || saved.weekStart !== week.start || !saved.totals) {
+      saved = { v: 1, weekStart: week.start, totals: numeric };
+      safeSet(SEED_WEEK_KEY, JSON.stringify(saved));
+      fresh = true;
+    }
+    const baseline = saved.totals || {};
+    const weekValue = (key) => {
+      const currentValue = toNumber(numeric[key], 0);
+      const delta = currentValue - toNumber(baseline[key], 0);
+      return fresh ? currentValue : Math.max(0, delta);
+    };
+
+    return {
+      profile: base.profile,
+      week,
+      learningDays: base.learningDays,
+      songsHeard: weekValue('songsHeard'),
+      songsPlays: weekValue('songsPlays'),
+      tprDone: weekValue('tprDone'),
+      tprCommands: totals.tprCommands,
+      bookPages: weekValue('bookPages'),
+      bookSets: totals.bookSets,
+      listenCorrect: weekValue('listenCorrect'),
+      listenAnswered: totals.listenAnswered
+    };
+  }
+
+  function drawSeedStatCard(ctx, x, y, w, h, card) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 159, 28, 0.16)';
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 10;
+    roundRect(ctx, x, y, w, h, 46);
+    ctx.fillStyle = card.bg;
+    ctx.fill();
+    ctx.restore();
+
+    roundRect(ctx, x, y, w, h, 46);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `60px ${EMOJI_STACK}`;
+    ctx.fillText(card.emoji, x + 34, y + 84);
+
+    setFont(ctx, 34, 'bold');
+    ctx.fillStyle = card.accent;
+    ctx.fillText(card.label, x + 116, y + 76);
+
+    const valueText = String(card.value);
+    const valueSize = fitFontSize(ctx, valueText, w - 190, 108, 'bold');
+    setFont(ctx, valueSize, 'bold');
+    ctx.fillStyle = '#1f2d42';
+    ctx.fillText(valueText, x + 34, y + h - 58);
+    const valueWidth = ctx.measureText(valueText).width;
+
+    setFont(ctx, 34, 'bold');
+    ctx.fillStyle = '#64748b';
+    ctx.fillText(card.unit, x + 48 + valueWidth, y + h - 60);
+
+    setFont(ctx, 27, 'bold');
+    ctx.fillStyle = card.accent;
+    ctx.fillText(card.line, x + 34, y + h - 16);
+  }
+
+  function renderSeedPoster(canvas, data) {
+    if (!canvas || !canvas.getContext) return;
+    const d = data || collectSeedStats();
+    canvas.width = POSTER_W;
+    canvas.height = POSTER_H;
+    const ctx = canvas.getContext('2d');
+    const W = POSTER_W;
+    const H = POSTER_H;
+
+    const bg = ctx.createLinearGradient(0, 0, W * 0.4, H);
+    bg.addColorStop(0, '#FFF8E1');
+    bg.addColorStop(0.5, '#FFE9F0');
+    bg.addColorStop(1, '#E3F6FF');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(255, 209, 102, 0.30)';
+    ctx.beginPath();
+    ctx.arc(90, 120, 170, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 122, 89, 0.14)';
+    ctx.beginPath();
+    ctx.arc(W - 70, H - 140, 210, 0, Math.PI * 2);
+    ctx.fill();
+    drawCloud(ctx, 90, 250, 1.1, 0.7);
+    drawCloud(ctx, W - 250, 220, 0.85, 0.55);
+    drawSparkle(ctx, 120, 560, 18, 'rgba(255, 183, 3, 0.5)');
+    drawSparkle(ctx, W - 120, 640, 22, 'rgba(155, 135, 245, 0.4)');
+    drawSparkle(ctx, 100, 1180, 16, 'rgba(78, 168, 222, 0.4)');
+
+    const cardX = 40;
+    const cardY = 36;
+    const cardW = W - 80;
+    const cardH = H - 72;
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 159, 28, 0.22)';
+    ctx.shadowBlur = 34;
+    ctx.shadowOffsetY = 16;
+    roundRect(ctx, cardX, cardY, cardW, cardH, 72);
+    ctx.fillStyle = '#FFFDF8';
+    ctx.fill();
+    ctx.restore();
+    roundRect(ctx, cardX, cardY, cardW, cardH, 72);
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = '#FFD166';
+    ctx.stroke();
+
+    const left = 84;
+    const contentW = W - left * 2;
+    const centerX = W / 2;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+
+    drawSunMascot(ctx, W - 160, 146, 48);
+
+    setFont(ctx, 70, 'bold');
+    ctx.fillStyle = '#1F2D42';
+    ctx.fillText('我的英语小脚印', centerX, 238);
+
+    setFont(ctx, 30, 'bold');
+    ctx.fillStyle = '#FF9F1C';
+    ctx.fillText('My Happy English Week', centerX, 286);
+
+    const dateText = `${d.week.start}  ~  ${d.week.end}`;
+    setFont(ctx, 27, 'bold');
+    const dateW = Math.min(contentW - 40, ctx.measureText(dateText).width + 84);
+    const dateX = centerX - dateW / 2;
+    roundRect(ctx, dateX, 312, dateW, 58, 29);
+    ctx.fillStyle = '#FFF3D6';
+    ctx.fill();
+    ctx.strokeStyle = '#FFE0A3';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = '#B45309';
+    ctx.fillText(dateText, centerX, 350);
+
+    ctx.font = `40px ${EMOJI_STACK}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(d.profile.avatar || '🌞', centerX - 190, 428);
+    setFont(ctx, 36, 'bold');
+    ctx.fillStyle = '#FF7A59';
+    ctx.fillText(String(d.profile.name || '小太阳宝贝').slice(0, 16), centerX - 130, 426);
+    ctx.textAlign = 'center';
+
+    const gap = 26;
+    const statW = (contentW - gap) / 2;
+    const statH = 218;
+    const statY = 462;
+    const cards = [
+      { emoji: '🎵', label: '听了儿歌', value: d.songsHeard, unit: '首', line: d.songsHeard > 0 ? `你听了 ${d.songsHeard} 首儿歌！` : '今天想听哪一首？', bg: '#FFF4CC', accent: '#B45309' },
+      { emoji: '🕺', label: '做了动作', value: d.tprDone, unit: '个', line: d.tprDone > 0 ? `你做了 ${d.tprDone} 个动作！` : '一起动一动吧！', bg: '#DCFCE7', accent: '#15803D' },
+      { emoji: '📖', label: '读了绘本', value: d.bookPages, unit: '页', line: d.bookPages > 0 ? `你读了 ${d.bookPages} 页绘本！` : '今晚读一本吧！', bg: '#E0F2FE', accent: '#0369A1' },
+      { emoji: '🎧', label: '听音答题', value: d.listenCorrect, unit: '道', line: d.listenCorrect > 0 ? `你答对 ${d.listenCorrect} 道听音题！` : '听一听，指一指！', bg: '#FFE4E6', accent: '#BE123C' }
+    ];
+    cards.forEach((card, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      drawSeedStatCard(ctx, left + col * (statW + gap), statY + row * (statH + gap), statW, statH, card);
+    });
+
+    const stripY = statY + statH * 2 + gap + 30;
+    roundRect(ctx, left, stripY, contentW, 148, 42);
+    ctx.fillStyle = '#F0F9FF';
+    ctx.fill();
+    ctx.strokeStyle = '#BAE6FD';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.font = `48px ${EMOJI_STACK}`;
+    ctx.fillText('📚', left + 32, stripY + 82);
+    setFont(ctx, 32, 'bold');
+    ctx.fillStyle = '#64748B';
+    ctx.fillText('读过的绘本 · Books', left + 100, stripY + 56);
+    const names = (d.bookSets || []).slice(0, 4).map(bookDisplayName);
+    const bookLine = names.length ? names.join('  ') : '还没有读过的绘本，今晚挑一本吧！';
+    const bookSize = fitFontSize(ctx, bookLine, contentW - 130, 34, 'bold');
+    setFont(ctx, bookSize, 'bold');
+    ctx.fillStyle = '#0C4A6E';
+    ctx.fillText(bookLine, left + 100, stripY + 108);
+    ctx.textAlign = 'center';
+
+    const noteY = stripY + 176;
+    roundRect(ctx, left, noteY, contentW, 142, 42);
+    ctx.fillStyle = '#FFF8E7';
+    ctx.fill();
+    ctx.strokeStyle = '#FCD34D';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    setFont(ctx, 32, 'bold');
+    ctx.fillStyle = '#B45309';
+    ctx.fillText('给爸爸妈妈：陪着唱、陪着做，比多学一个词更重要。', centerX, noteY + 56);
+    setFont(ctx, 27, 'bold');
+    ctx.fillStyle = '#D97706';
+    ctx.fillText('Sing, move and read together. You are doing great!', centerX, noteY + 104);
+
+    ctx.font = `58px ${EMOJI_STACK}`;
+    ctx.fillText('🌈   ⭐   🧸   🎈', centerX, noteY + 190);
+
+    setFont(ctx, 25, 'bold');
+    ctx.fillStyle = '#94A3B8';
+    ctx.fillText('和爸爸妈妈一起玩英语，最棒啦！ · Sunny Kids 英语乐园', centerX, H - 58);
+  }
+  /* B2-REPORTSEED END */
+
   function renderPoster(canvas, stats) {
     if (!canvas || !canvas.getContext) return;
+    /* B2-REPORTSEED START */
+    if (isSeedTier()) {
+      renderSeedPoster(canvas, collectSeedStats());
+      return;
+    }
+    /* B2-REPORTSEED END */
     const data = stats || collectStats();
     canvas.width = POSTER_W;
     canvas.height = POSTER_H;
@@ -850,6 +1206,12 @@
     renderPoster,
     SNAPSHOT_KEY
   };
+
+  /* B2-REPORTSEED START */
+  // 供调试 / 自动化测试确认当前年龄档使用哪套海报模板。
+  window.SunnyReport.getTemplate = () => (isSeedTier() ? 'seed' : 'classic');
+  window.SunnyReport.collectSeedStats = collectSeedStats;
+  /* B2-REPORTSEED END */
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

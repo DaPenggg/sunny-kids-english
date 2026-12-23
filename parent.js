@@ -832,6 +832,105 @@
     return options.sort((a, b) => a - b);
   }
 
+  /* B2-PARENTCOACH START */
+  // ===== 家长共读小贴士（数据在 coach-tips.js） =====
+  function coachEsc(text) {
+    return String(text == null ? '' : text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getCoachData() {
+    return window.SUNNY_COACH_TIPS && typeof window.SUNNY_COACH_TIPS === 'object'
+      ? window.SUNNY_COACH_TIPS
+      : null;
+  }
+
+  function getCoachTip(entry, tier) {
+    if (!entry || !entry.tips || typeof entry.tips !== 'object') return null;
+    return entry.tips[tier] || entry.tips.starter || entry.tips.seed || null;
+  }
+
+  function getL1BookList() {
+    if (window.SunnyL1Books && Array.isArray(window.SunnyL1Books.books)) {
+      return window.SunnyL1Books.books;
+    }
+    if (typeof BOOK_SETS !== 'undefined' && Array.isArray(BOOK_SETS)) {
+      return BOOK_SETS.filter((set) => Number(set.level) === 1);
+    }
+    return [];
+  }
+
+  function getL1ThemeWords(categoryId) {
+    if (typeof CATEGORIES === 'undefined' || !Array.isArray(CATEGORIES)) return [];
+    const cat = CATEGORIES.find((c) => c.id === categoryId);
+    if (!cat || !Array.isArray(cat.items)) return [];
+    return cat.items
+      .filter((item) => Number(item.level) === 1)
+      .slice(0, 6)
+      .map((item) => item.word);
+  }
+
+  function coachCard(icon, title, tip, meta) {
+    if (!tip) return '';
+    const zh = tip.zh ? `<p class="sp-coach-zh">${coachEsc(tip.zh)}</p>` : '';
+    const en = tip.en ? `<p class="sp-coach-en">${coachEsc(tip.en)}</p>` : '';
+    const tag = meta ? `<span class="sp-coach-meta">${coachEsc(meta)}</span>` : '';
+    return `
+      <div class="sp-coach-card">
+        <div class="sp-coach-card-head">
+          <span class="sp-coach-icon" aria-hidden="true">${coachEsc(icon)}</span>
+          <strong>${coachEsc(title)}</strong>
+          ${tag}
+        </div>
+        ${zh}
+        ${en}
+      </div>
+    `;
+  }
+
+  function renderCoachSection() {
+    const data = getCoachData();
+    if (!data) return '';
+    const tier = getAgeLevel();
+    const tierInfo = data.tiers && data.tiers[tier] ? data.tiers[tier] : null;
+
+    const bookCards = getL1BookList().map((book) => {
+      const entry = data.books && data.books[book.id];
+      const tip = getCoachTip(entry, tier);
+      const pages = Array.isArray(book.pages) ? book.pages.length : 0;
+      return coachCard(book.icon || '📖', book.name || book.id, tip, pages ? `${pages} 页` : '');
+    }).join('');
+
+    const themeCards = Object.keys(data.themes || {}).map((id) => {
+      const theme = data.themes[id] || {};
+      const tip = getCoachTip(theme, tier);
+      const words = getL1ThemeWords(id);
+      return coachCard(theme.icon || '📚', theme.name || id, tip, words.join(' · '));
+    }).join('');
+
+    const intro = tierInfo
+      ? `<div class="sp-coach-intro">
+           <strong>${coachEsc(tierInfo.title || '')}</strong>
+           <p>${coachEsc(tierInfo.zh || '')}</p>
+           <small>${coachEsc(tierInfo.en || '')}</small>
+         </div>`
+      : '';
+
+    return `
+      <section class="sp-section sp-coach">
+        <h3>📖 共读小贴士 · Co-reading tips</h3>
+        <p class="sp-hint">当前年龄档：${ageLevelLabel(tier)}${tierInfo && tierInfo.style ? ` · ${coachEsc(tierInfo.style)}` : ''}。一次只读一本，跟着孩子的节奏走。</p>
+        ${intro}
+        ${bookCards ? `<div class="sp-coach-group"><h4>亲子绘本 L1 · Picture books</h4>${bookCards}</div>` : ''}
+        ${themeCards ? `<div class="sp-coach-group"><h4>主题词 L1 · Theme words</h4>${themeCards}</div>` : ''}
+      </section>
+    `;
+  }
+  /* B2-PARENTCOACH END */
+
   function renderPanelView(toast) {
     syncLiveToggles();
     currentView = 'panel';
@@ -872,6 +971,10 @@
           </div>
           <!-- AGE-TIER-B0 END -->
         </section>
+
+        <!-- B2-PARENTCOACH START -->
+        ${renderCoachSection()}
+        <!-- B2-PARENTCOACH END -->
 
         <section class="sp-section">
           <h3>⏱ 每日使用时长上限</h3>
@@ -1327,4 +1430,9 @@
     applyDefaults: applyAllStoredDefaults,
     resetLearningProgress: performReset
   };
+
+  /* B2-PARENTCOACH START */
+  // 供家长中心内部与自动化测试读取共读贴士区。
+  window.SunnyParent.getCoachSection = renderCoachSection;
+  /* B2-PARENTCOACH END */
 })();
