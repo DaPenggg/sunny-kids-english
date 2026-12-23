@@ -53,7 +53,6 @@
         <span id="profileName">小太阳宝贝</span>
         <span class="profile-tag">切换/同步</span>
       </button>
-      <button id="parentBtn" class="pill-btn parent-pill" type="button" title="家长中心">👨‍👩‍👧 家长中心</button>
       <!-- PHASE2-REPORT START -->
       <button id="weeklyReportBtn" class="pill-btn sunny-report-entry" type="button" title="生成本周学习报告海报">📊 周报 · Report</button>
       <!-- PHASE2-REPORT END -->
@@ -141,21 +140,6 @@
       </div>
 
       <div id="dailyTasksGrid" class="daily-tasks-grid"></div>
-
-      <!-- SRS Review Card（旧 SRS 入口：已由顶栏 PHASE2-SRS 模块入口取代；保留旧引擎与 sunny_kids_srs 数据兼容） -->
-      <div id="reviewCard" class="review-card" style="display: none">
-        <div class="review-card-info">
-          <span class="review-card-icon" aria-hidden="true">🧠</span>
-          <div>
-            <strong>艾宾浩斯复习</strong>
-            <p id="reviewCardSub" class="zh-hint">每天复习一点点，学过的单词和句子记得更牢！</p>
-          </div>
-        </div>
-        <div class="review-card-right">
-          <span id="reviewDuePill" class="progress-pill warm">今日复习 0 个</span>
-          <button id="startReviewBtn" class="action-btn primary small" type="button">开始复习 →</button>
-        </div>
-      </div>
 
       <!-- Discoverable Family Profile & Cloud Sync Banner -->
       <div id="familyPromoBar" class="family-promo-bar">
@@ -542,23 +526,7 @@
     </div>
   </div>
 
-
-  <!-- SRS Review Modal -->
-  <div id="reviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
-    <div id="reviewBackdrop" class="modal-backdrop"></div>
-    <div class="modal-content review-modal-card">
-      <button id="closeReviewModalBtn" class="close-btn" type="button" aria-label="关闭">✕</button>
-      <div class="review-head">
-        <h3 id="reviewTitle">🧠 今日复习</h3>
-        <span id="reviewProgressPill" class="progress-pill">0 / 0</span>
-      </div>
-      <div id="reviewBody" class="review-body"></div>
-      <div id="reviewFeedback" class="quiz-feedback" aria-live="polite"></div>
-    </div>
-  </div>
-
   <!-- PHASE2-SRS START -->
-  <!-- Sunny SRS · 艾宾浩斯间隔复习弹窗（srs.js 驱动，独立于上面的旧复习弹窗） -->
   <div id="srsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="srsModalTitle">
     <div id="srsBackdrop" class="modal-backdrop"></div>
     <div class="modal-content review-modal-card">
@@ -572,103 +540,6 @@
     </div>
   </div>
   <!-- PHASE2-SRS END -->
-
-  <!-- Parent PIN Modal -->
-  <div id="parentPinModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="parentPinTitle">
-    <div id="parentPinBackdrop" class="modal-backdrop"></div>
-    <div class="modal-content profile-modal-card pin-modal-card">
-      <button id="closePinModalBtn" class="close-btn" type="button" aria-label="关闭">✕</button>
-      <h3 id="parentPinTitle" class="profile-modal-title">🔐 家长验证</h3>
-      <p id="parentPinSub" class="profile-modal-sub">请输入 4 位家长 PIN 码</p>
-      <div id="pinSetupFields" class="hidden">
-        <input id="pinNewInput" class="profile-input pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="设置 4 位 PIN（数字）" />
-        <input id="pinConfirmInput" class="profile-input pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="再次输入 PIN" />
-      </div>
-      <div id="pinVerifyFields">
-        <input id="pinInput" class="profile-input pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="输入 4 位 PIN" />
-      </div>
-      <div class="pin-actions">
-        <button id="pinSubmitBtn" class="action-btn primary small" type="button">确定</button>
-        <button id="forgotPinBtn" class="action-btn ghost small" type="button">忘记 PIN？</button>
-      </div>
-      <div id="pinMsg" class="profile-msg"></div>
-    </div>
-  </div>
-
-  <!-- Parent Center Modal -->
-  <div id="parentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="parentModalTitle">
-    <div id="parentBackdrop" class="modal-backdrop"></div>
-    <div class="modal-content parent-modal-card">
-      <button id="closeParentModalBtn" class="close-btn" type="button" aria-label="关闭">✕</button>
-      <h3 id="parentModalTitle" class="profile-modal-title">👨‍👩‍👧 家长中心</h3>
-      <p class="profile-modal-sub">查看宝宝学习情况，设置学习时长与护眼保护</p>
-
-      <div class="parent-section">
-        <div class="profile-section-title">📊 学习概览</div>
-        <div class="parent-stats-grid">
-          <div class="parent-stat"><span>今日学习</span><strong id="parentStatToday">0 分钟</strong></div>
-          <div class="parent-stat"><span>本周学习</span><strong id="parentStatWeek">0 分钟</strong></div>
-          <div class="parent-stat"><span>答题正确率</span><strong id="parentStatAccuracy">--</strong></div>
-          <div class="parent-stat"><span>已掌握词汇</span><strong id="parentStatMastered">0</strong></div>
-          <div class="parent-stat"><span>待复习</span><strong id="parentStatDue">0</strong></div>
-          <div class="parent-stat"><span>贴纸 / 星星</span><strong id="parentStatRewards">0 / ⭐0</strong></div>
-        </div>
-        <div id="parentWeakList" class="parent-weak-list"></div>
-      </div>
-
-      <div class="parent-section">
-        <div class="profile-section-title">⚙️ 学习与护眼设置</div>
-        <div class="parent-setting-row">
-          <label for="parentDailyLimit">每日学习时长上限（分钟，0 为不限）</label>
-          <input id="parentDailyLimit" class="profile-input parent-num-input" type="number" min="0" max="120" step="5" />
-        </div>
-        <div class="parent-setting-row">
-          <label for="parentEyeInterval">护眼休息间隔（分钟）</label>
-          <input id="parentEyeInterval" class="profile-input parent-num-input" type="number" min="5" max="60" step="5" />
-        </div>
-        <label class="parent-check-row"><input id="parentEyeProtect" type="checkbox" /> <span>开启护眼休息提醒</span></label>
-        <label class="parent-check-row"><input id="parentEyeCare" type="checkbox" /> <span>开启护眼柔和模式（暖色低亮度）</span></label>
-        <div class="parent-setting-actions">
-          <button id="parentSaveSettingsBtn" class="action-btn primary small" type="button">保存设置</button>
-          <button id="parentChangePinBtn" class="action-btn ghost small" type="button">修改家长 PIN</button>
-          <span id="parentSettingsMsg" class="profile-msg"></span>
-        </div>
-      </div>
-
-      <div class="parent-section">
-        <div class="profile-section-title">📊 本周学习周报海报</div>
-        <div class="parent-poster-wrap">
-          <canvas id="weeklyPosterCanvas" width="480" height="680" aria-label="本周学习周报海报"></canvas>
-          <div class="parent-poster-side">
-            <label for="parentReportNote" class="parent-poster-label">家长寄语（显示在海报上）</label>
-            <textarea id="parentReportNote" class="profile-input parent-note-input" rows="3" maxlength="60" placeholder="宝贝这周真棒，继续加油！"></textarea>
-            <button id="parentDownloadPosterBtn" class="action-btn primary small" type="button">⬇️ 保存周报海报</button>
-            <div id="parentPosterMsg" class="profile-msg"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Eye Rest Reminder Modal -->
-  <div id="eyeRestModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="eyeRestTitle">
-    <div class="modal-backdrop"></div>
-    <div class="modal-content eye-rest-card">
-      <div id="eyeRestEmoji" class="eye-rest-emoji">🌿</div>
-      <h3 id="eyeRestTitle">休息一下眼睛吧～</h3>
-      <p id="eyeRestDesc">看看远处的绿色，眨眨眼睛，休息一会儿～</p>
-      <div id="eyeRestCountdown" class="eye-rest-countdown">20</div>
-      <div class="eye-rest-actions">
-        <button id="eyeRestOkBtn" class="action-btn primary" type="button" disabled>我休息好啦 ✓</button>
-        <button id="eyeRestParentBtn" class="action-btn ghost small hidden" type="button">家长解锁 +10 分钟</button>
-      </div>
-      <div id="eyeRestPinWrap" class="eye-rest-pin hidden">
-        <input id="eyeRestPinInput" class="profile-input pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="输入家长 PIN" />
-        <button id="eyeRestPinConfirmBtn" class="action-btn secondary small" type="button">解锁</button>
-      </div>
-      <div id="eyeRestPinMsg" class="profile-msg"></div>
-    </div>
-  </div>
 
   <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
 

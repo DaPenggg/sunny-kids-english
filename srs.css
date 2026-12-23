@@ -1,6 +1,92 @@
 /* Sunny SRS · 间隔复习模块样式 (PHASE2-SRS)
-   复习卡片 / 弹窗 / 选项等基础视觉复用 styles.css 的 .review-* 类，
-   这里只补充本模块新增的元素。 */
+   弹窗 / 选项等基础视觉由本文件自带的 .review-* 规则提供（原先在 styles.css，
+   旧 Phase 2 实现移除后迁到这里，避免模块依赖已删除的样式）。 */
+
+/* ---- shared review modal base (migrated from legacy styles.css) ---- */
+.review-modal-card {
+  max-width: 560px;
+  width: min(94vw, 560px);
+  text-align: left;
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-right: 42px;
+}
+
+.review-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.review-body {
+  background: #fff;
+  border: 2px solid #e0f2fe;
+  border-radius: 22px;
+  padding: 18px;
+  text-align: center;
+}
+
+.review-prompt-emoji {
+  font-size: 3.6rem;
+  line-height: 1.1;
+}
+
+.review-prompt-zh {
+  margin-top: 6px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1f2d42;
+}
+
+.review-prompt-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.review-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.review-option {
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1f2d42;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #e2e8f0;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+  word-break: break-word;
+}
+
+.review-option:hover { transform: translateY(-2px); }
+.review-option.correct { border-color: #22c55e; background: #dcfce7; box-shadow: 0 4px 0 #86efac; }
+.review-option.wrong { border-color: #f87171; background: #fee2e2; box-shadow: 0 4px 0 #fca5a5; }
+.review-option:disabled { cursor: default; opacity: 0.85; }
+
+.review-done {
+  padding: 14px 4px;
+}
+
+.review-done-emoji { font-size: 3rem; }
+.review-done h4 { margin: 8px 0 4px; font-size: 1.15rem; }
+.review-done p { margin: 0 0 14px; color: #64748b; font-weight: 600; }
 
 .srs-review-pill {
   display: inline-flex;
@@ -116,6 +202,10 @@
 }
 
 @media (max-width: 640px) {
+  .review-options {
+    grid-template-columns: 1fr;
+  }
+
   .srs-review-pill {
     padding: 6px 10px;
     font-size: 0.82rem;
