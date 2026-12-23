@@ -25,13 +25,14 @@
     lifeScenes: 'sunny_life_scenes_v1',
     phonics: 'sunny_phonics_v1',
     storyUnits: 'sunny_story_units_v1',
+    dailyRitual: 'sunny_daily_ritual_v1',
     srs: 'sunny_srs_v1'
     /* B3-FAMILYSYNC END */
   };
 
   /* B3-FAMILYSYNC START */
   // 所有新增进度 key 都是 JSON 对象；缺失时统一按空对象处理。
-  const EXTRA_SNAPSHOT_FIELDS = ['listen2', 'seedPlan', 'lifeScenes', 'phonics', 'storyUnits', 'srs'];
+  const EXTRA_SNAPSHOT_FIELDS = ['listen2', 'seedPlan', 'lifeScenes', 'phonics', 'storyUnits', 'dailyRitual', 'srs'];
 
   function emptyExtraSnapshot() {
     const out = {};
@@ -62,6 +63,7 @@
       lifeScenes: safeParse(localStorage.getItem(STATE_KEYS.lifeScenes), {}),
       phonics: safeParse(localStorage.getItem(STATE_KEYS.phonics), {}),
       storyUnits: safeParse(localStorage.getItem(STATE_KEYS.storyUnits), {}),
+      dailyRitual: safeParse(localStorage.getItem(STATE_KEYS.dailyRitual), {}),
       srs: safeParse(localStorage.getItem(STATE_KEYS.srs), {}),
       /* B3-FAMILYSYNC END */
       updatedAt: Date.now()
