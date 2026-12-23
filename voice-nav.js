@@ -1,5 +1,5 @@
 // Sunny Kids 英语乐园 - 图标化语音导航（P0 UI 创新 B）
-// 独立模块：点按导航图标朗读中英文名称，长按 500ms 朗读完整说明。
+// 独立模块：点按导航图标用英语朗读名称，长按 500ms 朗读完整说明。
 // 开关保存在 sunny_voice_nav_v1（默认开），家长中心里可以关闭。
 // 对外接口：window.SunnyVoiceNav
 (function () {
@@ -9,15 +9,15 @@
   const LONG_PRESS_MS = 500;
 
   const TAB_INFO = {
-    plan: { zh: '今日计划', en: 'Today', desc: '今日计划：今天的小任务都在这里' },
-    alphabet: { zh: 'ABC 字母', en: 'ABC letters', desc: 'ABC 字母：点一点字母，听发音，练描红' },
-    words: { zh: '主题单词', en: 'Words', desc: '主题单词：选一个主题，点卡片跟读' },
-    book: { zh: '绘本跟读', en: 'Books', desc: '绘本跟读：看绘本，听它讲，大声跟读' },
-    shadow: { zh: '场景跟读', en: 'Speak', desc: '场景跟读：日常场景，开口说英语' },
-    quiz: { zh: '趣味闯关', en: 'Games', desc: '趣味闯关：玩游戏，越玩越聪明' },
-    spelling: { zh: '拼写工坊', en: 'Spelling', desc: '拼写工坊：看图听音，把字母拼成单词' },
-    sentence: { zh: '句型造句', en: 'Sentences', desc: '句型造句：排好单词，读出完整句子' },
-    stickers: { zh: '贴纸收集屋', en: 'Stickers', desc: '贴纸收集屋：用星星换可爱贴纸' }
+    plan: { zh: '今日计划', en: 'Today', desc: 'Today. All your little tasks are here.' },
+    alphabet: { zh: 'ABC 字母', en: 'ABC letters', desc: 'ABC letters. Tap a letter, hear it, and trace it.' },
+    words: { zh: '主题单词', en: 'Words', desc: 'Words. Pick a theme and tap the cards.' },
+    book: { zh: '绘本跟读', en: 'Books', desc: 'Books. Look, listen, and read along.' },
+    shadow: { zh: '场景跟读', en: 'Speak', desc: 'Speak. Everyday scenes to say out loud.' },
+    quiz: { zh: '趣味闯关', en: 'Games', desc: 'Games. Play and get smarter.' },
+    spelling: { zh: '拼写工坊', en: 'Spelling', desc: 'Spelling. Listen and build the word.' },
+    sentence: { zh: '句型造句', en: 'Sentences', desc: 'Sentences. Put the words in order and read.' },
+    stickers: { zh: '贴纸收集屋', en: 'Stickers', desc: 'Stickers. Trade your stars for cute stickers.' }
   };
 
   let initialized = false;
@@ -123,11 +123,11 @@
     const key = btn && btn.dataset ? btn.dataset.tab : '';
     if (key && TAB_INFO[key]) return TAB_INFO[key];
     const text = btn ? String(btn.textContent || '').replace(/\s+/g, ' ').trim() : '';
-    return { zh: text, en: '', desc: text };
+    return { zh: '', en: text, desc: text };
   }
 
   function labelFor(info) {
-    return info.en ? `${info.zh}, ${info.en}` : info.zh;
+    return info.en || info.zh;
   }
 
   function say(text, options) {
@@ -263,7 +263,7 @@
     row.innerHTML =
       '<span class="sp-switch-text">' +
       '<strong>导航语音朗读</strong>' +
-      '<small>点按导航图标会读出中英文名称，长按可听完整说明</small>' +
+      '<small>点按导航图标会用英语读出名称，长按可听完整说明</small>' +
       '</span>' +
       `<input type="checkbox" id="sunnyVoiceNavToggle"${enabled ? ' checked' : ''} />` +
       '<span class="sp-switch" aria-hidden="true"></span>';
@@ -274,7 +274,7 @@
     const input = event.target;
     if (!input || input.id !== 'sunnyVoiceNavToggle') return;
     writeEnabled(!!input.checked);
-    if (input.checked) say('导航语音已打开！点图标就会读名字啦！', { full: true });
+    if (input.checked) say('Voice nav is on. Tap an icon to hear its name.', { full: true });
   }
 
   function watchParentCenter() {
