@@ -2156,6 +2156,9 @@ function init() {
   initTracingCanvas();
   initProfilesAndSync();
   initPhase2();
+  /* PHASE2-SRS START */
+  if (window.SunnySRS) window.SunnySRS.init();
+  /* PHASE2-SRS END */
   initPwa();
 }
 
@@ -2278,6 +2281,9 @@ function renderWords() {
       speak(item.word);
       recordDailyWord(cat.id, item.word);
       registerPracticeWord(item, true);
+      /* PHASE2-SRS START */
+      if (window.SunnySRS) window.SunnySRS.record({ id: `word:${item.word}` });
+      /* PHASE2-SRS END */
     });
     grid.appendChild(btn);
   });
@@ -2323,6 +2329,10 @@ function openLetterModal(idx) {
   document.getElementById('modalPhonics').textContent = `发音提示 ${item.phonics}`;
   document.getElementById('modalZh').textContent = item.zh;
   document.getElementById('letterModal').classList.remove('hidden');
+
+  /* PHASE2-SRS START */
+  if (window.SunnySRS) window.SunnySRS.record({ id: `letter:${item.letter}` });
+  /* PHASE2-SRS END */
 
   drawTraceGuide(item.letter, item.lower);
   speak(`${item.letter}. ${item.word}`);
@@ -2749,6 +2759,9 @@ function handleAnswer(btn, isRight, praiseWord) {
   const feedback = document.getElementById('quizFeedback');
   if (state.quizAnswer && state.quizAnswer.word) {
     registerPracticeWord(state.quizAnswer, isRight);
+    /* PHASE2-SRS START */
+    if (window.SunnySRS) window.SunnySRS.record({ id: `word:${state.quizAnswer.word}`, correct: isRight });
+    /* PHASE2-SRS END */
   }
   trackAnswer('quiz', isRight);
 
@@ -3092,6 +3105,9 @@ function checkSpellingCompletion() {
     state.spellLocked = true;
     state.spellDone += 1;
     registerPracticeWord(state.spellCurrent, true);
+    /* PHASE2-SRS START */
+    if (window.SunnySRS) window.SunnySRS.record({ id: `word:${state.spellCurrent.word}`, correct: true });
+    /* PHASE2-SRS END */
     trackAnswer('spelling', true);
     document.getElementById('spellStreak').textContent = `完成: ${state.spellDone}`;
     sfxCorrect();
@@ -3104,6 +3120,9 @@ function checkSpellingCompletion() {
     speak(`${praise} ${target}`);
   } else {
     registerPracticeWord(state.spellCurrent, false);
+    /* PHASE2-SRS START */
+    if (window.SunnySRS) window.SunnySRS.record({ id: `word:${state.spellCurrent.word}`, correct: false });
+    /* PHASE2-SRS END */
     trackAnswer('spelling', false);
     sfxWrong();
     fb.textContent = '还差一点点，点字母可以重新调整哦！';
@@ -3124,6 +3143,9 @@ function initSentence() {
       buttonEl: e.currentTarget,
       feedbackEl: document.getElementById('sentFeedback')
     });
+    /* PHASE2-SRS START */
+    if (window.SunnySRS) window.SunnySRS.record({ id: `sentence:${state.sentCurrent.text}` });
+    /* PHASE2-SRS END */
   });
 
   document.getElementById('sentCheckBtn').addEventListener('click', () => {
@@ -3134,6 +3156,9 @@ function initSentence() {
       state.sentLocked = true;
       state.sentDone += 1;
       registerPracticeSentence(state.sentCurrent, true);
+      /* PHASE2-SRS START */
+      if (window.SunnySRS) window.SunnySRS.record({ id: `sentence:${state.sentCurrent.text}`, correct: true });
+      /* PHASE2-SRS END */
       trackAnswer('sentence', true);
       document.getElementById('sentCountBadge').textContent = `已完成: ${state.sentDone}`;
       document.getElementById('sentAnswerArea').classList.add('correct');
@@ -3150,6 +3175,9 @@ function initSentence() {
       fb.className = 'quiz-feedback try';
     } else {
       registerPracticeSentence(state.sentCurrent, false);
+      /* PHASE2-SRS START */
+      if (window.SunnySRS) window.SunnySRS.record({ id: `sentence:${state.sentCurrent.text}`, correct: false });
+      /* PHASE2-SRS END */
       trackAnswer('sentence', false);
       sfxWrong();
       fb.textContent = '顺序不太对，再听一遍试试！';
@@ -3706,6 +3734,9 @@ function markBookPagePassed(source) {
   const key = getBookKey(set.id, state.bookPageIdx);
   const firstTime = !state.bookPassed[key];
   state.bookPassed[key] = true;
+  /* PHASE2-SRS START */
+  if (window.SunnySRS) window.SunnySRS.record({ id: `book:${set.id}:${state.bookPageIdx}`, correct: true });
+  /* PHASE2-SRS END */
   saveBookProgress();
   recordDailyBook(set.id, state.bookPageIdx);
 

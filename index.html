@@ -14,6 +14,9 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Sunny Kids 英语乐园 (4-6岁)</title>
   <link rel="stylesheet" href="styles.css?v=13" />
+  <!-- PHASE2-SRS START -->
+  <link rel="stylesheet" href="srs.css?v=1" />
+  <!-- PHASE2-SRS END -->
 </head>
 <body>
   <div class="bg-clouds" aria-hidden="true">
@@ -45,6 +48,11 @@
       <button id="toggleSpeedBtn" class="pill-btn" type="button" title="切换语速">
         语速: <span id="speedState">慢速</span>
       </button>
+      <!-- PHASE2-SRS START -->
+      <button id="srsReviewBtn" class="pill-btn srs-review-pill" type="button" title="艾宾浩斯间隔复习 / Spaced review">
+        🧠 复习 <span id="srsDueBadge" class="srs-due-badge is-zero">0</span> · Review
+      </button>
+      <!-- PHASE2-SRS END -->
       <div class="star-badge" aria-live="polite">
         <span class="star-icon">⭐</span>
         <span id="starCount">0</span>
@@ -534,6 +542,22 @@
     </div>
   </div>
 
+  <!-- PHASE2-SRS START -->
+  <!-- Sunny SRS · 艾宾浩斯间隔复习弹窗（srs.js 驱动，独立于上面的旧复习弹窗） -->
+  <div id="srsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="srsModalTitle">
+    <div id="srsBackdrop" class="modal-backdrop"></div>
+    <div class="modal-content review-modal-card">
+      <button id="srsCloseBtn" class="close-btn" type="button" aria-label="关闭">✕</button>
+      <div class="review-head">
+        <h3 id="srsModalTitle">🧠 复习时间 · Review</h3>
+        <span id="srsProgressPill" class="progress-pill">0 / 0</span>
+      </div>
+      <div id="srsBody" class="review-body"></div>
+      <div id="srsFeedback" class="quiz-feedback" aria-live="polite"></div>
+    </div>
+  </div>
+  <!-- PHASE2-SRS END -->
+
   <!-- Parent PIN Modal -->
   <div id="parentPinModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="parentPinTitle">
     <div id="parentPinBackdrop" class="modal-backdrop"></div>
@@ -636,6 +660,9 @@
   <script src="audio-map.js?v=13"></script>
   <script src="analytics.js?v=13"></script>
   <script src="family-sync.js?v=13"></script>
+  <!-- PHASE2-SRS START -->
+  <script src="srs.js?v=1"></script>
+  <!-- PHASE2-SRS END -->
   <script src="app.js?v=13"></script>
 </body>
 </html>

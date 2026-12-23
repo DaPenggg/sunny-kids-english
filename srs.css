@@ -1,0 +1,132 @@
+/* Sunny SRS · 间隔复习模块样式 (PHASE2-SRS)
+   复习卡片 / 弹窗 / 选项等基础视觉复用 styles.css 的 .review-* 类，
+   这里只补充本模块新增的元素。 */
+
+.srs-review-pill {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+  border-color: #bae6fd;
+  color: #0c4a6e;
+  font-weight: 800;
+  gap: 6px;
+}
+
+.srs-review-pill.has-due {
+  animation: srs-pill-pulse 1.6s ease-in-out infinite;
+}
+
+.srs-due-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ff7a59;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 2px 0 rgba(180, 60, 30, 0.25);
+}
+
+.srs-due-badge.is-zero {
+  background: #cbd5e1;
+  color: #334155;
+  box-shadow: none;
+}
+
+@keyframes srs-pill-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Review question */
+.srs-question {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.srs-question .review-options {
+  width: 100%;
+}
+
+.srs-question .review-option {
+  line-height: 1.35;
+}
+
+.srs-prompt-letter {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  color: #7c3aed;
+}
+
+.srs-question-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* Stage (memory level) dots */
+.srs-stage-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.srs-stage-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e2e8f0;
+}
+
+.srs-stage-dot.on {
+  background: #fbbf24;
+  box-shadow: 0 0 0 2px #fef3c7;
+}
+
+/* Feedback + summary */
+.srs-next-hint {
+  display: inline-block;
+  margin-left: 6px;
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+#srsFeedback .action-btn {
+  margin-left: 8px;
+}
+
+.srs-summary-stars {
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  margin: 4px 0 14px;
+}
+
+@media (max-width: 640px) {
+  .srs-review-pill {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+
+  .srs-prompt-letter {
+    font-size: 2.4rem;
+  }
+
+  #srsFeedback .action-btn {
+    display: block;
+    margin: 10px auto 0;
+  }
+}
