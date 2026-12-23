@@ -74,7 +74,8 @@
 │   ├── lib/app-data.mjs       # Node 侧加载纯数据（主题词/绘本/跟读…），供脚本共用
 │   ├── check-syntax.mjs       # 全量 JS 语法检查（node --check）
 │   ├── content-check.mjs      # 主题 × 三档矩阵 + 音频映射覆盖校验
-│   └── smoke.mjs              # 三档浏览器 smoke（Playwright）
+│   ├── html-check.mjs         # HTML 标签闭合 / 结构校验（parse5）
+│   └── smoke.mjs              # 三档浏览器 smoke + 三视口可见性探针（Playwright）
 ├── android/                   # Capacitor Android 工程
 └── .github/workflows/         # CI 回归、GitHub Pages 与 Android APK 自动构建部署
 ```
@@ -118,11 +119,12 @@ npm run check:syntax   # 对仓库内全部 .js/.mjs 执行 node --check
 ```bash
 npm run check:syntax    # 语法
 npm run check:content   # 主题 × 三档无空档 + audio-map 100% 覆盖
+npm run check:html      # HTML 标签闭合 / 结构
 npx playwright install chromium   # 首次跑 smoke 前安装浏览器
 npm run test:smoke      # seed / starter / explorer：打开、切 tab、完成 1 个任务、家长中心、周报
 ```
 
-`test:smoke` 只依赖开发依赖 `playwright`，用本地静态服务器加载真实页面，不进入应用运行依赖。
+`test:smoke` 只依赖开发依赖 `playwright`，用本地静态服务器加载真实页面，不进入应用运行依赖；除完整流程外，还会在 **390×844 / 768×1024 / 1024×768** 三种视口下逐个点击可见 tab，断言内容区真实可见（高度 > 50）且 0 JS 错误。`check:html` 用 parse5 校验容器标签闭合，防止 tab 面板被嵌进隐藏容器的事故再次发生。
 
 ### 补齐新增词句的离线音频
 
