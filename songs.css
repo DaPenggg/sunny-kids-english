@@ -1,0 +1,446 @@
+/* Sunny Songs · 儿歌磨耳朵模块样式 (B1-SONGS)
+ * 所有类名以 .songs- / .song- 开头，避免影响现有页面。 */
+
+body.songs-open {
+  overflow: hidden;
+}
+
+/* ---- 今日计划里的入口卡片 ---- */
+.songs-entry-card {
+  margin: 16px 0 4px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #fff1f5 0%, #eef7ff 60%, #fff8e6 100%);
+  border: 2px dashed #ffb3c7;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.songs-entry-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.songs-entry-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+  animation: songsBounce 2.4s ease-in-out infinite;
+}
+
+.songs-entry-info strong {
+  display: block;
+  font-size: 1.08rem;
+  color: #203047;
+}
+
+.songs-entry-info p {
+  margin: 3px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---- 全屏面板 ---- */
+.songs-view {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(23, 32, 48, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.songs-sheet {
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: linear-gradient(180deg, #fffdf7 0%, #fff6e9 100%);
+  border: 3px solid #ffe0c2;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(23, 32, 48, 0.28);
+  padding: 18px;
+}
+
+.songs-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.songs-head-title {
+  flex: 1;
+  min-width: 180px;
+}
+
+.songs-head-title h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  color: #203047;
+}
+
+.songs-tier-tip {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.songs-back-btn,
+.songs-mini-btn {
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 9px 14px;
+  min-height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #e2e8f0;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.songs-back-btn:active,
+.songs-mini-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #e2e8f0;
+}
+
+.songs-mini-btn.active {
+  background: #fff4d6;
+  border-color: #ffd166;
+  box-shadow: 0 3px 0 #ffd166;
+}
+
+.songs-sticker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe9f2, #fff4d6);
+  border: 2px solid #ffd1e2;
+  color: #9d3c62;
+  font-weight: 800;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* ---- 儿歌列表 ---- */
+.songs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.songs-empty {
+  margin: 20px 4px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.song-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 14px;
+  border: 2px solid #ffe3ef;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #ffe3ef;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.song-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #ffd1e2;
+}
+
+.song-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #ffd1e2;
+}
+
+.song-card-cover {
+  font-size: 2.1rem;
+  line-height: 1.1;
+}
+
+.song-card-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.song-card-title-zh {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.song-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.song-card-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #7b8794;
+}
+
+.songs-level-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  background: #e0f2fe;
+  color: #0c4a6e;
+}
+
+.songs-level-pill.level-1 { background: #dcfce7; color: #166534; }
+.songs-level-pill.level-2 { background: #e0f2fe; color: #0c4a6e; }
+.songs-level-pill.level-3 { background: #f3e8ff; color: #6b21a8; }
+
+/* ---- 播放页 ---- */
+.songs-player-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff1f5, #eef7ff);
+  border: 2px solid #ffe3ef;
+  margin-bottom: 12px;
+}
+
+.songs-player-cover {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.songs-player-head h4 {
+  margin: 0;
+  font-size: 1.06rem;
+  color: #203047;
+  line-height: 1.25;
+}
+
+.songs-player-title-zh {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.songs-player-head .songs-level-pill {
+  margin-left: auto;
+}
+
+.songs-player-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.songs-player-toolbar .action-btn.playing {
+  background: #ffe3ef;
+  color: #9d3c62;
+}
+
+/* ---- 卡拉 OK 歌词 ---- */
+.songs-lyrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.song-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 2px solid #ffe3ef;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.song-line:active {
+  transform: scale(0.99);
+}
+
+.song-line.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #fff4e5, #ffe9f2);
+  box-shadow: 0 6px 18px rgba(255, 122, 89, 0.22);
+  animation: songsLinePulse 1.4s ease-in-out infinite;
+}
+
+.song-line-num {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff4d6;
+  color: #9a6b00;
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+
+.song-line.active .song-line-num {
+  background: var(--primary);
+  color: #fff;
+}
+
+.song-line-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-line-en {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #203047;
+}
+
+.song-line.active .song-line-en {
+  color: var(--primary-dark);
+}
+
+.song-line-zh {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.song-line-action {
+  margin: 6px 0 0;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1f8e9;
+  color: #3f6212;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.song-line-play {
+  flex: none;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+.song-line.active .song-line-play {
+  opacity: 1;
+  animation: songsBounce 1s ease-in-out infinite;
+}
+
+/* ---- 反馈与底部按钮 ---- */
+.songs-feedback {
+  min-height: 24px;
+  margin: 12px 2px 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #166534;
+}
+
+.songs-feedback.pop {
+  animation: songsPopIn 0.35s ease;
+}
+
+.songs-player-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.songs-player-actions .action-btn {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* ---- 动画 ---- */
+@keyframes songsBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes songsLinePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+
+@keyframes songsPopIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 520px) {
+  .songs-view {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .songs-sheet {
+    max-height: none;
+    height: 100%;
+    border-radius: 0;
+    border-width: 0;
+    padding: 14px;
+  }
+
+  .songs-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .song-line-en {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .songs-entry-emoji,
+  .song-line.active,
+  .song-line.active .song-line-play,
+  .songs-feedback.pop {
+    animation: none;
+  }
+}
