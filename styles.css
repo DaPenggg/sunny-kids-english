@@ -1391,6 +1391,56 @@ body.hide-zh .zh-hint {
   box-shadow: 0 2px 8px rgba(43, 52, 69, 0.12);
 }
 
+/* AGE-TIER-B0 START */
+/* 3–4 岁亲子档：家长陪同提示条 */
+.seed-parent-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border: 2px dashed #f4b183;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff4d6, #ffe3ec);
+  color: #8a4b1f;
+  font-weight: 800;
+}
+
+.seed-parent-tip-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.seed-parent-tip-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.seed-parent-tip-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  color: #8a4b1f;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .age-toggle {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .age-btn {
+    font-size: 0.82rem;
+    padding: 7px 10px;
+  }
+}
+/* AGE-TIER-B0 END */
+
 /* Plan Hero */
 .plan-hero {
   background: linear-gradient(135deg, #fff4d6 0%, #ffe3ec 55%, #dff5ff 100%);

@@ -1,4 +1,4 @@
-// Sunny Kids 英语乐园 (4-6岁)
+// Sunny Kids 英语乐园 (3-6岁)
 
 const ALPHABET = [
   { letter: 'A', lower: 'a', word: 'Apple', zh: '苹果', emoji: '🍎', phonics: '/æ/', color: '#ef5350' },
@@ -35,14 +35,14 @@ const CATEGORIES = [
     name: '动物',
     icon: '🐾',
     items: [
-      { word: 'Cat', zh: '小猫', emoji: '🐱' },
-      { word: 'Dog', zh: '小狗', emoji: '🐶' },
-      { word: 'Rabbit', zh: '兔子', emoji: '🐰' },
-      { word: 'Panda', zh: '熊猫', emoji: '🐼' },
-      { word: 'Lion', zh: '狮子', emoji: '🦁' },
-      { word: 'Duck', zh: '鸭子', emoji: '🦆' },
-      { word: 'Frog', zh: '青蛙', emoji: '🐸' },
-      { word: 'Bird', zh: '小鸟', emoji: '🐦' }
+      { word: 'Cat', zh: '小猫', emoji: '🐱', level: 1 },
+      { word: 'Dog', zh: '小狗', emoji: '🐶', level: 1 },
+      { word: 'Rabbit', zh: '兔子', emoji: '🐰', level: 1 },
+      { word: 'Panda', zh: '熊猫', emoji: '🐼', level: 2 },
+      { word: 'Lion', zh: '狮子', emoji: '🦁', level: 2 },
+      { word: 'Duck', zh: '鸭子', emoji: '🦆', level: 1 },
+      { word: 'Frog', zh: '青蛙', emoji: '🐸', level: 2 },
+      { word: 'Bird', zh: '小鸟', emoji: '🐦', level: 1 }
     ]
   },
   {
@@ -50,14 +50,14 @@ const CATEGORIES = [
     name: '水果',
     icon: '🍓',
     items: [
-      { word: 'Apple', zh: '苹果', emoji: '🍎' },
-      { word: 'Banana', zh: '香蕉', emoji: '🍌' },
-      { word: 'Orange', zh: '橙子', emoji: '🍊' },
-      { word: 'Strawberry', zh: '草莓', emoji: '🍓' },
-      { word: 'Grape', zh: '葡萄', emoji: '🍇' },
-      { word: 'Watermelon', zh: '西瓜', emoji: '🍉' },
-      { word: 'Peach', zh: '桃子', emoji: '🍑' },
-      { word: 'Cherry', zh: '樱桃', emoji: '🍒' }
+      { word: 'Apple', zh: '苹果', emoji: '🍎', level: 1 },
+      { word: 'Banana', zh: '香蕉', emoji: '🍌', level: 1 },
+      { word: 'Orange', zh: '橙子', emoji: '🍊', level: 2 },
+      { word: 'Strawberry', zh: '草莓', emoji: '🍓', level: 3 },
+      { word: 'Grape', zh: '葡萄', emoji: '🍇', level: 2 },
+      { word: 'Watermelon', zh: '西瓜', emoji: '🍉', level: 2 },
+      { word: 'Peach', zh: '桃子', emoji: '🍑', level: 3 },
+      { word: 'Cherry', zh: '樱桃', emoji: '🍒', level: 3 }
     ]
   },
   {
@@ -65,14 +65,14 @@ const CATEGORIES = [
     name: '颜色',
     icon: '🎨',
     items: [
-      { word: 'Red', zh: '红色', colorHex: '#ef4444', emoji: '❤️' },
-      { word: 'Blue', zh: '蓝色', colorHex: '#3b82f6', emoji: '💙' },
-      { word: 'Yellow', zh: '黄色', colorHex: '#facc15', emoji: '💛' },
-      { word: 'Green', zh: '绿色', colorHex: '#22c55e', emoji: '💚' },
-      { word: 'Orange', zh: '橙色', colorHex: '#f97316', emoji: '🧡' },
-      { word: 'Purple', zh: '紫色', colorHex: '#a855f7', emoji: '💜' },
-      { word: 'Pink', zh: '粉色', colorHex: '#ec4899', emoji: '💗' },
-      { word: 'Black', zh: '黑色', colorHex: '#1f2937', emoji: '🖤' }
+      { word: 'Red', zh: '红色', colorHex: '#ef4444', emoji: '❤️', level: 1 },
+      { word: 'Blue', zh: '蓝色', colorHex: '#3b82f6', emoji: '💙', level: 1 },
+      { word: 'Yellow', zh: '黄色', colorHex: '#facc15', emoji: '💛', level: 1 },
+      { word: 'Green', zh: '绿色', colorHex: '#22c55e', emoji: '💚', level: 1 },
+      { word: 'Orange', zh: '橙色', colorHex: '#f97316', emoji: '🧡', level: 2 },
+      { word: 'Purple', zh: '紫色', colorHex: '#a855f7', emoji: '💜', level: 2 },
+      { word: 'Pink', zh: '粉色', colorHex: '#ec4899', emoji: '💗', level: 2 },
+      { word: 'Black', zh: '黑色', colorHex: '#1f2937', emoji: '🖤', level: 2 }
     ]
   },
   {
@@ -80,16 +80,16 @@ const CATEGORIES = [
     name: '数字',
     icon: '🔢',
     items: [
-      { word: 'One', zh: '一', emoji: '1️⃣' },
-      { word: 'Two', zh: '二', emoji: '2️⃣' },
-      { word: 'Three', zh: '三', emoji: '3️⃣' },
-      { word: 'Four', zh: '四', emoji: '4️⃣' },
-      { word: 'Five', zh: '五', emoji: '5️⃣' },
-      { word: 'Six', zh: '六', emoji: '6️⃣' },
-      { word: 'Seven', zh: '七', emoji: '7️⃣' },
-      { word: 'Eight', zh: '八', emoji: '8️⃣' },
-      { word: 'Nine', zh: '九', emoji: '9️⃣' },
-      { word: 'Ten', zh: '十', emoji: '🔟' }
+      { word: 'One', zh: '一', emoji: '1️⃣', level: 1 },
+      { word: 'Two', zh: '二', emoji: '2️⃣', level: 1 },
+      { word: 'Three', zh: '三', emoji: '3️⃣', level: 1 },
+      { word: 'Four', zh: '四', emoji: '4️⃣', level: 1 },
+      { word: 'Five', zh: '五', emoji: '5️⃣', level: 1 },
+      { word: 'Six', zh: '六', emoji: '6️⃣', level: 2 },
+      { word: 'Seven', zh: '七', emoji: '7️⃣', level: 2 },
+      { word: 'Eight', zh: '八', emoji: '8️⃣', level: 2 },
+      { word: 'Nine', zh: '九', emoji: '9️⃣', level: 2 },
+      { word: 'Ten', zh: '十', emoji: '🔟', level: 2 }
     ]
   },
   {
@@ -97,14 +97,14 @@ const CATEGORIES = [
     name: '文具校园',
     icon: '🎒',
     items: [
-      { word: 'Book', zh: '书本', emoji: '📘' },
-      { word: 'Pencil', zh: '铅笔', emoji: '✏️' },
-      { word: 'Ruler', zh: '尺子', emoji: '📏' },
-      { word: 'Bag', zh: '书包', emoji: '🎒' },
-      { word: 'Desk', zh: '书桌', emoji: '🪑' },
-      { word: 'Clock', zh: '时钟', emoji: '⏰' },
-      { word: 'School', zh: '学校', emoji: '🏫' },
-      { word: 'Teacher', zh: '老师', emoji: '🧑‍🏫' }
+      { word: 'Book', zh: '书本', emoji: '📘', level: 1 },
+      { word: 'Pencil', zh: '铅笔', emoji: '✏️', level: 2 },
+      { word: 'Ruler', zh: '尺子', emoji: '📏', level: 3 },
+      { word: 'Bag', zh: '书包', emoji: '🎒', level: 1 },
+      { word: 'Desk', zh: '书桌', emoji: '🪑', level: 2 },
+      { word: 'Clock', zh: '时钟', emoji: '⏰', level: 2 },
+      { word: 'School', zh: '学校', emoji: '🏫', level: 2 },
+      { word: 'Teacher', zh: '老师', emoji: '🧑‍🏫', level: 3 }
     ]
   },
   {
@@ -112,14 +112,14 @@ const CATEGORIES = [
     name: '日常动作',
     icon: '🏃',
     items: [
-      { word: 'Run', zh: '跑步', emoji: '🏃' },
-      { word: 'Jump', zh: '跳高', emoji: '🦘' },
-      { word: 'Read', zh: '阅读', emoji: '📖' },
-      { word: 'Write', zh: '写字', emoji: '✍️' },
-      { word: 'Sing', zh: '唱歌', emoji: '🎤' },
-      { word: 'Dance', zh: '跳舞', emoji: '💃' },
-      { word: 'Swim', zh: '游泳', emoji: '🏊' },
-      { word: 'Sleep', zh: '睡觉', emoji: '😴' }
+      { word: 'Run', zh: '跑步', emoji: '🏃', level: 1 },
+      { word: 'Jump', zh: '跳高', emoji: '🦘', level: 1 },
+      { word: 'Read', zh: '阅读', emoji: '📖', level: 2 },
+      { word: 'Write', zh: '写字', emoji: '✍️', level: 3 },
+      { word: 'Sing', zh: '唱歌', emoji: '🎤', level: 2 },
+      { word: 'Dance', zh: '跳舞', emoji: '💃', level: 1 },
+      { word: 'Swim', zh: '游泳', emoji: '🏊', level: 1 },
+      { word: 'Sleep', zh: '睡觉', emoji: '😴', level: 1 }
     ]
   },
   {
@@ -127,14 +127,14 @@ const CATEGORIES = [
     name: '美味食物',
     icon: '🍰',
     items: [
-      { word: 'Milk', zh: '牛奶', emoji: '🥛' },
-      { word: 'Bread', zh: '面包', emoji: '🍞' },
-      { word: 'Egg', zh: '鸡蛋', emoji: '🥚' },
-      { word: 'Cake', zh: '蛋糕', emoji: '🎂' },
-      { word: 'Rice', zh: '米饭', emoji: '🍚' },
-      { word: 'Soup', zh: '汤', emoji: '🥣' },
-      { word: 'Cookie', zh: '饼干', emoji: '🍪' },
-      { word: 'Juice', zh: '果汁', emoji: '🧃' }
+      { word: 'Milk', zh: '牛奶', emoji: '🥛', level: 1 },
+      { word: 'Bread', zh: '面包', emoji: '🍞', level: 2 },
+      { word: 'Egg', zh: '鸡蛋', emoji: '🥚', level: 1 },
+      { word: 'Cake', zh: '蛋糕', emoji: '🎂', level: 1 },
+      { word: 'Rice', zh: '米饭', emoji: '🍚', level: 2 },
+      { word: 'Soup', zh: '汤', emoji: '🥣', level: 2 },
+      { word: 'Cookie', zh: '饼干', emoji: '🍪', level: 1 },
+      { word: 'Juice', zh: '果汁', emoji: '🧃', level: 2 }
     ]
   },
   {
@@ -142,14 +142,14 @@ const CATEGORIES = [
     name: '交通工具',
     icon: '🚗',
     items: [
-      { word: 'Car', zh: '小汽车', emoji: '🚗' },
-      { word: 'Bus', zh: '公交车', emoji: '🚌' },
-      { word: 'Bike', zh: '自行车', emoji: '🚲' },
-      { word: 'Train', zh: '火车', emoji: '🚂' },
-      { word: 'Plane', zh: '飞机', emoji: '✈️' },
-      { word: 'Boat', zh: '小船', emoji: '⛵' },
-      { word: 'Truck', zh: '卡车', emoji: '🚚' },
-      { word: 'Taxi', zh: '出租车', emoji: '🚕' }
+      { word: 'Car', zh: '小汽车', emoji: '🚗', level: 1 },
+      { word: 'Bus', zh: '公交车', emoji: '🚌', level: 1 },
+      { word: 'Bike', zh: '自行车', emoji: '🚲', level: 1 },
+      { word: 'Train', zh: '火车', emoji: '🚂', level: 2 },
+      { word: 'Plane', zh: '飞机', emoji: '✈️', level: 2 },
+      { word: 'Boat', zh: '小船', emoji: '⛵', level: 1 },
+      { word: 'Truck', zh: '卡车', emoji: '🚚', level: 2 },
+      { word: 'Taxi', zh: '出租车', emoji: '🚕', level: 2 }
     ]
   },
   {
@@ -157,14 +157,14 @@ const CATEGORIES = [
     name: '身体部位',
     icon: '😊',
     items: [
-      { word: 'Eye', zh: '眼睛', emoji: '👀' },
-      { word: 'Ear', zh: '耳朵', emoji: '👂' },
-      { word: 'Nose', zh: '鼻子', emoji: '👃' },
-      { word: 'Mouth', zh: '嘴巴', emoji: '👄' },
-      { word: 'Hand', zh: '小手', emoji: '✋' },
-      { word: 'Foot', zh: '小脚', emoji: '🦶' },
-      { word: 'Arm', zh: '手臂', emoji: '💪' },
-      { word: 'Head', zh: '头', emoji: '🙆' }
+      { word: 'Eye', zh: '眼睛', emoji: '👀', level: 1 },
+      { word: 'Ear', zh: '耳朵', emoji: '👂', level: 1 },
+      { word: 'Nose', zh: '鼻子', emoji: '👃', level: 1 },
+      { word: 'Mouth', zh: '嘴巴', emoji: '👄', level: 1 },
+      { word: 'Hand', zh: '小手', emoji: '✋', level: 1 },
+      { word: 'Foot', zh: '小脚', emoji: '🦶', level: 1 },
+      { word: 'Arm', zh: '手臂', emoji: '💪', level: 2 },
+      { word: 'Head', zh: '头', emoji: '🙆', level: 2 }
     ]
   },
   {
@@ -172,14 +172,14 @@ const CATEGORIES = [
     name: '幸福家庭',
     icon: '👨‍👩‍👧',
     items: [
-      { word: 'Mom', zh: '妈妈', emoji: '👩' },
-      { word: 'Dad', zh: '爸爸', emoji: '👨' },
-      { word: 'Baby', zh: '宝宝', emoji: '👶' },
-      { word: 'Sister', zh: '姐妹', emoji: '👧' },
-      { word: 'Brother', zh: '兄弟', emoji: '👦' },
-      { word: 'Grandma', zh: '奶奶/外婆', emoji: '👵' },
-      { word: 'Grandpa', zh: '爷爷/外公', emoji: '👴' },
-      { word: 'Friend', zh: '朋友', emoji: '🤝' }
+      { word: 'Mom', zh: '妈妈', emoji: '👩', level: 1 },
+      { word: 'Dad', zh: '爸爸', emoji: '👨', level: 1 },
+      { word: 'Baby', zh: '宝宝', emoji: '👶', level: 1 },
+      { word: 'Sister', zh: '姐妹', emoji: '👧', level: 2 },
+      { word: 'Brother', zh: '兄弟', emoji: '👦', level: 2 },
+      { word: 'Grandma', zh: '奶奶/外婆', emoji: '👵', level: 2 },
+      { word: 'Grandpa', zh: '爷爷/外公', emoji: '👴', level: 2 },
+      { word: 'Friend', zh: '朋友', emoji: '🤝', level: 2 }
     ]
   },
   {
@@ -187,14 +187,14 @@ const CATEGORIES = [
     name: '天气自然',
     icon: '☀️',
     items: [
-      { word: 'Sun', zh: '太阳', emoji: '☀️' },
-      { word: 'Rain', zh: '下雨', emoji: '🌧️' },
-      { word: 'Snow', zh: '下雪', emoji: '❄️' },
-      { word: 'Wind', zh: '刮风', emoji: '💨' },
-      { word: 'Cloud', zh: '云朵', emoji: '☁️' },
-      { word: 'Rainbow', zh: '彩虹', emoji: '🌈' },
-      { word: 'Moon', zh: '月亮', emoji: '🌙' },
-      { word: 'Star', zh: '星星', emoji: '⭐' }
+      { word: 'Sun', zh: '太阳', emoji: '☀️', level: 1 },
+      { word: 'Rain', zh: '下雨', emoji: '🌧️', level: 1 },
+      { word: 'Snow', zh: '下雪', emoji: '❄️', level: 2 },
+      { word: 'Wind', zh: '刮风', emoji: '💨', level: 1 },
+      { word: 'Cloud', zh: '云朵', emoji: '☁️', level: 1 },
+      { word: 'Rainbow', zh: '彩虹', emoji: '🌈', level: 2 },
+      { word: 'Moon', zh: '月亮', emoji: '🌙', level: 2 },
+      { word: 'Star', zh: '星星', emoji: '⭐', level: 2 }
     ]
   },
   {
@@ -202,14 +202,14 @@ const CATEGORIES = [
     name: '衣服穿搭',
     icon: '👕',
     items: [
-      { word: 'Shirt', zh: '衬衫/T恤', emoji: '👕' },
-      { word: 'Dress', zh: '连衣裙', emoji: '👗' },
-      { word: 'Pants', zh: '裤子', emoji: '👖' },
-      { word: 'Coat', zh: '外套', emoji: '🧥' },
-      { word: 'Hat', zh: '帽子', emoji: '🧢' },
-      { word: 'Shoe', zh: '鞋子', emoji: '👟' },
-      { word: 'Sock', zh: '袜子', emoji: '🧦' },
-      { word: 'Scarf', zh: '围巾', emoji: '🧣' }
+      { word: 'Shirt', zh: '衬衫/T恤', emoji: '👕', level: 2 },
+      { word: 'Dress', zh: '连衣裙', emoji: '👗', level: 2 },
+      { word: 'Pants', zh: '裤子', emoji: '👖', level: 2 },
+      { word: 'Coat', zh: '外套', emoji: '🧥', level: 2 },
+      { word: 'Hat', zh: '帽子', emoji: '🧢', level: 1 },
+      { word: 'Shoe', zh: '鞋子', emoji: '👟', level: 1 },
+      { word: 'Sock', zh: '袜子', emoji: '🧦', level: 1 },
+      { word: 'Scarf', zh: '围巾', emoji: '🧣', level: 3 }
     ]
   },
   {
@@ -217,14 +217,14 @@ const CATEGORIES = [
     name: '我爱我家',
     icon: '🏡',
     items: [
-      { word: 'Bed', zh: '床', emoji: '🛏️' },
-      { word: 'Sofa', zh: '沙发', emoji: '🛋️' },
-      { word: 'Door', zh: '门', emoji: '🚪' },
-      { word: 'Window', zh: '窗户', emoji: '🪟' },
-      { word: 'Lamp', zh: '台灯', emoji: '💡' },
-      { word: 'Cup', zh: '杯子', emoji: '🥤' },
-      { word: 'Toy', zh: '玩具', emoji: '🧸' },
-      { word: 'Bath', zh: '浴缸', emoji: '🛁' }
+      { word: 'Bed', zh: '床', emoji: '🛏️', level: 1 },
+      { word: 'Sofa', zh: '沙发', emoji: '🛋️', level: 2 },
+      { word: 'Door', zh: '门', emoji: '🚪', level: 1 },
+      { word: 'Window', zh: '窗户', emoji: '🪟', level: 2 },
+      { word: 'Lamp', zh: '台灯', emoji: '💡', level: 2 },
+      { word: 'Cup', zh: '杯子', emoji: '🥤', level: 1 },
+      { word: 'Toy', zh: '玩具', emoji: '🧸', level: 1 },
+      { word: 'Bath', zh: '浴缸', emoji: '🛁', level: 2 }
     ]
   },
   {
@@ -232,83 +232,83 @@ const CATEGORIES = [
     name: '我的情绪',
     icon: '💛',
     items: [
-      { word: 'Happy', zh: '开心', emoji: '😄' },
-      { word: 'Sad', zh: '难过', emoji: '😢' },
-      { word: 'Angry', zh: '生气', emoji: '😠' },
-      { word: 'Scared', zh: '害怕', emoji: '😨' },
-      { word: 'Tired', zh: '累了', emoji: '🥱' },
-      { word: 'Hungry', zh: '饿了', emoji: '😋' },
-      { word: 'Shy', zh: '害羞', emoji: '😳' },
-      { word: 'Brave', zh: '勇敢', emoji: '🦸' }
+      { word: 'Happy', zh: '开心', emoji: '😄', level: 1 },
+      { word: 'Sad', zh: '难过', emoji: '😢', level: 1 },
+      { word: 'Angry', zh: '生气', emoji: '😠', level: 1 },
+      { word: 'Scared', zh: '害怕', emoji: '😨', level: 1 },
+      { word: 'Tired', zh: '累了', emoji: '🥱', level: 1 },
+      { word: 'Hungry', zh: '饿了', emoji: '😋', level: 2 },
+      { word: 'Shy', zh: '害羞', emoji: '😳', level: 2 },
+      { word: 'Brave', zh: '勇敢', emoji: '🦸', level: 2 }
     ]
   }
 ];
 
 const SPELLING_WORDS = {
   easy: [
-    { word: 'cat', zh: '小猫', emoji: '🐱' },
-    { word: 'dog', zh: '小狗', emoji: '🐶' },
-    { word: 'sun', zh: '太阳', emoji: '☀️' },
-    { word: 'hat', zh: '帽子', emoji: '👒' },
-    { word: 'bag', zh: '书包', emoji: '🎒' },
-    { word: 'book', zh: '书本', emoji: '📘' },
-    { word: 'fish', zh: '小鱼', emoji: '🐟' },
-    { word: 'bird', zh: '小鸟', emoji: '🐦' },
-    { word: 'duck', zh: '鸭子', emoji: '🦆' },
-    { word: 'frog', zh: '青蛙', emoji: '🐸' },
-    { word: 'lion', zh: '狮子', emoji: '🦁' },
-    { word: 'swim', zh: '游泳', emoji: '🏊' },
-    { word: 'cake', zh: '蛋糕', emoji: '🎂' },
-    { word: 'milk', zh: '牛奶', emoji: '🥛' },
-    { word: 'rain', zh: '下雨', emoji: '🌧️' },
-    { word: 'star', zh: '星星', emoji: '⭐' },
-    { word: 'moon', zh: '月亮', emoji: '🌙' },
-    { word: 'home', zh: '家', emoji: '🏡' }
+    { word: 'cat', zh: '小猫', emoji: '🐱', level: 2 },
+    { word: 'dog', zh: '小狗', emoji: '🐶', level: 2 },
+    { word: 'sun', zh: '太阳', emoji: '☀️', level: 2 },
+    { word: 'hat', zh: '帽子', emoji: '👒', level: 2 },
+    { word: 'bag', zh: '书包', emoji: '🎒', level: 2 },
+    { word: 'book', zh: '书本', emoji: '📘', level: 2 },
+    { word: 'fish', zh: '小鱼', emoji: '🐟', level: 2 },
+    { word: 'bird', zh: '小鸟', emoji: '🐦', level: 2 },
+    { word: 'duck', zh: '鸭子', emoji: '🦆', level: 2 },
+    { word: 'frog', zh: '青蛙', emoji: '🐸', level: 2 },
+    { word: 'lion', zh: '狮子', emoji: '🦁', level: 2 },
+    { word: 'swim', zh: '游泳', emoji: '🏊', level: 2 },
+    { word: 'cake', zh: '蛋糕', emoji: '🎂', level: 2 },
+    { word: 'milk', zh: '牛奶', emoji: '🥛', level: 2 },
+    { word: 'rain', zh: '下雨', emoji: '🌧️', level: 2 },
+    { word: 'star', zh: '星星', emoji: '⭐', level: 2 },
+    { word: 'moon', zh: '月亮', emoji: '🌙', level: 2 },
+    { word: 'home', zh: '家', emoji: '🏡', level: 2 }
   ],
   hard: [
-    { word: 'apple', zh: '苹果', emoji: '🍎' },
-    { word: 'panda', zh: '熊猫', emoji: '🐼' },
-    { word: 'tiger', zh: '老虎', emoji: '🐯' },
-    { word: 'grape', zh: '葡萄', emoji: '🍇' },
-    { word: 'peach', zh: '桃子', emoji: '🍑' },
-    { word: 'ruler', zh: '尺子', emoji: '📏' },
-    { word: 'clock', zh: '时钟', emoji: '⏰' },
-    { word: 'dance', zh: '跳舞', emoji: '💃' },
-    { word: 'sleep', zh: '睡觉', emoji: '😴' },
-    { word: 'rabbit', zh: '兔子', emoji: '🐰' },
-    { word: 'pencil', zh: '铅笔', emoji: '✏️' },
-    { word: 'banana', zh: '香蕉', emoji: '🍌' },
-    { word: 'school', zh: '学校', emoji: '🏫' },
-    { word: 'happy', zh: '开心', emoji: '😄' },
-    { word: 'train', zh: '火车', emoji: '🚂' },
-    { word: 'cloud', zh: '云朵', emoji: '☁️' },
-    { word: 'dress', zh: '连衣裙', emoji: '👗' },
-    { word: 'smile', zh: '微笑', emoji: '😊' },
-    { word: 'heart', zh: '爱心', emoji: '❤️' }
+    { word: 'apple', zh: '苹果', emoji: '🍎', level: 3 },
+    { word: 'panda', zh: '熊猫', emoji: '🐼', level: 3 },
+    { word: 'tiger', zh: '老虎', emoji: '🐯', level: 3 },
+    { word: 'grape', zh: '葡萄', emoji: '🍇', level: 3 },
+    { word: 'peach', zh: '桃子', emoji: '🍑', level: 3 },
+    { word: 'ruler', zh: '尺子', emoji: '📏', level: 3 },
+    { word: 'clock', zh: '时钟', emoji: '⏰', level: 3 },
+    { word: 'dance', zh: '跳舞', emoji: '💃', level: 3 },
+    { word: 'sleep', zh: '睡觉', emoji: '😴', level: 3 },
+    { word: 'rabbit', zh: '兔子', emoji: '🐰', level: 3 },
+    { word: 'pencil', zh: '铅笔', emoji: '✏️', level: 3 },
+    { word: 'banana', zh: '香蕉', emoji: '🍌', level: 3 },
+    { word: 'school', zh: '学校', emoji: '🏫', level: 3 },
+    { word: 'happy', zh: '开心', emoji: '😄', level: 3 },
+    { word: 'train', zh: '火车', emoji: '🚂', level: 3 },
+    { word: 'cloud', zh: '云朵', emoji: '☁️', level: 3 },
+    { word: 'dress', zh: '连衣裙', emoji: '👗', level: 3 },
+    { word: 'smile', zh: '微笑', emoji: '😊', level: 3 },
+    { word: 'heart', zh: '爱心', emoji: '❤️', level: 3 }
   ]
 };
 
 const SENTENCES = [
-  { tag: '喜好表达', emoji: '🍎', zh: '我喜欢红苹果。', text: 'I like red apples.' },
-  { tag: '介绍事物', emoji: '🐱', zh: '这是一只开心的小猫。', text: 'This is a happy cat.' },
-  { tag: '日常问候', emoji: '👋', zh: '你今天好吗？', text: 'How are you today?' },
-  { tag: '数量表达', emoji: '🐦', zh: '有三只小鸟。', text: 'There are three birds.' },
-  { tag: '能力表达', emoji: '🏊', zh: '我会游泳。', text: 'I can swim fast.' },
-  { tag: '校园生活', emoji: '📘', zh: '打开你的书本。', text: 'Open your book please.' },
-  { tag: '颜色描述', emoji: '☀️', zh: '太阳是黄色的。', text: 'The sun is yellow.' },
-  { tag: '日常动作', emoji: '📖', zh: '我们每天都阅读。', text: 'We read every day.' },
-  { tag: '动物特征', emoji: '🐘', zh: '大象非常大。', text: 'The elephant is very big.' },
-  { tag: '礼貌用语', emoji: '🙏', zh: '非常感谢你。', text: 'Thank you very much.' },
-  { tag: '起床问候', emoji: '🌞', zh: '早上好，妈妈！', text: 'Good morning mom.' },
-  { tag: '睡前道别', emoji: '🌙', zh: '晚安，做个好梦。', text: 'Good night sweet dreams.' },
-  { tag: '天气表达', emoji: '☀️', zh: '今天天气晴朗。', text: 'It is sunny today.' },
-  { tag: '穿搭建议', emoji: '🧥', zh: '穿上你的外套。', text: 'Put on your coat.' },
-  { tag: '情绪表达', emoji: '😄', zh: '我今天很开心。', text: 'I feel happy today.' },
-  { tag: '餐桌礼仪', emoji: '🥛', zh: '请给我一些牛奶。', text: 'Milk please thank you.' },
-  { tag: '分享友好', emoji: '🧸', zh: '我们一起玩吧！', text: 'Let us play together.' },
-  { tag: '家庭表达', emoji: '❤️', zh: '我爱我的家人。', text: 'I love my family.' },
-  { tag: '卫生习惯', emoji: '🫧', zh: '先去洗洗手。', text: 'Wash your hands first.' },
-  { tag: '生日祝福', emoji: '🎂', zh: '祝你生日快乐！', text: 'Happy birthday to you.' }
+  { tag: '喜好表达', emoji: '🍎', zh: '我喜欢红苹果。', text: 'I like red apples.', level: 1 },
+  { tag: '介绍事物', emoji: '🐱', zh: '这是一只开心的小猫。', text: 'This is a happy cat.', level: 2 },
+  { tag: '日常问候', emoji: '👋', zh: '你今天好吗？', text: 'How are you today?', level: 1 },
+  { tag: '数量表达', emoji: '🐦', zh: '有三只小鸟。', text: 'There are three birds.', level: 2 },
+  { tag: '能力表达', emoji: '🏊', zh: '我会游泳。', text: 'I can swim fast.', level: 2 },
+  { tag: '校园生活', emoji: '📘', zh: '打开你的书本。', text: 'Open your book please.', level: 2 },
+  { tag: '颜色描述', emoji: '☀️', zh: '太阳是黄色的。', text: 'The sun is yellow.', level: 2 },
+  { tag: '日常动作', emoji: '📖', zh: '我们每天都阅读。', text: 'We read every day.', level: 3 },
+  { tag: '动物特征', emoji: '🐘', zh: '大象非常大。', text: 'The elephant is very big.', level: 3 },
+  { tag: '礼貌用语', emoji: '🙏', zh: '非常感谢你。', text: 'Thank you very much.', level: 1 },
+  { tag: '起床问候', emoji: '🌞', zh: '早上好，妈妈！', text: 'Good morning mom.', level: 1 },
+  { tag: '睡前道别', emoji: '🌙', zh: '晚安，做个好梦。', text: 'Good night sweet dreams.', level: 1 },
+  { tag: '天气表达', emoji: '☀️', zh: '今天天气晴朗。', text: 'It is sunny today.', level: 2 },
+  { tag: '穿搭建议', emoji: '🧥', zh: '穿上你的外套。', text: 'Put on your coat.', level: 2 },
+  { tag: '情绪表达', emoji: '😄', zh: '我今天很开心。', text: 'I feel happy today.', level: 2 },
+  { tag: '餐桌礼仪', emoji: '🥛', zh: '请给我一些牛奶。', text: 'Milk please thank you.', level: 2 },
+  { tag: '分享友好', emoji: '🧸', zh: '我们一起玩吧！', text: 'Let us play together.', level: 2 },
+  { tag: '家庭表达', emoji: '❤️', zh: '我爱我的家人。', text: 'I love my family.', level: 1 },
+  { tag: '卫生习惯', emoji: '🫧', zh: '先去洗洗手。', text: 'Wash your hands first.', level: 2 },
+  { tag: '生日祝福', emoji: '🎂', zh: '祝你生日快乐！', text: 'Happy birthday to you.', level: 1 }
 ];
 
 // Picture Book Sets (10 themes x 10 words = 100 simple pages!)
@@ -317,6 +317,7 @@ const BOOK_SETS = [
     id: 'zoo',
     name: '动物园',
     icon: '🦁',
+    level: 2,
     pages: [
       { word: 'cat', scene: '🐱 🧶 🏠', bg: 'linear-gradient(145deg,#ffe9b8,#ffd1dc)', text: 'I see a cat.', zh: '我看见一只小猫。' },
       { word: 'dog', scene: '🐶 🦴 🌿', bg: 'linear-gradient(145deg,#d8f3dc,#b7e4c7)', text: 'It is a dog.', zh: '这是一只小狗。' },
@@ -334,6 +335,7 @@ const BOOK_SETS = [
     id: 'fruits',
     name: '香甜水果',
     icon: '🍎',
+    level: 2,
     pages: [
       { word: 'apple', scene: '🍎 🌳 ✨', bg: 'linear-gradient(145deg,#ffd6d6,#ffe8cc)', text: 'I like red apples.', zh: '我喜欢红苹果。' },
       { word: 'banana', scene: '🍌 ☀️ 😋', bg: 'linear-gradient(145deg,#fff3b0,#fefae0)', text: 'A yellow banana.', zh: '一根黄香蕉。' },
@@ -351,6 +353,7 @@ const BOOK_SETS = [
     id: 'food',
     name: '美味食物',
     icon: '🍰',
+    level: 2,
     pages: [
       { word: 'milk', scene: '🥛 🍪 🌞', bg: 'linear-gradient(145deg,#e0f2fe,#f8fafc)', text: 'I drink milk.', zh: '我喝牛奶。' },
       { word: 'bread', scene: '🍞 🧈 😋', bg: 'linear-gradient(145deg,#fae1dd,#fcd5ce)', text: 'I eat bread.', zh: '我吃面包。' },
@@ -368,6 +371,7 @@ const BOOK_SETS = [
     id: 'colors',
     name: '可爱颜色',
     icon: '🎨',
+    level: 2,
     pages: [
       { word: 'red', scene: '❤️ 🍎 🌹', bg: 'linear-gradient(145deg,#fee2e2,#fca5a5)', text: 'It is red.', zh: '它是红色的。' },
       { word: 'blue', scene: '💙 🐳 ☁️', bg: 'linear-gradient(145deg,#dbeafe,#93c5fd)', text: 'It is blue.', zh: '它是蓝色的。' },
@@ -385,6 +389,7 @@ const BOOK_SETS = [
     id: 'numbers',
     name: '快乐数字',
     icon: '🔢',
+    level: 2,
     pages: [
       { word: 'one', scene: '1️⃣ 🌞 ✨', bg: 'linear-gradient(145deg,#fef9c3,#fde68a)', text: 'I see one sun.', zh: '我看见一个太阳。' },
       { word: 'two', scene: '2️⃣ 🐰 🐰', bg: 'linear-gradient(145deg,#fce7f3,#fbcfe8)', text: 'I see two rabbits.', zh: '我看见两只兔子。' },
@@ -402,6 +407,7 @@ const BOOK_SETS = [
     id: 'nature',
     name: '自然与天',
     icon: '🌞',
+    level: 2,
     pages: [
       { word: 'sun', scene: '🌞 ☁️ 🌻', bg: 'linear-gradient(145deg,#fff3b0,#ffd166)', text: 'The sun is hot.', zh: '太阳很温暖。' },
       { word: 'moon', scene: '🌙 ⭐ 🌌', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'I see the moon.', zh: '我看见月亮。' },
@@ -419,6 +425,7 @@ const BOOK_SETS = [
     id: 'school',
     name: '校园文具',
     icon: '🎒',
+    level: 2,
     pages: [
       { word: 'book', scene: '📘 👓 ✨', bg: 'linear-gradient(145deg,#dbeafe,#bfdbfe)', text: 'Open your book.', zh: '打开你的书。' },
       { word: 'pen', scene: '🖊️ 📝 ✨', bg: 'linear-gradient(145deg,#e0e7ff,#c7d2fe)', text: 'It is a pen.', zh: '这是一支钢笔。' },
@@ -436,6 +443,7 @@ const BOOK_SETS = [
     id: 'vehicles',
     name: '交通工具',
     icon: '🚗',
+    level: 2,
     pages: [
       { word: 'car', scene: '🚗 🛣️ ☀️', bg: 'linear-gradient(145deg,#fee2e2,#fecaca)', text: 'A fast red car.', zh: '一辆快快的红车。' },
       { word: 'bus', scene: '🚌 🏫 😊', bg: 'linear-gradient(145deg,#fef9c3,#fde047)', text: 'Take the yellow bus.', zh: '坐黄色校车。' },
@@ -453,6 +461,7 @@ const BOOK_SETS = [
     id: 'body',
     name: '身体部位',
     icon: '😊',
+    level: 1,
     pages: [
       { word: 'eye', scene: '👀 ✨ 😊', bg: 'linear-gradient(145deg,#e0f2fe,#bae6fd)', text: 'Touch your eyes.', zh: '摸摸你的眼睛。' },
       { word: 'ear', scene: '👂 🎵 😊', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'Touch your ears.', zh: '摸摸你的耳朵。' },
@@ -470,6 +479,7 @@ const BOOK_SETS = [
     id: 'family',
     name: '幸福家庭',
     icon: '👨‍👩‍👧',
+    level: 2,
     pages: [
       { word: 'mom', scene: '👩 ❤️ 💐', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'I love my mom.', zh: '我爱我的妈妈。' },
       { word: 'dad', scene: '👨 ❤️ ⭐', bg: 'linear-gradient(145deg,#dbeafe,#bfdbfe)', text: 'I love my dad.', zh: '我爱我的爸爸。' },
@@ -487,6 +497,7 @@ const BOOK_SETS = [
     id: 'morning',
     name: '起床刷牙',
     icon: '🌞',
+    level: 2,
     pages: [
       { word: 'sun', scene: '🌞 🪟 😊', bg: 'linear-gradient(145deg,#fff3b0,#ffd166)', text: 'Wake up, good morning.', zh: '醒醒啦，早上好。' },
       { word: 'bed', scene: '🛏️ 🧸 ☀️', bg: 'linear-gradient(145deg,#e0f2fe,#bae6fd)', text: 'I make my bed.', zh: '我整理我的床。' },
@@ -502,6 +513,7 @@ const BOOK_SETS = [
     id: 'bedtime',
     name: '晚安睡前',
     icon: '🌙',
+    level: 2,
     pages: [
       { word: 'night', scene: '🌃 🌙 ✨', bg: 'linear-gradient(145deg,#c7d2fe,#a5b4fc)', text: 'Good night, little star.', zh: '晚安，小星星。' },
       { word: 'bath', scene: '🛁 🫧 🦆', bg: 'linear-gradient(145deg,#caf0f8,#bae6fd)', text: 'Take a warm bath.', zh: '洗个暖暖的澡。' },
@@ -517,6 +529,7 @@ const BOOK_SETS = [
     id: 'weather',
     name: '今天天气',
     icon: '🌈',
+    level: 2,
     pages: [
       { word: 'sunny', scene: '☀️ 😎 🌻', bg: 'linear-gradient(145deg,#fef08a,#fde047)', text: 'It is sunny today.', zh: '今天是晴天。' },
       { word: 'cloudy', scene: '☁️ 🌤️ 🌿', bg: 'linear-gradient(145deg,#e2e8f0,#cbd5e1)', text: 'It is cloudy today.', zh: '今天是多云天。' },
@@ -532,6 +545,7 @@ const BOOK_SETS = [
     id: 'park',
     name: '公园游乐场',
     icon: '🛝',
+    level: 2,
     pages: [
       { word: 'park', scene: '🌳 🌼 ☀️', bg: 'linear-gradient(145deg,#d8f3dc,#b7e4c7)', text: 'We go to the park.', zh: '我们去公园玩。' },
       { word: 'slide', scene: '🛝 😄 ✨', bg: 'linear-gradient(145deg,#fef3c7,#fde68a)', text: 'I love the slide.', zh: '我喜欢滑滑梯。' },
@@ -547,6 +561,7 @@ const BOOK_SETS = [
     id: 'home',
     name: '我爱我家',
     icon: '🏡',
+    level: 2,
     pages: [
       { word: 'home', scene: '🏡 ❤️ ☀️', bg: 'linear-gradient(145deg,#ffedd5,#fed7aa)', text: 'Welcome to my home.', zh: '欢迎来到我的家。' },
       { word: 'door', scene: '🚪 🔑 😊', bg: 'linear-gradient(145deg,#f5ebe0,#e3d5ca)', text: 'Open the big door.', zh: '打开大大的门。' },
@@ -562,6 +577,7 @@ const BOOK_SETS = [
     id: 'clothes',
     name: '穿什么衣服',
     icon: '👕',
+    level: 2,
     pages: [
       { word: 'shirt', scene: '👕 💙 😊', bg: 'linear-gradient(145deg,#dbeafe,#bfdbfe)', text: 'I wear a shirt.', zh: '我穿着一件T恤。' },
       { word: 'dress', scene: '👗 🌸 👧', bg: 'linear-gradient(145deg,#fce7f3,#f9a8d4)', text: 'A pretty pink dress.', zh: '一条漂亮的粉裙子。' },
@@ -577,6 +593,7 @@ const BOOK_SETS = [
     id: 'feelings',
     name: '我的小情绪',
     icon: '😄',
+    level: 2,
     pages: [
       { word: 'happy', scene: '😄 🎉 ☀️', bg: 'linear-gradient(145deg,#fef08a,#fde68a)', text: 'I am happy today.', zh: '我今天很开心。' },
       { word: 'sad', scene: '😢 🫂 💧', bg: 'linear-gradient(145deg,#dbeafe,#bfdbfe)', text: 'Do not feel sad.', zh: '不要难过哦。' },
@@ -592,6 +609,7 @@ const BOOK_SETS = [
     id: 'party',
     name: '生日派对',
     icon: '🎂',
+    level: 3,
     pages: [
       { word: 'party', scene: '🎉 🎈 🎶', bg: 'linear-gradient(145deg,#fce7f3,#fde68a)', text: 'It is a party.', zh: '今天有一场派对。' },
       { word: 'cake', scene: '🎂 🍓 🕯️', bg: 'linear-gradient(145deg,#ffe5ec,#ffc2d1)', text: 'A big birthday cake.', zh: '一个大大的生日蛋糕。' },
@@ -612,6 +630,7 @@ const SHADOW_SCENES = [
     name: '打招呼与礼貌',
     icon: '👋',
     desc: '每天见人开口说，做最有礼貌的小太阳',
+    level: 1,
     items: [
       { emoji: '🌞', text: 'Good morning!', zh: '早上好！', tip: '起床时微笑着大声说' },
       { emoji: '👋', text: 'Hello, my name is Coco.', zh: '你好，我叫可可。', tip: '可以把 Coco 换成自己的英文名' },
@@ -627,6 +646,7 @@ const SHADOW_SCENES = [
     name: '餐桌小礼仪',
     icon: '🍽️',
     desc: '吃饭喝水用得上，开心享用每一餐',
+    level: 2,
     items: [
       { emoji: '🫧', text: 'Wash your hands first.', zh: '先去洗洗手。', tip: '饭前好习惯' },
       { emoji: '😋', text: 'I am hungry.', zh: '我饿了。', tip: '摸摸小肚子说一遍' },
@@ -642,6 +662,7 @@ const SHADOW_SCENES = [
     name: '表达小情绪',
     icon: '💛',
     desc: '把开心难过说出来，爸爸妈妈更懂你',
+    level: 2,
     items: [
       { emoji: '😄', text: 'I feel happy today.', zh: '我今天很开心。', tip: '张开嘴巴笑出来' },
       { emoji: '😢', text: 'I feel a little sad.', zh: '我有点难过。', tip: '难过可以告诉家人求抱抱' },
@@ -657,6 +678,7 @@ const SHADOW_SCENES = [
     name: '玩具与分享',
     icon: '🧸',
     desc: '和好朋友一起玩，学会轮流与分享',
+    level: 2,
     items: [
       { emoji: '🤝', text: 'Let us play together.', zh: '我们一起玩吧。', tip: '主动邀请小朋友' },
       { emoji: '🎁', text: 'Here you are.', zh: '给你。', tip: '递玩具给朋友时说' },
@@ -672,6 +694,7 @@ const SHADOW_SCENES = [
     name: '天气与穿搭',
     icon: '🌦️',
     desc: '出门先看天，学会自己穿衣服',
+    level: 2,
     items: [
       { emoji: '🪟', text: 'Look at the sky.', zh: '看一看天空。', tip: '每天早上看看窗外' },
       { emoji: '☀️', text: 'It is sunny and warm.', zh: '今天晴朗又温暖。', tip: '可以去户外玩耍啦' },
@@ -687,6 +710,7 @@ const SHADOW_SCENES = [
     name: '公园一起玩',
     icon: '🛝',
     desc: '户外撒欢学英语，跑跑跳跳更有趣',
+    level: 2,
     items: [
       { emoji: '🌳', text: 'Let us go to the park.', zh: '我们去公园吧。', tip: '出发前开心欢呼' },
       { emoji: '🛝', text: 'I like the big slide.', zh: '我喜欢大滑梯。', tip: '滑滑梯注意安全' },
@@ -777,6 +801,205 @@ const state = {
   memory: { cards: [], flipped: [], matchedPairs: 0, totalPairs: 4, moves: 0, locked: false },
   bubble: { target: null, score: 0, streak: 0, roundLocked: false, items: [] }
 };
+
+/* AGE-TIER-B0 START */
+// ---- 3–6 岁年龄档（docs/curriculum-3-6.md §3 / §6.4） ----
+// seed = 3–4 岁亲子档；starter = 4–5 岁启蒙；explorer = 5–6 岁进阶。
+const AGE_TIER_PROFILES = {
+  seed: {
+    label: '3–4岁亲子',
+    planLabel: '3–4岁亲子模式',
+    maxLevel: 1,
+    minutes: 8,
+    dailyCap: 15,
+    srsCap: 0,
+    mic: false,
+    newWords: 6,
+    eyeMinutes: 10,
+    tabs: ['plan', 'words', 'book', 'quiz', 'stickers']
+  },
+  starter: {
+    label: '4–5岁启蒙',
+    planLabel: '4–5岁启蒙模式',
+    maxLevel: 2,
+    minutes: 15,
+    dailyCap: 20,
+    srsCap: 8,
+    mic: true,
+    newWords: 8,
+    eyeMinutes: 15,
+    tabs: null
+  },
+  explorer: {
+    label: '5–6岁进阶',
+    planLabel: '5–6岁进阶模式',
+    maxLevel: 3,
+    minutes: 20,
+    dailyCap: 30,
+    srsCap: 8,
+    mic: true,
+    newWords: 10,
+    eyeMinutes: 20,
+    tabs: null
+  }
+};
+const AGE_TIER_KEYS = ['seed', 'starter', 'explorer'];
+
+function getAgeTierKey() {
+  return AGE_TIER_PROFILES[state.ageLevel] ? state.ageLevel : 'starter';
+}
+
+function getAgeTier() {
+  return AGE_TIER_PROFILES[getAgeTierKey()];
+}
+
+function ageTierLabel(key) {
+  const tier = AGE_TIER_PROFILES[key];
+  return tier ? tier.label : AGE_TIER_PROFILES.starter.label;
+}
+
+function isSeedTier() {
+  return getAgeTierKey() === 'seed';
+}
+
+function getMaxContentLevel() {
+  return getAgeTier().maxLevel;
+}
+
+// 未标注 level 的新内容默认按 L2 处理（对 3–4 岁保守隐藏）。
+function contentAllowed(level) {
+  const value = Number(level);
+  const normalized = Number.isFinite(value) && value >= 1 ? value : 2;
+  return normalized <= getMaxContentLevel();
+}
+
+function filterContentByLevel(list) {
+  return (Array.isArray(list) ? list : []).filter((item) => contentAllowed(item && item.level));
+}
+
+function getVisibleCategories() {
+  return CATEGORIES
+    .map((cat) => Object.assign({}, cat, { items: filterContentByLevel(cat.items) }))
+    .filter((cat) => cat.items.length > 0);
+}
+
+function getVisibleBookSets() {
+  return filterContentByLevel(BOOK_SETS);
+}
+
+function getVisibleShadowScenes() {
+  return filterContentByLevel(SHADOW_SCENES);
+}
+
+function getVisibleSentences() {
+  return filterContentByLevel(SENTENCES);
+}
+
+function getVisibleSpellingPool(levelKey) {
+  return filterContentByLevel(SPELLING_WORDS[levelKey] || SPELLING_WORDS.easy);
+}
+
+function isTabHiddenForAge(tab) {
+  const tabs = getAgeTier().tabs;
+  return Array.isArray(tabs) && !tabs.includes(tab);
+}
+
+function renderParentTogetherTip() {
+  const tip = document.getElementById('seedParentTip');
+  if (!tip) return;
+  const dismissed = localStorage.getItem('sunny_kids_seed_tip_closed') === getTodayKey();
+  tip.classList.toggle('hidden', !isSeedTier() || dismissed);
+}
+
+// 护眼提醒默认值：仅在家长从未自定义过 sunny_eyecare_v1 时按年龄档写入。
+function applyAgeTierEyeCareDefault() {
+  if (!window.SunnyEyeCare) return;
+  let stored = null;
+  try {
+    stored = localStorage.getItem('sunny_eyecare_v1');
+  } catch (_) {}
+  const autoKey = 'sunny_kids_eyecare_auto';
+  const autoTier = localStorage.getItem(autoKey);
+  if (stored && !autoTier) return; // 家长已自定义，尊重原值
+  const minutes = getAgeTier().eyeMinutes;
+  window.SunnyEyeCare.configure({ minutes });
+  localStorage.setItem(autoKey, getAgeTierKey());
+}
+
+function applyAgeTierUi() {
+  // 1) 顶部 9 个 tab 按档位显隐
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.classList.toggle('hidden', isTabHiddenForAge(btn.dataset.tab));
+  });
+  const activeTab = document.querySelector('.tab-btn.active');
+  if (activeTab && activeTab.classList.contains('hidden')) switchTab('plan');
+
+  // 2) 今日计划顶部的年龄档按钮
+  document.querySelectorAll('.age-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.age === getAgeTierKey());
+  });
+
+  // 3) seed 不显示 SRS 复习入口（不排队列）
+  const srsBtn = document.getElementById('srsReviewBtn');
+  if (srsBtn) srsBtn.classList.toggle('hidden', isSeedTier());
+  if (isSeedTier() && window.SunnySRS && typeof window.SunnySRS.closeReview === 'function') {
+    window.SunnySRS.closeReview();
+  }
+
+  // 4) seed 的趣味闯关只保留「听音选图」
+  document.querySelectorAll('.mode-btn').forEach((btn) => {
+    btn.classList.toggle('hidden', isSeedTier() && btn.dataset.mode !== 'listen');
+  });
+  if (isSeedTier() && state.quizMode !== 'listen') {
+    state.quizMode = 'listen';
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.mode === 'listen');
+    });
+    const quizPanel = document.getElementById('tab-quiz');
+    if (quizPanel && quizPanel.classList.contains('active')) setQuizMode('listen');
+  }
+
+  // 5) seed 隐藏麦克风相关按钮（绘本页保留家长确认入口）
+  const micBtn = document.getElementById('bookMicBtn');
+  if (micBtn) micBtn.classList.toggle('hidden', isSeedTier());
+  const recBtn = document.getElementById('bookRecBtn');
+  if (recBtn) recBtn.classList.toggle('hidden', isSeedTier());
+
+  renderParentTogetherTip();
+  applyAgeTierEyeCareDefault();
+}
+
+// 3–4 岁不进入 SRS 队列：包一层 record，不修改 srs.js 本身。
+function applyAgeTierSrsPolicy() {
+  if (!window.SunnySRS || window.__sunnySrsAgePatched) return;
+  const originalRecord = window.SunnySRS.record;
+  window.__sunnySrsAgePatched = true;
+  window.SunnySRS.record = function (payload) {
+    if (getAgeTier().srsCap === 0) return null;
+    return originalRecord.call(window.SunnySRS, payload);
+  };
+}
+
+function setAgeTier(nextKey) {
+  const key = AGE_TIER_PROFILES[nextKey] ? nextKey : 'starter';
+  state.ageLevel = key;
+  localStorage.setItem('sunny_kids_age_level', key);
+  if (window.SunnyFamily && typeof window.SunnyFamily.saveCurrentSnapshot === 'function') {
+    window.SunnyFamily.saveCurrentSnapshot();
+  }
+  state.memory.cards = [];
+  state.bubble.target = null;
+  applyAgeTierUi();
+  renderCategories();
+  renderWords();
+  renderBookSetBar();
+  renderBookPage();
+  renderShadowSceneBar();
+  renderShadowScene();
+  renderPlanPanel();
+  return key;
+}
+/* AGE-TIER-B0 END */
 
 // Audio: Web Speech + Web Audio chimes
 let audioCtx = null;
@@ -1109,6 +1332,9 @@ function launchConfetti() {
 
 // UI Init
 function switchTab(target) {
+  /* AGE-TIER-B0 START */
+  if (isTabHiddenForAge(target)) target = 'plan';
+  /* AGE-TIER-B0 END */
   stopAbcReading();
   stopBookAutoPlay();
   stopRecording();
@@ -1136,6 +1362,12 @@ function switchTab(target) {
 }
 
 function init() {
+  /* AGE-TIER-B0 START */
+  if (!AGE_TIER_PROFILES[state.ageLevel]) {
+    state.ageLevel = 'starter';
+    localStorage.setItem('sunny_kids_age_level', 'starter');
+  }
+  /* AGE-TIER-B0 END */
   ensureTodayDaily();
   document.getElementById('starCount').textContent = state.stars;
 
@@ -1180,6 +1412,18 @@ function init() {
   if (window.SunnySRS) window.SunnySRS.init();
   /* PHASE2-SRS END */
   initPwa();
+  /* AGE-TIER-B0 START */
+  const seedTipClose = document.getElementById('seedParentTipClose');
+  if (seedTipClose) {
+    seedTipClose.addEventListener('click', () => {
+      sfxPop();
+      localStorage.setItem('sunny_kids_seed_tip_closed', getTodayKey());
+      renderParentTogetherTip();
+    });
+  }
+  applyAgeTierSrsPolicy();
+  applyAgeTierUi();
+  /* AGE-TIER-B0 END */
 }
 
 // PWA Support (Service Worker)
@@ -1259,7 +1503,13 @@ function stopAbcReading() {
 function renderCategories() {
   const bar = document.getElementById('categoryBar');
   bar.innerHTML = '';
-  CATEGORIES.forEach((cat) => {
+  /* AGE-TIER-B0 START */
+  const cats = getVisibleCategories();
+  if (!cats.some((cat) => cat.id === state.activeCategory) && cats[0]) {
+    state.activeCategory = cats[0].id;
+  }
+  cats.forEach((cat) => {
+  /* AGE-TIER-B0 END */
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `cat-btn ${cat.id === state.activeCategory ? 'active' : ''}`;
@@ -1277,7 +1527,9 @@ function renderCategories() {
 function renderWords() {
   const grid = document.getElementById('wordsGrid');
   grid.innerHTML = '';
-  const cat = CATEGORIES.find((c) => c.id === state.activeCategory);
+  /* AGE-TIER-B0 START */
+  const cat = getVisibleCategories().find((c) => c.id === state.activeCategory);
+  /* AGE-TIER-B0 END */
   if (!cat) return;
 
   cat.items.forEach((item) => {
@@ -1506,6 +1758,9 @@ function initQuiz() {
 }
 
 function setQuizMode(mode) {
+  /* AGE-TIER-B0 START */
+  if (isSeedTier() && mode !== 'listen') mode = 'listen';
+  /* AGE-TIER-B0 END */
   state.quizMode = mode;
   document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
 
@@ -1585,7 +1840,9 @@ function renderStageMap() {
 }
 
 function startStageQuiz(cat) {
-  const pool = shuffle(cat.items);
+  /* AGE-TIER-B0 START */
+  const pool = shuffle(filterContentByLevel(cat.items));
+  /* AGE-TIER-B0 END */
   const questions = pool.slice(0, 5);
   state.activeStage = {
     catId: cat.id,
@@ -1622,7 +1879,10 @@ function renderStageQuestion() {
 
   const cat = CATEGORIES.find((c) => c.id === st.catId);
   const answer = st.questions[st.index];
-  const distractors = shuffle((cat ? cat.items : getAllWordItems()).filter((x) => x.word !== answer.word)).slice(0, 3);
+  /* AGE-TIER-B0 START */
+  const distractorPool = filterContentByLevel(cat ? cat.items : getAllWordItems());
+  const distractors = shuffle(distractorPool.filter((x) => x.word !== answer.word)).slice(0, 3);
+  /* AGE-TIER-B0 END */
   const choices = shuffle([answer, ...distractors]);
   state.quizAnswer = answer;
 
@@ -1697,7 +1957,9 @@ function getAllWordItems() {
   const list = [];
   CATEGORIES.forEach((cat) => {
     if (cat.id !== 'colors') {
-      cat.items.forEach((it) => list.push(it));
+      /* AGE-TIER-B0 START */
+      filterContentByLevel(cat.items).forEach((it) => list.push(it));
+      /* AGE-TIER-B0 END */
     }
   });
   return list;
@@ -1720,7 +1982,11 @@ function generateQuestion() {
   if (state.quizMode === 'listen') {
     const pool = getAllWordItems();
     const answer = pool[Math.floor(Math.random() * pool.length)];
-    const distractors = shuffle(pool.filter((x) => x.word !== answer.word)).slice(0, 3);
+    /* AGE-TIER-B0 START */
+    // 3–4 岁只做 2 选 1（大图大按钮），其余档位保持 4 选 1。
+    const optionTotal = isSeedTier() ? 2 : 4;
+    const distractors = shuffle(pool.filter((x) => x.word !== answer.word)).slice(0, optionTotal - 1);
+    /* AGE-TIER-B0 END */
     const choices = shuffle([answer, ...distractors]);
 
     state.quizAnswer = answer;
@@ -1813,7 +2079,9 @@ function handleAnswer(btn, isRight, praiseWord) {
 
 // Mini-Game: Memory Flip Cards
 function initMemoryGame() {
-  const pairCount = state.ageLevel === 'explorer' ? 6 : 4;
+  /* AGE-TIER-B0 START */
+  const pairCount = isSeedTier() ? 2 : state.ageLevel === 'explorer' ? 6 : 4;
+  /* AGE-TIER-B0 END */
   const pool = shuffle(getAllWordItems()).slice(0, pairCount);
   const cards = [];
   pool.forEach((item) => {
@@ -1911,7 +2179,9 @@ function handleMemoryFlip(idx) {
 const BUBBLE_COLORS = ['#93c5fd', '#fca5a5', '#fde047', '#86efac', '#d8b4fe', '#fdba74', '#f9a8d4'];
 
 function nextBubbleRound() {
-  const count = state.ageLevel === 'explorer' ? 7 : 5;
+  /* AGE-TIER-B0 START */
+  const count = isSeedTier() ? 3 : state.ageLevel === 'explorer' ? 7 : 5;
+  /* AGE-TIER-B0 END */
   const pool = shuffle(getAllWordItems()).slice(0, count);
   const target = pool[Math.floor(Math.random() * pool.length)];
   state.bubble.items = pool;
@@ -2031,7 +2301,18 @@ function initSpelling() {
 }
 
 function loadSpellingWord() {
-  const pool = SPELLING_WORDS[state.spellLevel] || SPELLING_WORDS.easy;
+  /* AGE-TIER-B0 START */
+  const pool = getVisibleSpellingPool(state.spellLevel);
+  const fb = document.getElementById('spellFeedback');
+  if (!pool.length) {
+    state.spellCurrent = null;
+    if (fb) {
+      fb.textContent = '当前年龄档暂时没有拼写内容，试试其他难度吧～';
+      fb.className = 'quiz-feedback try';
+    }
+    return;
+  }
+  /* AGE-TIER-B0 END */
   const candidates = pool.length > 1 && state.spellCurrent
     ? pool.filter((item) => item.word !== state.spellCurrent.word)
     : pool;
@@ -2054,7 +2335,6 @@ function loadSpellingWord() {
 
   document.getElementById('spellEmoji').textContent = current.emoji;
   document.getElementById('spellZh').textContent = current.zh;
-  const fb = document.getElementById('spellFeedback');
   fb.textContent = '';
   fb.className = 'quiz-feedback';
 
@@ -2207,8 +2487,12 @@ function initSentence() {
 }
 
 function loadSentence() {
-  state.sentIndex = (state.sentIndex + 1) % SENTENCES.length;
-  const current = SENTENCES[state.sentIndex];
+  /* AGE-TIER-B0 START */
+  const pool = getVisibleSentences();
+  if (!pool.length) return;
+  state.sentIndex = (state.sentIndex + 1) % pool.length;
+  const current = pool[state.sentIndex];
+  /* AGE-TIER-B0 END */
   state.sentCurrent = current;
   state.sentLocked = false;
   state.sentPicked = [];
@@ -2277,7 +2561,15 @@ function renderSentenceBoard() {
 let recognition = null;
 
 function getActiveBookSet() {
-  return BOOK_SETS.find((s) => s.id === state.bookSetId) || BOOK_SETS[0];
+  /* AGE-TIER-B0 START */
+  const sets = getVisibleBookSets();
+  const found = sets.find((s) => s.id === state.bookSetId);
+  if (found) return found;
+  const fallback = sets[0] || BOOK_SETS[0];
+  state.bookSetId = fallback.id;
+  state.bookPageIdx = 0;
+  return fallback;
+  /* AGE-TIER-B0 END */
 }
 
 function getBookKey(setId, idx) {
@@ -2292,7 +2584,9 @@ function saveBookProgress() {
 function initBook() {
   renderBookSetBar();
   const totalBadge = document.getElementById('bookTotalBadge');
-  if (totalBadge) totalBadge.textContent = `共 ${BOOK_SETS.length} 套绘本`;
+  /* AGE-TIER-B0 START */
+  if (totalBadge) totalBadge.textContent = `共 ${getVisibleBookSets().length} 套绘本`;
+  /* AGE-TIER-B0 END */
 
   document.getElementById('bookListenBtn').addEventListener('click', (e) => {
     stopBookAutoPlay();
@@ -2436,7 +2730,11 @@ function renderBookSetBar() {
   const setBar = document.getElementById('bookSetBar');
   if (!setBar) return;
   setBar.innerHTML = '';
-  BOOK_SETS.forEach((set) => {
+  /* AGE-TIER-B0 START */
+  const totalBadge = document.getElementById('bookTotalBadge');
+  if (totalBadge) totalBadge.textContent = `共 ${getVisibleBookSets().length} 套绘本`;
+  getVisibleBookSets().forEach((set) => {
+  /* AGE-TIER-B0 END */
     const passed = set.pages.filter((_, i) => state.bookPassed[getBookKey(set.id, i)]).length;
     const isDone = passed >= set.pages.length;
     const btn = document.createElement('button');
@@ -2509,6 +2807,9 @@ function stopBookAutoPlay() {
 
 function renderBookPage() {
   const set = getActiveBookSet();
+  /* AGE-TIER-B0 START */
+  if (state.bookPageIdx >= set.pages.length) state.bookPageIdx = 0;
+  /* AGE-TIER-B0 END */
   const page = set.pages[state.bookPageIdx];
   const passedCount = set.pages.filter((_, i) => state.bookPassed[getBookKey(set.id, i)]).length;
 
@@ -2527,9 +2828,17 @@ function renderBookPage() {
   const box = document.getElementById('bookDetectBox');
   const already = state.bookPassed[getBookKey(set.id, state.bookPageIdx)];
   box.className = `book-detect-box ${already ? 'good' : ''}`;
-  box.innerHTML = already
-    ? '✅ 这一页已经跟读通过啦！可以再读一遍巩固，或翻到下一页。'
-    : '<div class="detect-tip zh-hint">点击「🎤 跟读检测」，大声读出上面的英文短句～</div>';
+  /* AGE-TIER-B0 START */
+  if (isSeedTier()) {
+    box.innerHTML = already
+      ? '✅ 这一页已经读过啦！可以再听一遍，或翻到下一页。'
+      : '<div class="detect-tip zh-hint">请家长陪孩子听读，读完点「家长确认读好啦 ⭐」。</div>';
+  } else {
+    box.innerHTML = already
+      ? '✅ 这一页已经跟读通过啦！可以再读一遍巩固，或翻到下一页。'
+      : '<div class="detect-tip zh-hint">点击「🎤 跟读检测」，大声读出上面的英文短句～</div>';
+  }
+  /* AGE-TIER-B0 END */
 
   // Progress dots 1..N
   const dots = document.getElementById('bookPageDots');
@@ -2552,7 +2861,13 @@ function renderBookPage() {
     dots.appendChild(dot);
   });
 
-  document.getElementById('bookSelfCheckBtn').classList.add('hidden');
+  /* AGE-TIER-B0 START */
+  const selfCheckBtn = document.getElementById('bookSelfCheckBtn');
+  if (selfCheckBtn) {
+    selfCheckBtn.textContent = isSeedTier() ? '家长确认读好啦 ⭐' : '我读好啦 ⭐';
+    selfCheckBtn.classList.toggle('hidden', !isSeedTier());
+  }
+  /* AGE-TIER-B0 END */
   updateBookReplayButtons();
 }
 
@@ -2770,7 +3085,14 @@ function markBookPagePassed(source) {
 // Daily Scene Shadowing Section (tab-shadow)
 // =========================================================
 function getActiveShadowScene() {
-  return SHADOW_SCENES.find((s) => s.id === state.shadowSceneId) || SHADOW_SCENES[0];
+  /* AGE-TIER-B0 START */
+  const scenes = getVisibleShadowScenes();
+  const found = scenes.find((s) => s.id === state.shadowSceneId);
+  if (found) return found;
+  const fallback = scenes[0] || SHADOW_SCENES[0];
+  state.shadowSceneId = fallback.id;
+  return fallback;
+  /* AGE-TIER-B0 END */
 }
 
 function getShadowKey(sceneId, idx) {
@@ -2786,7 +3108,9 @@ function renderShadowSceneBar() {
   const bar = document.getElementById('shadowSceneBar');
   if (!bar) return;
   bar.innerHTML = '';
-  SHADOW_SCENES.forEach((sc) => {
+  /* AGE-TIER-B0 START */
+  getVisibleShadowScenes().forEach((sc) => {
+  /* AGE-TIER-B0 END */
     const done = sc.items.filter((_, i) => state.shadowDone[getShadowKey(sc.id, i)]).length;
     const isComplete = done >= sc.items.length;
     const btn = document.createElement('button');
@@ -3005,22 +3329,32 @@ function getDailyPlanConfig(dateKey = getTodayKey()) {
   const seed = Math.abs(getDateSeed(dateKey));
   const isExplorer = state.ageLevel === 'explorer';
 
-  const cat = CATEGORIES[seed % CATEGORIES.length];
-  const wordTarget = isExplorer ? 6 : 4;
+  /* AGE-TIER-B0 START */
+  const tier = getAgeTier();
+  const isSeed = isSeedTier();
+  const categories = getVisibleCategories();
+  const books = getVisibleBookSets();
+  const shadows = getVisibleShadowScenes();
+  const cat = categories[seed % categories.length] || CATEGORIES[0];
+  // 3–4 岁单次新词 ≤6，今日计划只取 4 个；绘本每天 1 页。
+  const wordTarget = isSeed ? Math.min(4, tier.newWords) : isExplorer ? 6 : 4;
 
-  const useShadow = seed % 2 === 1;
-  const book = BOOK_SETS[(seed + 3) % BOOK_SETS.length];
-  const shadow = SHADOW_SCENES[(seed + 1) % SHADOW_SCENES.length];
-  const storyTarget = isExplorer ? 3 : 2;
+  const useShadow = !isSeed && seed % 2 === 1 && shadows.length > 0;
+  const book = books[(seed + 3) % books.length] || BOOK_SETS[0];
+  const shadow = shadows[(seed + 1) % shadows.length] || SHADOW_SCENES[0];
+  const storyTarget = isSeed ? 1 : isExplorer ? 3 : 2;
 
-  const gameTypes = ['map', 'memory', 'bubble', 'quiz'];
+  const gameTypes = isSeed ? ['quiz'] : ['map', 'memory', 'bubble', 'quiz'];
   const gameType = gameTypes[(seed + 2) % gameTypes.length];
   const gameConfigMap = {
     map: { title: '完成 1 关闯关地图', desc: '选择任意已解锁小岛，答完 5 题', target: 1, icon: '🗺️' },
     memory: { title: '通关 1 局翻翻乐', desc: isExplorer ? '找出 6 对英文与图片卡片' : '找出 4 对英文与图片卡片', target: 1, icon: '🧩' },
     bubble: { title: `戳破 ${isExplorer ? 5 : 3} 个正确泡泡`, desc: '听单词发音，戳破对应泡泡', target: isExplorer ? 5 : 3, icon: '🎈' },
-    quiz: { title: `趣味问答答对 ${isExplorer ? 4 : 3} 题`, desc: '听音选图或首字母配对都可以', target: isExplorer ? 4 : 3, icon: '🎧' }
+    quiz: isSeed
+      ? { title: '听音选图答对 2 题', desc: '看大图，听发音，2 选 1', target: 2, icon: '🎧' }
+      : { title: `趣味问答答对 ${isExplorer ? 4 : 3} 题`, desc: '听音选图或首字母配对都可以', target: isExplorer ? 4 : 3, icon: '🎧' }
   };
+  /* AGE-TIER-B0 END */
 
   return {
     dateKey,
@@ -3138,14 +3472,12 @@ function recordDailyQuiz(type, amount = 1) {
 
 function initPlan() {
   document.querySelectorAll('.age-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.age === state.ageLevel);
+    btn.classList.toggle('active', btn.dataset.age === getAgeTierKey());
     btn.addEventListener('click', () => {
-      state.ageLevel = btn.dataset.age;
-      localStorage.setItem('sunny_kids_age_level', state.ageLevel);
-      document.querySelectorAll('.age-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      /* AGE-TIER-B0 START */
       sfxPop();
-      state.memory.cards = [];
-      renderPlanPanel();
+      setAgeTier(btn.dataset.age);
+      /* AGE-TIER-B0 END */
     });
   });
   renderPlanPanel();
@@ -3156,7 +3488,7 @@ function renderPlanPanel() {
   const now = new Date();
   const weekNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   document.getElementById('planDateLabel').textContent =
-    `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · ${weekNames[now.getDay()]} · ${state.ageLevel === 'explorer' ? '5–6岁进阶模式' : '4–5岁启蒙模式'}`;
+    `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · ${weekNames[now.getDay()]} · ${getAgeTier().planLabel}`;
 
   document.getElementById('planOverallFill').style.width = `${Math.round((doneTotal / 3) * 100)}%`;
   document.getElementById('planOverallText').textContent = `${doneTotal} / 3`;
@@ -3408,6 +3740,9 @@ function reloadStateFromStorage() {
   if (typeof renderMapLevels === 'function' && state.quizMode === 'map') {
     renderMapLevels();
   }
+  /* AGE-TIER-B0 START */
+  applyAgeTierUi();
+  /* AGE-TIER-B0 END */
 }
 
 function renderProfileModal() {
@@ -3422,7 +3757,7 @@ function renderProfileModal() {
     const stats = window.SunnyFamily.getProfileStats(p.id);
     const card = document.createElement('div');
     card.className = `profile-card ${p.id === activeId ? 'active' : ''}`;
-    const levelLabel = p.ageLevel === 'explorer' ? '5–6岁进阶' : '4–5岁启蒙';
+    const levelLabel = ageTierLabel(p.ageLevel);
     card.innerHTML = `
       <div class="profile-card-avatar">${p.avatar || '🌞'}</div>
       <div class="profile-card-name">${p.name}</div>
@@ -3665,6 +4000,15 @@ function initProfilesAndSync() {
 }
 
 // Start
+/* AGE-TIER-B0 START */
+// 家长中心（parent.js）通过这个接口读取/切换当前年龄档。
+window.SunnyAgeTier = {
+  levels: () => AGE_TIER_KEYS.map((key) => ({ key, label: AGE_TIER_PROFILES[key].label })),
+  get: getAgeTierKey,
+  set: (key) => setAgeTier(key),
+  profile: getAgeTier
+};
+/* AGE-TIER-B0 END */
 window.addEventListener('DOMContentLoaded', init);
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => getEnglishVoice();

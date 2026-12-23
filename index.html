@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Sunny Kids 英语乐园 (4-6岁)</title>
+  <title>Sunny Kids 英语乐园 (3-6岁)</title>
   <link rel="stylesheet" href="styles.css?v=13" />
   <!-- PHASE2-SRS START -->
   <link rel="stylesheet" href="srs.css?v=1" />
@@ -43,7 +43,7 @@
       <span class="brand-icon" aria-hidden="true">🌞</span>
       <div>
         <h1>Sunny Kids 英语乐园</h1>
-        <p class="subtitle">4–6岁 计划启蒙 · 玩中学英语</p>
+        <p class="subtitle">3–6岁 计划启蒙 · 玩中学英语</p>
       </div>
     </div>
 
@@ -117,12 +117,20 @@
   <main class="container">
     <!-- Section 1: Daily Plan & Sticker House -->
     <section id="tab-plan" class="panel active" aria-labelledby="plan-heading">
+      <!-- AGE-TIER-B0 START -->
+      <div id="seedParentTip" class="seed-parent-tip hidden" role="note">
+        <span class="seed-parent-tip-icon" aria-hidden="true">👨‍👩‍👧</span>
+        <span class="seed-parent-tip-text">请家长一起做 · Please play together</span>
+        <button id="seedParentTipClose" class="seed-parent-tip-close" type="button" aria-label="关闭提示">✕</button>
+      </div>
+      <!-- AGE-TIER-B0 END -->
       <div class="panel-header">
         <div>
           <h2 id="plan-heading">今日 3 个小任务，轻松学英语 🌟</h2>
           <p id="planDateLabel" class="panel-sub"></p>
         </div>
         <div class="age-toggle" role="group" aria-label="年龄难度切换">
+          <button class="age-btn" data-age="seed" type="button">🧸 3–4岁亲子</button>
           <button class="age-btn active" data-age="starter" type="button">🌱 4–5岁启蒙</button>
           <button class="age-btn" data-age="explorer" type="button">🚀 5–6岁进阶</button>
         </div>
@@ -489,8 +497,9 @@
         <div id="profileAvatarPicker" class="avatar-picker"></div>
         <div class="profile-add-row">
           <input id="newProfileName" class="profile-input" type="text" maxlength="16" placeholder="宝宝昵称（如：朵朵）" />
-          <select id="newProfileAge" class="profile-select" aria-label="选择难度档">
-            <option value="starter">4–5岁启蒙</option>
+          <select id="newProfileAge" class="profile-select" aria-label="选择年龄档">
+            <option value="seed">3–4岁亲子</option>
+            <option value="starter" selected>4–5岁启蒙</option>
             <option value="explorer">5–6岁进阶</option>
           </select>
           <button id="addProfileBtn" class="action-btn primary small" type="button">添加</button>

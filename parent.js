@@ -20,6 +20,16 @@
   const REST_SECONDS = 60;
   const HOLD_MS = 3000;
   const LIMIT_OPTIONS = [0, 15, 30, 45, 60];
+  /* AGE-TIER-B0 START */
+  const AGE_LEVEL_KEY = 'sunny_kids_age_level';
+  const AGE_LEVEL_OPTIONS = [
+    { key: 'seed', label: '3–4岁亲子' },
+    { key: 'starter', label: '4–5岁启蒙' },
+    { key: 'explorer', label: '5–6岁进阶' }
+  ];
+  // 分龄每日时长上限默认值（M10）：3–4 岁 15 / 4–5 岁 20 / 5–6 岁 30 分钟。
+  const AGE_DAILY_LIMIT = { seed: 15, starter: 20, explorer: 30 };
+  /* AGE-TIER-B0 END */
 
   // 重置学习进度时需要清除的 key（保留家长 PIN 与设置）
   const RESET_KEYS = [
@@ -36,14 +46,6 @@
     'sunny_parent_streak'
   ];
   const RESET_PREFIXES = ['sunny_kids_profile_data_'];
-
-  const DEFAULT_SETTINGS = {
-    dailyLimitMin: 0,
-    slowSpeech: true,
-    showZh: true,
-    extraByDate: {},
-    updatedAt: ''
-  };
 
   // ===== 小工具 =====
   function pad2(n) {
@@ -98,6 +100,41 @@
       localStorage.removeItem(key);
     } catch (_) {}
   }
+
+  /* AGE-TIER-B0 START */
+  function normalizeAgeLevel(value) {
+    return AGE_LEVEL_OPTIONS.some((x) => x.key === value) ? value : 'starter';
+  }
+
+  function getAgeLevel() {
+    if (window.SunnyAgeTier && typeof window.SunnyAgeTier.get === 'function') {
+      try {
+        return normalizeAgeLevel(window.SunnyAgeTier.get());
+      } catch (_) {}
+    }
+    return normalizeAgeLevel(readRaw(AGE_LEVEL_KEY));
+  }
+
+  function ageLevelLabel(key) {
+    const found = AGE_LEVEL_OPTIONS.find((x) => x.key === normalizeAgeLevel(key));
+    return found ? found.label : AGE_LEVEL_OPTIONS[1].label;
+  }
+
+  function getEffectiveDailyLimit(settings) {
+    const s = settings || getSettings();
+    if (s.dailyLimitSet) return s.dailyLimitMin;
+    /* AGE-TIER-B0 START */
+    // 优先读 app.js 的年龄档配置，保持默认上限只有一个数据源。
+    if (window.SunnyAgeTier && typeof window.SunnyAgeTier.profile === 'function') {
+      try {
+        const profile = window.SunnyAgeTier.profile();
+        if (profile && Number.isFinite(Number(profile.dailyCap))) return Number(profile.dailyCap);
+      } catch (_) {}
+    }
+    /* AGE-TIER-B0 END */
+    return AGE_DAILY_LIMIT[getAgeLevel()] || 0;
+  }
+  /* AGE-TIER-B0 END */
 
   function formatDuration(sec) {
     const s = Math.max(0, Math.round(Number(sec) || 0));
@@ -233,8 +270,13 @@
   function getSettings() {
     const raw = readJson(SETTINGS_KEY, {}) || {};
     const extraByDate = raw.extraByDate && typeof raw.extraByDate === 'object' ? raw.extraByDate : {};
+    const hasLimit = raw.dailyLimitMin !== undefined && raw.dailyLimitMin !== null;
     return {
       dailyLimitMin: Math.max(0, Number(raw.dailyLimitMin) || 0),
+      /* AGE-TIER-B0 START */
+      // 只有家长真正设置过（正数上限或点过「不限」）才算自定义；否则使用分龄默认值。
+      dailyLimitSet: raw.dailyLimitByUser === true || (hasLimit && Number(raw.dailyLimitMin) > 0),
+      /* AGE-TIER-B0 END */
       slowSpeech: raw.slowSpeech !== false,
       showZh: raw.showZh !== false,
       extraByDate,
@@ -243,10 +285,20 @@
   }
 
   function saveSettings(patch) {
-    const next = Object.assign({}, DEFAULT_SETTINGS, getSettings(), patch || {});
+    /* AGE-TIER-B0 START */
+    const next = Object.assign({}, getSettings(), patch || {});
     next.updatedAt = new Date().toISOString();
-    writeJson(SETTINGS_KEY, next);
+    const stored = {
+      dailyLimitMin: next.dailyLimitMin,
+      slowSpeech: next.slowSpeech,
+      showZh: next.showZh,
+      extraByDate: next.extraByDate,
+      updatedAt: next.updatedAt
+    };
+    if (next.dailyLimitSet) stored.dailyLimitByUser = true;
+    writeJson(SETTINGS_KEY, stored);
     return next;
+    /* AGE-TIER-B0 END */
   }
 
   // ===== 使用时长（每 30 秒累加，按日期分桶） =====
@@ -342,7 +394,9 @@
   // ===== 每日上限 =====
   function getLimitInfo() {
     const settings = getSettings();
-    const base = Number(settings.dailyLimitMin) || 0;
+    /* AGE-TIER-B0 START */
+    const base = getEffectiveDailyLimit(settings);
+    /* AGE-TIER-B0 END */
     const usedSec = usageSecondsToday();
     if (base <= 0) return { enabled: false, base: 0, extra: 0, limitSec: 0, usedSec };
     const extra = Math.max(0, Number(settings.extraByDate[todayKey()]) || 0);
@@ -784,7 +838,11 @@
     const stats = collectStats();
     const settings = getSettings();
     const info = getLimitInfo();
-    const options = getLimitOptions(settings.dailyLimitMin);
+    /* AGE-TIER-B0 START */
+    const ageLevel = getAgeLevel();
+    const effectiveLimit = getEffectiveDailyLimit(settings);
+    const options = getLimitOptions(effectiveLimit);
+    /* AGE-TIER-B0 END */
 
     dom.view.innerHTML = `
       <div class="sp-panel">
@@ -806,10 +864,20 @@
         </div>
 
         <section class="sp-section">
+          <!-- AGE-TIER-B0 START -->
+          <h3>👶 宝宝年龄档</h3>
+          <p class="sp-hint">当前：${ageLevelLabel(ageLevel)}。切换后会同步调整儿童端可见模块、内容难度与默认护眼时长。</p>
+          <div class="sp-segmented" role="group" aria-label="宝宝年龄档">
+            ${AGE_LEVEL_OPTIONS.map((x) => `<button type="button" class="sp-chip${x.key === ageLevel ? ' active' : ''}" data-sp-age="${x.key}">${x.label}</button>`).join('')}
+          </div>
+          <!-- AGE-TIER-B0 END -->
+        </section>
+
+        <section class="sp-section">
           <h3>⏱ 每日使用时长上限</h3>
-          <p class="sp-hint">0 表示不限；到达上限后会弹出友好的休息提醒，而不是惩罚。</p>
+          <p class="sp-hint">${settings.dailyLimitSet ? '0 表示不限；到达上限后会弹出友好的休息提醒，而不是惩罚。' : `当前按「${ageLevelLabel(ageLevel)}」默认 ${effectiveLimit} 分钟；点选后以你的选择为准。`}</p>
           <div class="sp-segmented" role="group" aria-label="每日使用时长上限">
-            ${options.map((v) => `<button type="button" class="sp-chip${v === settings.dailyLimitMin ? ' active' : ''}" data-sp-limit="${v}">${v === 0 ? '不限' : v + ' 分钟'}</button>`).join('')}
+            ${options.map((v) => `<button type="button" class="sp-chip${v === effectiveLimit ? ' active' : ''}" data-sp-limit="${v}">${v === 0 ? '不限' : v + ' 分钟'}</button>`).join('')}
           </div>
         </section>
 
@@ -991,6 +1059,13 @@
       handleLimitChange(Number(limitBtn.dataset.spLimit));
       return;
     }
+    /* AGE-TIER-B0 START */
+    const ageBtn = e.target.closest('[data-sp-age]');
+    if (ageBtn) {
+      handleAgeChange(ageBtn.dataset.spAge);
+      return;
+    }
+    /* AGE-TIER-B0 END */
     const actionBtn = e.target.closest('[data-sp-action]');
     if (actionBtn) handleAction(actionBtn.dataset.spAction);
   }
@@ -1048,11 +1123,17 @@
 
   function handleLimitChange(value) {
     const minutes = Math.max(0, Number(value) || 0);
-    saveSettings({ dailyLimitMin: minutes });
+    /* AGE-TIER-B0 START */
+    saveSettings({ dailyLimitMin: minutes, dailyLimitSet: true });
+    /* AGE-TIER-B0 END */
     if (minutes === 0) saveSettings({ extraByDate: {} });
+    /* AGE-TIER-B0 START */
+    const settings = getSettings();
+    const effective = getEffectiveDailyLimit(settings);
     document.querySelectorAll('[data-sp-limit]').forEach((btn) => {
-      btn.classList.toggle('active', Number(btn.dataset.spLimit) === minutes);
+      btn.classList.toggle('active', Number(btn.dataset.spLimit) === effective);
     });
+    /* AGE-TIER-B0 END */
     renderLimitMeter();
     beep('tap');
     showToast(minutes === 0 ? '已设置为：不限制时长' : `已设置为：每天 ${minutes} 分钟`);
@@ -1061,6 +1142,21 @@
       if (!info.enabled || info.usedSec < info.limitSec) hideRest();
     }
   }
+
+  /* AGE-TIER-B0 START */
+  function handleAgeChange(value) {
+    const level = normalizeAgeLevel(value);
+    if (window.SunnyAgeTier && typeof window.SunnyAgeTier.set === 'function') {
+      window.SunnyAgeTier.set(level);
+    } else {
+      try {
+        localStorage.setItem(AGE_LEVEL_KEY, level);
+      } catch (_) {}
+    }
+    beep('tap');
+    renderPanelView(`已切换到：${ageLevelLabel(level)}`);
+  }
+  /* AGE-TIER-B0 END */
 
   function onKeyDown(e) {
     if (!isParentOpen()) return;

@@ -2,7 +2,7 @@
   "name": "sunny-kids-english",
   "version": "1.0.0",
   "private": true,
-  "description": "Sunny Kids 英语乐园 (4-9岁启蒙与进阶) - Web / PWA / Capacitor Android",
+  "description": "Sunny Kids 英语乐园 (3-6岁启蒙与进阶) - Web / PWA / Capacitor Android",
   "scripts": {
     "prepare:web": "node scripts/copy-web.mjs",
     "cap:sync": "npm run prepare:web && npx cap sync android",

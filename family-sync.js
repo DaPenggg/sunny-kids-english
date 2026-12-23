@@ -43,7 +43,9 @@
   function writeSnapshotToStorage(snap) {
     const s = snap || {};
     localStorage.setItem(STATE_KEYS.stars, String(Number(s.stars || 0)));
-    localStorage.setItem(STATE_KEYS.ageLevel, s.ageLevel === 'explorer' ? 'explorer' : 'starter');
+    /* AGE-TIER-B0 START */
+    localStorage.setItem(STATE_KEYS.ageLevel, ['seed', 'starter', 'explorer'].includes(s.ageLevel) ? s.ageLevel : 'starter');
+    /* AGE-TIER-B0 END */
     localStorage.setItem(STATE_KEYS.bookPassed, JSON.stringify(s.bookPassed || {}));
     localStorage.setItem(STATE_KEYS.shadowDone, JSON.stringify(s.shadowDone || {}));
     localStorage.setItem(STATE_KEYS.mapStars, JSON.stringify(s.mapStars || {}));
@@ -145,7 +147,9 @@
     if (!cleanName) throw new Error('请输入宝宝昵称');
     saveCurrentSnapshot();
     const id = `kid_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-    const level = ageLevel === 'explorer' ? 'explorer' : 'starter';
+    /* AGE-TIER-B0 START */
+    const level = ['seed', 'starter', 'explorer'].includes(ageLevel) ? ageLevel : 'starter';
+    /* AGE-TIER-B0 END */
     const profile = {
       id,
       name: cleanName,

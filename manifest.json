@@ -1,7 +1,7 @@
 {
   "name": "Sunny Kids 英语乐园",
   "short_name": "Sunny Kids",
-  "description": "面向 4–9 岁儿童的英语启蒙与进阶学习：ABC 字母描红、主题单词、趣味闯关、拼写工坊、句型造句与绘本跟读检测。",
+  "description": "面向 3–6 岁儿童的英语启蒙与进阶学习：ABC 字母描红、主题单词、趣味闯关、拼写工坊、句型造句与绘本跟读检测。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
