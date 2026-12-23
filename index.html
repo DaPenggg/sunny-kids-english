@@ -48,6 +48,9 @@
   <!-- P2-LIFESCENES START -->
   <link rel="stylesheet" href="life-scenes.css?v=1" />
   <!-- P2-LIFESCENES END -->
+  <!-- IDENTITY START -->
+  <link rel="stylesheet" href="identity.css?v=1" />
+  <!-- IDENTITY END -->
 </head>
 <body>
   <div class="bg-clouds" aria-hidden="true">
@@ -90,6 +93,15 @@
         <span class="star-icon">⭐</span>
         <span id="starCount">0</span>
       </div>
+      <!-- IDENTITY START -->
+      <button id="identityLevelPill" class="identity-level-pill" type="button" title="我的成长护照 · My passport">
+        <span class="identity-pill-emoji" aria-hidden="true">🌱</span>
+        <span class="identity-pill-stack">
+          <span class="identity-pill-text">Lv.1 · 小芽</span>
+          <span class="identity-pill-bar" aria-hidden="true"><span style="width:0%"></span></span>
+        </span>
+      </button>
+      <!-- IDENTITY END -->
     </div>
   </header>
 
@@ -442,6 +454,9 @@
 
     <!-- Section 9: Sticker & Badge House -->
     <section id="tab-stickers" class="panel" aria-labelledby="stickers-heading">
+      <!-- IDENTITY START -->
+      <div id="identityHomeMount" class="identity-home-mount"></div>
+      <!-- IDENTITY END -->
       <div class="sticker-house">
         <div class="sticker-header">
           <div>
@@ -683,5 +698,9 @@
   <script src="sunny-char.js?v=1"></script>
   <script src="voice-nav.js?v=2"></script>
   <!-- P0-CHAR END -->
+  <!-- IDENTITY START -->
+  <script src="data-badges.js?v=1"></script>
+  <script src="identity.js?v=1"></script>
+  <!-- IDENTITY END -->
 </body>
 </html>

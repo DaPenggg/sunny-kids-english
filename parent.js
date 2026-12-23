@@ -43,7 +43,10 @@
     'sunny_kids_srs',
     'sunny_kids_usage',
     'sunny_parent_usage',
-    'sunny_parent_streak'
+    'sunny_parent_streak',
+    /* IDENTITY START */
+    'sunny_identity_v1',
+    /* IDENTITY END */
   ];
   const RESET_PREFIXES = ['sunny_kids_profile_data_'];
 
@@ -1012,6 +1015,12 @@
     `;
     renderResetZone(false);
     if (toast) showToast(toast);
+    /* IDENTITY START */
+    // 成长小节由 identity.js 注入（等级 / XP / 掌握词数 / 印章 / 近 7 天活跃）。
+    if (window.SunnyIdentity && typeof window.SunnyIdentity.renderParent === 'function') {
+      window.SunnyIdentity.renderParent(dom.view);
+    }
+    /* IDENTITY END */
   }
 
   function renderLimitMeter() {
