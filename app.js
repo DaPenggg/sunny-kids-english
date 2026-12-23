@@ -1040,6 +1040,10 @@ function applyAgeTierUi() {
 
   renderParentTogetherTip();
   applyAgeTierEyeCareDefault();
+  /* WORLD-PATH START */
+  // 年龄档变化会改变可见的主题岛（seed 只看 L1 内容），让世界路径同步重建。
+  if (window.SunnyWorldPath) window.SunnyWorldPath.refresh();
+  /* WORLD-PATH END */
 }
 
 // 3–4 岁不进入 SRS 队列：包一层 record，不修改 srs.js 本身。
@@ -1417,6 +1421,9 @@ function switchTab(target) {
 
   if (target === 'plan') {
     renderPlanPanel();
+    /* WORLD-PATH START */
+    if (window.SunnyWorldPath) window.SunnyWorldPath.refresh();
+    /* WORLD-PATH END */
   } else if (target === 'quiz') {
     setQuizMode(state.quizMode);
   } else if (target === 'spelling' && !state.spellCurrent) {
@@ -1497,6 +1504,9 @@ function init() {
   applyAgeTierSrsPolicy();
   applyAgeTierUi();
   /* AGE-TIER-B0 END */
+  /* WORLD-PATH START */
+  if (window.SunnyWorldPath) window.SunnyWorldPath.init();
+  /* WORLD-PATH END */
 }
 
 // PWA Support (Service Worker)
@@ -4105,6 +4115,42 @@ window.SunnyAgeTier = {
   profile: getAgeTier
 };
 /* AGE-TIER-B0 END */
+/* WORLD-PATH START */
+// 世界路径（world-path.js）的集成点：只暴露既有能力与既有进度，不复制业务逻辑。
+window.SunnyWorldPathBridge = {
+  categories: () => getVisibleCategories().map((cat) => ({
+    id: cat.id,
+    name: cat.name,
+    icon: cat.icon,
+    words: cat.items.map((item) => item.word)
+  })),
+  ageTier: () => getAgeTierKey(),
+  mapStars: () => Object.assign({}, state.mapStars),
+  bookPassed: () => Object.assign({}, state.bookPassed),
+  bookPageWords: () => {
+    const map = {};
+    BOOK_SETS.forEach((set) => {
+      (set.pages || []).forEach((page, idx) => {
+        map[`${set.id}:${idx}`] = page.word;
+      });
+    });
+    return map;
+  },
+  srsItems: () => (window.SunnySRS && typeof window.SunnySRS.getAllItems === 'function'
+    ? window.SunnySRS.getAllItems()
+    : []),
+  stars: () => state.stars,
+  openCategory: (id) => {
+    state.activeCategory = id;
+    renderCategories();
+    renderWords();
+    switchTab('words');
+  },
+  showTab: (tab) => switchTab(tab),
+  speak: (text) => speak(text),
+  sfxPop: () => sfxPop()
+};
+/* WORLD-PATH END */
 window.addEventListener('DOMContentLoaded', init);
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => getEnglishVoice();
