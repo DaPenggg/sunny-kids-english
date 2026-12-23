@@ -1,0 +1,943 @@
+/* Sunny Kids 英语乐园 - 每日仪式（Daily Ritual）
+ * 独立样式，统一使用 .sdr- 命名空间，不覆盖现有组件。
+ * 入口按钮 + 全屏仪式浮层（6 个环节、进度圆点、收尾奖励）。
+ */
+
+/* =========================================================
+   入口按钮（今日计划页顶部）
+   ========================================================= */
+.sdr-entry-wrap {
+  margin: 0 0 18px;
+}
+
+.sdr-entry-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 3px solid #fff;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ff9f43 0%, #ff7a59 48%, #ff85b3 100%);
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  box-shadow: 0 8px 0 rgba(229, 95, 63, 0.35), 0 12px 24px rgba(255, 122, 89, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sdr-entry-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 rgba(229, 95, 63, 0.35), 0 16px 28px rgba(255, 122, 89, 0.26);
+}
+
+.sdr-entry-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 4px 0 rgba(229, 95, 63, 0.35);
+}
+
+/* seed 档（3–4 岁亲子）：更大、更醒目 */
+.sdr-entry-btn.is-seed {
+  padding: 22px 20px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ffd166 0%, #ff9f43 42%, #ff7a59 100%);
+  box-shadow: 0 10px 0 rgba(229, 95, 63, 0.4), 0 18px 32px rgba(255, 122, 89, 0.3);
+  animation: sdrEntryPulse 2.6s ease-in-out infinite;
+}
+
+.sdr-entry-btn.is-seed:hover {
+  animation-play-state: paused;
+}
+
+.sdr-entry-btn.is-done {
+  background: linear-gradient(135deg, #a7f3d0, #48c78e);
+  box-shadow: 0 8px 0 rgba(34, 140, 90, 0.3), 0 12px 24px rgba(72, 199, 142, 0.2);
+  animation: none;
+}
+
+.sdr-entry-icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.sdr-entry-btn.is-seed .sdr-entry-icon {
+  width: 64px;
+  height: 64px;
+  font-size: 2.35rem;
+}
+
+.sdr-entry-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sdr-entry-main {
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  text-shadow: 0 1px 0 rgba(180, 60, 20, 0.18);
+}
+
+.sdr-entry-btn.is-seed .sdr-entry-main {
+  font-size: 1.22rem;
+}
+
+.sdr-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.95;
+}
+
+.sdr-entry-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.sdr-entry-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.sdr-entry-dot.on {
+  background: #fff;
+}
+
+.sdr-entry-arrow {
+  flex: none;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* =========================================================
+   仪式浮层
+   ========================================================= */
+.sdr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(25, 38, 56, 0.5);
+  backdrop-filter: blur(5px);
+  animation: sdrFadeIn 0.18s ease;
+}
+
+.sdr-overlay.hidden {
+  display: none !important;
+}
+
+body.sdr-lock {
+  overflow: hidden;
+}
+
+.sdr-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: min(92vh, 900px);
+  background: #fffdf7;
+  border-radius: 30px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: sdrPop 0.22s ease;
+}
+
+.sdr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 10px;
+  background: linear-gradient(135deg, #fff4d6, #ffe3ec);
+}
+
+.sdr-overlay.is-night .sdr-head {
+  background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+}
+
+.sdr-head-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sdr-head-icon {
+  font-size: 2rem;
+  line-height: 1;
+  animation: sdrFloat 3s ease-in-out infinite;
+}
+
+.sdr-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.sdr-sub {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.sdr-exit {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #334155;
+  font-size: 1.05rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(43, 52, 69, 0.12);
+}
+
+.sdr-exit:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(43, 52, 69, 0.12);
+}
+
+/* 进度圆点（6 个） */
+.sdr-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 4px;
+}
+
+.sdr-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: width 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.sdr-dot.done {
+  background: #48c78e;
+}
+
+.sdr-dot.active {
+  width: 32px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9f43, #ff7a59);
+}
+
+.sdr-overlay.is-night .sdr-dot.active {
+  background: linear-gradient(90deg, #818cf8, #6366f1);
+}
+
+.sdr-stage {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 20px 8px;
+}
+
+.sdr-foot {
+  padding: 10px 20px calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0), #fffdf7 32%);
+}
+
+.sdr-next {
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  padding: 16px 18px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(135deg, #48c78e, #22c55e);
+  box-shadow: 0 6px 0 #16a34a;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.sdr-next:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #16a34a;
+}
+
+.sdr-next.is-finish {
+  background: linear-gradient(135deg, #ff9f43, #ff7a59);
+  box-shadow: 0 6px 0 #e55f3f;
+}
+
+/* =========================================================
+   角色 + 对话气泡
+   ========================================================= */
+.sdr-char-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 14px;
+}
+
+.sdr-char {
+  flex: none;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  line-height: 1;
+  background: radial-gradient(circle at 35% 30%, #fff8d6, #ffd166 70%);
+  box-shadow: 0 6px 14px rgba(255, 193, 7, 0.35);
+  animation: sdrFloat 3s ease-in-out infinite;
+}
+
+.sdr-overlay.is-night .sdr-char {
+  background: radial-gradient(circle at 35% 30%, #eef2ff, #c7d2fe 70%);
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.3);
+}
+
+.sdr-bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border: 2px solid #ffe3c2;
+  border-radius: 18px;
+  padding: 10px 14px;
+}
+
+.sdr-bubble::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-left: 2px solid #ffe3c2;
+  border-bottom: 2px solid #ffe3c2;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.sdr-overlay.is-night .sdr-bubble {
+  border-color: #d8d4fe;
+}
+
+.sdr-overlay.is-night .sdr-bubble::before {
+  border-color: #d8d4fe;
+}
+
+.sdr-bubble-en {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.sdr-bubble-zh {
+  margin-top: 2px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+/* =========================================================
+   步骤内容
+   ========================================================= */
+.sdr-step-title {
+  margin: 4px 0 10px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.sdr-step-tag {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff3cc;
+  color: #8f5c00;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.sdr-overlay.is-night .sdr-step-tag {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.sdr-welcome-card {
+  margin: 4px 0 10px;
+  padding: 20px 18px;
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff4d6, #ffe3ec 60%, #dff5ff);
+  border: 3px solid #fff;
+  box-shadow: 0 6px 16px rgba(43, 52, 69, 0.06);
+}
+
+.sdr-overlay.is-night .sdr-welcome-card {
+  background: linear-gradient(135deg, #e0e7ff, #f3e8ff 60%, #dbeafe);
+}
+
+.sdr-welcome-emoji {
+  font-size: 2.6rem;
+  line-height: 1.2;
+}
+
+.sdr-welcome-text {
+  margin: 6px 0 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.sdr-welcome-sub {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+/* 通用听音按钮 */
+.sdr-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 16px;
+  padding: 12px 18px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #145b8f;
+  background: #eef8ff;
+  box-shadow: 0 4px 0 #c7e4f7;
+  cursor: pointer;
+}
+
+.sdr-listen-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #c7e4f7;
+}
+
+.sdr-overlay.is-night .sdr-listen-btn {
+  color: #4338ca;
+  background: #eef2ff;
+  box-shadow: 0 4px 0 #c7d2fe;
+}
+
+/* 复习环节 */
+.sdr-review-body {
+  min-height: 210px;
+}
+
+.sdr-review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sdr-review-count {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #eef8ff;
+  color: #2c88c4;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.sdr-review-tip {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.sdr-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sdr-options.is-two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.sdr-option {
+  min-height: 96px;
+  border: 3px solid #eef2f7;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 2.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 0 rgba(43, 52, 69, 0.08);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.sdr-option:hover {
+  transform: translateY(-2px);
+}
+
+.sdr-option.correct {
+  border-color: #48c78e;
+  background: #ecfdf5;
+  animation: sdrPopOk 0.3s ease;
+}
+
+.sdr-option.wrong {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  animation: sdrShake 0.32s ease;
+}
+
+.sdr-option:disabled {
+  cursor: default;
+}
+
+.sdr-feedback {
+  min-height: 26px;
+  margin-top: 10px;
+  font-weight: 800;
+  color: #6b7280;
+}
+
+.sdr-feedback.good {
+  color: #15803d;
+}
+
+.sdr-feedback.try {
+  color: #b45309;
+}
+
+.sdr-review-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 22px 12px;
+  border-radius: 22px;
+  background: #ecfdf5;
+  border: 3px dashed #86efac;
+  color: #15803d;
+  font-weight: 900;
+  text-align: center;
+}
+
+.sdr-review-done-emoji {
+  font-size: 2.4rem;
+}
+
+/* 新词卡片 */
+.sdr-word-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 10px 0 14px;
+  padding: 18px;
+  border-radius: 26px;
+  background: #fff;
+  border: 3px dashed #ffd166;
+}
+
+.sdr-word-emoji {
+  font-size: 4.4rem;
+  line-height: 1.1;
+}
+
+.sdr-word-en {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.sdr-word-zh {
+  font-weight: 800;
+  color: #6b7280;
+}
+
+.sdr-word-cat {
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff3cc;
+  color: #8f5c00;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* 绘本页 */
+.sdr-book-art {
+  position: relative;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  border: 3px solid #fff;
+  box-shadow: inset 0 -6px 0 rgba(43, 52, 69, 0.05);
+  overflow: hidden;
+}
+
+.sdr-book-scene {
+  font-size: 3rem;
+  letter-spacing: 6px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.sdr-book-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.sdr-book-text {
+  margin: 12px 0 2px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.sdr-book-zh {
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+/* 句型 */
+.sdr-sent-card {
+  margin: 8px 0 12px;
+  padding: 18px;
+  border-radius: 24px;
+  background: #fff;
+  border: 3px solid #e9d5ff;
+  text-align: center;
+}
+
+.sdr-overlay.is-night .sdr-sent-card {
+  border-color: #c7d2fe;
+}
+
+.sdr-sent-emoji {
+  display: block;
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
+.sdr-sent-en {
+  margin-top: 6px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #4c1d95;
+}
+
+.sdr-overlay.is-night .sdr-sent-en {
+  color: #3730a3;
+}
+
+.sdr-sent-zh {
+  margin-top: 4px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.sdr-tip {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+/* 跳过 / 空状态 */
+.sdr-skip-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 10px 0;
+  padding: 22px;
+  border-radius: 22px;
+  border: 3px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 800;
+  text-align: center;
+}
+
+.sdr-skip-emoji {
+  font-size: 2.4rem;
+}
+
+/* 收尾 */
+.sdr-finish {
+  position: relative;
+  padding: 8px 0 4px;
+  text-align: center;
+}
+
+.sdr-finish-stars {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  margin-bottom: 2px;
+}
+
+.sdr-finish-stars span {
+  animation: sdrStarBurst 1.4s ease-in-out infinite;
+}
+
+.sdr-finish-stars span:nth-child(2) { animation-delay: 0.15s; }
+.sdr-finish-stars span:nth-child(3) { animation-delay: 0.3s; }
+.sdr-finish-stars span:nth-child(4) { animation-delay: 0.45s; }
+
+.sdr-finish-sticker {
+  font-size: 5rem;
+  line-height: 1.1;
+  animation: sdrStickerPop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.sdr-finish-title {
+  margin: 8px 0 2px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #203047;
+}
+
+.sdr-finish-sub {
+  margin: 0;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.sdr-finish-bye {
+  margin: 10px 0 0;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #ff7a59;
+}
+
+.sdr-overlay.is-night .sdr-finish-bye {
+  color: #6366f1;
+}
+
+.sdr-finish-reward {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #fff3cc;
+  color: #8f5c00;
+  font-weight: 900;
+}
+
+.sdr-finish-extra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sdr-mini-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-weight: 800;
+  color: #145b8f;
+  background: #eef8ff;
+  cursor: pointer;
+}
+
+.sdr-mini-btn.ghost {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.sdr-mini-btn:active {
+  transform: translateY(1px);
+}
+
+/* =========================================================
+   动画
+   ========================================================= */
+@keyframes sdrFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sdrPop {
+  0% { transform: scale(0.94); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sdrFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sdrEntryPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes sdrShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes sdrPopOk {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sdrStickerPop {
+  0% { transform: scale(0.2) rotate(-12deg); opacity: 0; }
+  70% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes sdrStarBurst {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
+  50% { transform: translateY(-8px) scale(1.15); opacity: 1; }
+}
+
+/* =========================================================
+   响应式
+   ========================================================= */
+@media (max-width: 640px) {
+  .sdr-overlay {
+    padding: 0;
+  }
+
+  .sdr-sheet {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .sdr-head {
+    padding-top: calc(14px + env(safe-area-inset-top));
+  }
+
+  .sdr-title {
+    font-size: 1rem;
+  }
+
+  .sdr-entry-main {
+    font-size: 0.95rem;
+  }
+
+  .sdr-entry-btn.is-seed .sdr-entry-main {
+    font-size: 1.06rem;
+  }
+
+  .sdr-entry-btn {
+    padding: 14px;
+  }
+
+  .sdr-entry-btn.is-seed {
+    padding: 18px 16px;
+  }
+
+  .sdr-entry-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.6rem;
+  }
+
+  .sdr-entry-btn.is-seed .sdr-entry-icon {
+    width: 54px;
+    height: 54px;
+    font-size: 2rem;
+  }
+
+  .sdr-stage {
+    padding: 10px 14px 6px;
+  }
+
+  .sdr-foot {
+    padding: 8px 14px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .sdr-char {
+    width: 60px;
+    height: 60px;
+    font-size: 2.3rem;
+  }
+
+  .sdr-word-emoji {
+    font-size: 3.6rem;
+  }
+
+  .sdr-option {
+    min-height: 82px;
+    font-size: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sdr-entry-btn.is-seed,
+  .sdr-char,
+  .sdr-head-icon,
+  .sdr-finish-stars span,
+  .sdr-finish-sticker {
+    animation: none !important;
+  }
+
+  .sdr-overlay,
+  .sdr-sheet {
+    animation: none !important;
+  }
+}
