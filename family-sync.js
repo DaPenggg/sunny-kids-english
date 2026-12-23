@@ -8,6 +8,15 @@
   const DATA_PREFIX = 'sunny_kids_profile_data_';
   const SYNC_CODE_KEY = 'sunny_kids_sync_code';
   const SYNC_AT_KEY = 'sunny_kids_last_sync_at';
+  /* P06-SYNC START */
+  // 客户端有效期显示与最小间隔限速；真正的过期 / 限流 / RLS 必须在 Supabase 服务端做。
+  const SYNC_META_KEY = 'sunny_kids_sync_meta_v1';
+  const SYNC_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 建议有效期 30 天（仅客户端展示）
+  const CREATE_MIN_GAP_MS = 60 * 1000; // 两次生成同步码至少间隔 60 秒
+  const PULL_MIN_GAP_MS = 15 * 1000; // 两次使用同步码至少间隔 15 秒
+  const MAX_PULL_FAILS = 5; // 连续失败 5 次后冷却
+  const PULL_COOLDOWN_MS = 5 * 60 * 1000; // 冷却 5 分钟
+  /* P06-SYNC END */
 
   const STATE_KEYS = {
     stars: 'sunny_kids_stars',
@@ -253,6 +262,108 @@
     return localStorage.getItem(SYNC_AT_KEY) || '';
   }
 
+  /* P06-SYNC START */
+  function formatGap(ms) {
+    const sec = Math.max(0, Math.ceil(ms / 1000));
+    if (sec < 60) return `${sec} 秒`;
+    return `${Math.ceil(sec / 60)} 分钟`;
+  }
+
+  function loadSyncMeta() {
+    const raw = safeParse(localStorage.getItem(SYNC_META_KEY), null);
+    const meta = raw && typeof raw === 'object' ? raw : {};
+    return {
+      v: 1,
+      code: typeof meta.code === 'string' ? meta.code : '',
+      createdAt: Math.max(0, Number(meta.createdAt) || 0),
+      lastCreateAt: Math.max(0, Number(meta.lastCreateAt) || 0),
+      lastPullAt: Math.max(0, Number(meta.lastPullAt) || 0),
+      pullFails: Math.max(0, Number(meta.pullFails) || 0),
+      cooldownUntil: Math.max(0, Number(meta.cooldownUntil) || 0)
+    };
+  }
+
+  function saveSyncMeta(meta) {
+    try {
+      localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta));
+    } catch (_) {}
+  }
+
+  function noteSyncCode(code) {
+    const meta = loadSyncMeta();
+    if (meta.code !== code || !meta.createdAt) {
+      meta.code = code;
+      meta.createdAt = Date.now();
+    }
+    saveSyncMeta(meta);
+    return meta;
+  }
+
+  // 供 UI 展示：有效期（客户端建议值）、剩余天数、限速 / 冷却状态。
+  function getSyncStatus() {
+    const meta = loadSyncMeta();
+    const code = getSyncCode();
+    const lastSync = Date.parse(getLastSyncAt());
+    const createdAt = code && meta.code === code && meta.createdAt
+      ? meta.createdAt
+      : (code && Number.isFinite(lastSync) ? lastSync : 0);
+    const expiresAt = createdAt ? createdAt + SYNC_TTL_MS : 0;
+    const now = Date.now();
+    const cooldownMs = Math.max(0, meta.cooldownUntil - now);
+    const pullWaitMs = Math.max(0, PULL_MIN_GAP_MS - (now - meta.lastPullAt));
+    const createWaitMs = Math.max(0, CREATE_MIN_GAP_MS - (now - meta.lastCreateAt));
+    return {
+      code,
+      createdAt,
+      expiresAt,
+      daysLeft: expiresAt ? Math.max(0, Math.ceil((expiresAt - now) / (24 * 60 * 60 * 1000))) : 0,
+      expired: Boolean(expiresAt && expiresAt <= now),
+      pullFails: meta.pullFails,
+      failsLeft: Math.max(0, MAX_PULL_FAILS - meta.pullFails),
+      cooldownMs,
+      pullWaitMs,
+      createWaitMs,
+      ttlDays: Math.round(SYNC_TTL_MS / (24 * 60 * 60 * 1000))
+    };
+  }
+
+  function assertCreateAllowed() {
+    const meta = loadSyncMeta();
+    const wait = CREATE_MIN_GAP_MS - (Date.now() - meta.lastCreateAt);
+    if (meta.lastCreateAt && wait > 0) {
+      throw new Error(`生成同步码太频繁，请 ${formatGap(wait)}后再试`);
+    }
+  }
+
+  function assertPullAllowed() {
+    const meta = loadSyncMeta();
+    const now = Date.now();
+    if (meta.cooldownUntil > now) {
+      throw new Error(`失败次数过多，请 ${formatGap(meta.cooldownUntil - now)}后再试`);
+    }
+    const wait = PULL_MIN_GAP_MS - (now - meta.lastPullAt);
+    if (meta.lastPullAt && wait > 0) {
+      throw new Error(`操作太频繁，请 ${formatGap(wait)}后再试`);
+    }
+    meta.lastPullAt = now;
+    saveSyncMeta(meta);
+  }
+
+  function notePullResult(ok) {
+    const meta = loadSyncMeta();
+    if (ok) {
+      meta.pullFails = 0;
+      meta.cooldownUntil = 0;
+    } else {
+      meta.pullFails = Math.max(0, Number(meta.pullFails) || 0) + 1;
+      if (meta.pullFails >= MAX_PULL_FAILS) {
+        meta.cooldownUntil = Date.now() + PULL_COOLDOWN_MS;
+      }
+    }
+    saveSyncMeta(meta);
+  }
+  /* P06-SYNC END */
+
   async function callRpc(fnName, body) {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
       method: 'POST',
@@ -273,6 +384,12 @@
   }
 
   async function createAndUpload(customCode) {
+    /* P06-SYNC START */
+    assertCreateAllowed();
+    const meta = loadSyncMeta();
+    meta.lastCreateAt = Date.now();
+    saveSyncMeta(meta);
+    /* P06-SYNC END */
     const code = (customCode || generateSyncCode()).trim().toUpperCase();
     const profiles = getProfiles();
     const progress = getAllProgressMap();
@@ -283,6 +400,16 @@
     });
     localStorage.setItem(SYNC_CODE_KEY, code);
     localStorage.setItem(SYNC_AT_KEY, res.updated_at || new Date().toISOString());
+    /* P06-SYNC START */
+    const done = loadSyncMeta();
+    if (done.code !== code || !done.createdAt) {
+      done.code = code;
+      done.createdAt = Date.now();
+    }
+    done.pullFails = 0;
+    done.cooldownUntil = 0;
+    saveSyncMeta(done);
+    /* P06-SYNC END */
     return { code, updatedAt: res.updated_at };
   }
 

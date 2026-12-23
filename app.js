@@ -3943,17 +3943,30 @@ function renderProfileModal() {
       del.textContent = '✕';
       del.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (!window.confirm(`确定删除宝宝档案「${p.name}」吗？（本机记录将清空）`)) return;
-        try {
-          window.SunnyFamily.deleteProfile(p.id);
-          reloadStateFromStorage();
-          renderProfileModal();
-        } catch (err) {
-          const msg = document.getElementById('profileAddMsg');
-          if (msg) {
-            msg.className = 'profile-msg err';
-            msg.textContent = err.message;
+        const doDelete = () => {
+          try {
+            window.SunnyFamily.deleteProfile(p.id);
+            reloadStateFromStorage();
+            renderProfileModal();
+          } catch (err) {
+            const msg = document.getElementById('profileAddMsg');
+            if (msg) {
+              msg.className = 'profile-msg err';
+              msg.textContent = err.message;
+            }
           }
+        };
+        // P-11：删除档案与家长中心、重置数据共用同一个家长门组件。
+        if (window.SunnyParentGate && typeof window.SunnyParentGate.request === 'function') {
+          window.SunnyParentGate.request({
+            title: '删除宝宝档案',
+            subtitle: `确定删除「${p.name}」吗？本机记录将清空。`,
+            danger: true
+          }).then((ok) => {
+            if (ok) doDelete();
+          });
+        } else if (window.confirm(`确定删除宝宝档案「${p.name}」吗？（本机记录将清空）`)) {
+          doDelete();
         }
       });
       card.appendChild(del);
