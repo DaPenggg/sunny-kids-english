@@ -1526,11 +1526,6 @@ body.hide-zh .zh-hint {
 .topbar .age-toggle:hover {
   opacity: 1;
 }
-@media (max-width: 640px) {
-  .topbar .age-switch-wrap {
-    display: none;
-  }
-}
 /* AGE-SWITCH-TOPBAR END */
 
 /* Plan Hero */
