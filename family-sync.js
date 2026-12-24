@@ -377,10 +377,22 @@
     if (!res.ok) {
       const text = await res.text();
       if (text.includes('family_not_found')) throw new Error('未找到该同步码，请检查是否输入正确');
+      if (text.includes('sync_code_expired')) throw new Error('同步码已过期，请重新生成');
+      if (text.includes('rate_limited')) throw new Error('操作太频繁，请稍后再试');
+      if (text.includes('payload_too_large')) throw new Error('数据过大，无法同步');
       if (text.includes('invalid_sync_code')) throw new Error('同步码需为 6–16 位字母或数字');
       throw new Error(`同步失败 (${res.status})`);
     }
-    return res.json();
+    const data = await res.json();
+    if (data && data.ok === false) {
+      if (data.error === 'family_not_found') throw new Error('未找到该同步码，请检查是否输入正确');
+      if (data.error === 'sync_code_expired') throw new Error('同步码已过期，请重新生成');
+      if (data.error === 'rate_limited') throw new Error('操作太频繁，请稍后再试');
+      if (data.error === 'payload_too_large') throw new Error('数据过大，无法同步');
+      if (data.error === 'invalid_sync_code') throw new Error('同步码需为 6–16 位字母或数字');
+      throw new Error('同步失败，请稍后重试');
+    }
+    return data;
   }
 
   async function createAndUpload(customCode) {

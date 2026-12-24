@@ -369,9 +369,16 @@
       if (!res.ok) {
         const text = await res.text();
         if (text.includes('invalid_password')) throw new Error('密码不正确，请重试');
+        if (text.includes('rate_limited')) throw new Error('操作太频繁，请稍后再试');
         throw new Error(`查询失败 (${res.status})`);
       }
-      return res.json();
+      const data = await res.json();
+      if (data && data.ok === false) {
+        if (data.error === 'invalid_password') throw new Error('密码不正确，请重试');
+        if (data.error === 'rate_limited') throw new Error('操作太频繁，请稍后再试');
+        throw new Error('查询失败，请稍后重试');
+      }
+      return data;
     }
 
     function escapeHtml(s) {
